@@ -39,17 +39,18 @@ export function buildPlan(steps) {
   return plan;
 }
 
-// What the voice says about a step's target: "12 lần", "30 giây".
+// What the voice says about a step's target, as one clip so it is read as one phrase:
+// lan_12 "Mười hai lần.", giay_45 "Bốn mươi lăm giây.", giay_90 "Một phút ba mươi giây."
 export function targetKeys(step) {
-  if (step.type === 'reps') return ['n' + topOf(step.reps), 'lan'];
-  if (step.type === 'hold') return ['n' + topOf(step.reps), 'giay'];
-  if (step.type === 'timed') return ['n' + step.sec, 'giay'];
+  if (step.type === 'reps') return ['lan_' + topOf(step.reps)];
+  if (step.type === 'hold') return ['giay_' + topOf(step.reps)];
+  if (step.type === 'timed') return ['giay_' + step.sec];
   return [];
 }
 
 // Every voice clip a session may need, for preloading and for making the clips.
 export function voiceKeys(session, restKey = sec => 'nghi_' + sec) {
-  const keys = new Set(['tiep_theo', 'bat_dau', 'doi_ben', 'hoan_thanh', 'lan', 'giay']);
+  const keys = new Set(['tiep_theo', 'bat_dau', 'doi_ben', 'hoan_thanh']);
   for (const s of session.steps) {
     if (s.type === 'rest') keys.add(restKey(s.sec));
     else { keys.add(exKey(s.ex)); targetKeys(s).forEach(k => keys.add(k)); }
@@ -85,6 +86,7 @@ export function createRun(session, opts = {}) {
     else if (p.kind === 'work') {
       ev.push({ beep: 'go' }, { vibrate: 200 });
       if (!plan[i - 1] || plan[i - 1].kind !== 'prep') ev.push({ say: [exKey(step.ex)] });   // after a rest: name it as it starts
+      else ev.push({ say: ['bat_dau'] });
     } else if (p.kind === 'rest') ev.push({ beep: 'rest' }, { say: [restKey(p.sec)] });
     return ev;
   }

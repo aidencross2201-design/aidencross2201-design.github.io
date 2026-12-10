@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createRun, buildPlan, voiceKeys, repsLabel, PREP_FIRST, PREP_TIMED } from '../src/app/run.js';
+import { createRun, buildPlan, voiceKeys, targetKeys, repsLabel, PREP_FIRST, PREP_TIMED } from '../src/app/run.js';
 import { buildSession, lessonSession } from '../src/app/session.js';
 import { assignLevels } from '../src/app/levels.js';
 
@@ -135,4 +135,10 @@ test('voice keys and labels', () => {
   assert.equal(repsLabel({ type: 'reps', reps: '8-12' }), '8–12 lần');
   assert.equal(repsLabel({ type: 'hold', reps: '20-30s/bên', perSide: true }), '20–30 giây mỗi bên');
   assert.equal(repsLabel({ type: 'timed', sec: 30, perSide: true }), '30 giây mỗi bên');
+});
+
+test('a target is one clip, number and unit together', () => {
+  assert.deepEqual(targetKeys({ type: 'reps', reps: '8-12' }), ['lan_12']);
+  assert.deepEqual(targetKeys({ type: 'hold', reps: '20-30s/bên', perSide: true }), ['giay_30']);
+  assert.deepEqual(targetKeys({ type: 'timed', sec: 90 }), ['giay_90']);
 });
