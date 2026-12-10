@@ -1,6 +1,7 @@
 // Build the app into dist/: node tools/build.mjs  (needs esbuild and three in node_modules)
 import { build } from 'esbuild';
 import fs from 'node:fs';
+import { listFiles, versionOf, serviceWorker } from './sw.mjs';
 const here = new URL('..', import.meta.url).pathname;
 const out = here + 'dist/';
 fs.rmSync(out, { recursive: true, force: true });
@@ -14,4 +15,10 @@ fs.writeFileSync(out + 'app.css', css);
 fs.copyFileSync(here + 'src/index.html', out + 'index.html');
 fs.copyFileSync(here + 'src/three/character-data.js', out + 'character-data.js');
 if (fs.existsSync(here + 'src/audio')) fs.cpSync(here + 'src/audio', out + 'audio', { recursive: true });
+fs.copyFileSync(here + 'src/manifest.webmanifest', out + 'manifest.webmanifest');
+fs.mkdirSync(out + 'icons');
+for (const f of fs.readdirSync(here + 'src/icons')) if (f.endsWith('.png') || f.endsWith('.svg')) fs.copyFileSync(here + 'src/icons/' + f, out + 'icons/' + f);
+// last: the service worker lists every file written above
+const files = listFiles(out);
+fs.writeFileSync(out + 'sw.js', serviceWorker(files, versionOf(out, files)));
 console.log('built', out);

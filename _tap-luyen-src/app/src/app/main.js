@@ -570,3 +570,8 @@ function settingsView() {
 }
 
 render();
+
+// Keep every file of the app on the phone (dist/sw.js, made by tools/build.mjs), so it opens and speaks with no
+// network, and ask the browser not to clear the training log and those files when space runs low.
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
