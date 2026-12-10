@@ -13,7 +13,9 @@ await build({
 const css = fs.readFileSync(here + 'src/app/app.css', 'utf8') + '\n' + fs.readFileSync(here + 'src/app/player.css', 'utf8');
 fs.writeFileSync(out + 'app.css', css);
 fs.copyFileSync(here + 'src/index.html', out + 'index.html');
-fs.copyFileSync(here + 'src/three/character-data.js', out + 'character-data.js');
+fs.copyFileSync(here + 'src/three/coach.glb', out + 'coach.glb');
+fs.mkdirSync(out + 'licenses');
+fs.copyFileSync(here + 'src/three/LICENSE-rocketbox.txt', out + 'licenses/rocketbox.txt');
 if (fs.existsSync(here + 'src/audio')) fs.cpSync(here + 'src/audio', out + 'audio', { recursive: true });
 fs.copyFileSync(here + 'src/manifest.webmanifest', out + 'manifest.webmanifest');
 fs.mkdirSync(out + 'icons');

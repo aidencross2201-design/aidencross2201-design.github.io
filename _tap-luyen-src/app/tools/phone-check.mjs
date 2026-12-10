@@ -14,7 +14,8 @@ const here = new URL('..', import.meta.url).pathname;
 const dist = path.join(here, 'dist') + path.sep;
 const outDir = path.resolve(process.argv[2] || '/tmp/phone-check');
 const BASE = '/tap-luyen/';
-const PHONES = ['Pixel 7', 'iPhone 13', 'iPhone SE (3rd gen)', 'Galaxy S8', 'iPhone SE'];
+// PHONES="Galaxy S8,iPhone SE" checks only those (the first one listed also gets the no-network check)
+const PHONES = process.env.PHONES ? process.env.PHONES.split(',') : ['Pixel 7', 'iPhone 13', 'iPhone SE (3rd gen)', 'Galaxy S8', 'iPhone SE'];
 const DAY1 = '2026-12-14', DAY2 = '2026-12-15';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.png': 'image/png', '.svg': 'image/svg+xml' };
@@ -236,7 +237,8 @@ async function checkPhone(browser, port, phone, offline) {
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 const server = await serve();
-const browser = await chromium.launch();
+// CHROME=/path/to/chrome when Playwright's own browser is not installed
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const reports = [];
 let bad = 0;
 for (const [i, phone] of PHONES.entries()) {

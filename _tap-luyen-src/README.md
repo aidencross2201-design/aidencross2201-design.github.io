@@ -9,11 +9,14 @@ Thư mục này chứa mã nguồn của app tập calisthenics tại nhà (web 
 Đã xong:
 
 - Dữ liệu lộ trình 3 series × 30 ngày: `app/src/program.json`. Tạo lại bằng `proposal/tools/build-program.js`, kiểm tra bằng `proposal/tools/check-program.js`.
-- Nhân vật 3D liền khối có tô cơ:
-  - Tạc hình: `app/tools/sculpt/` (Python: numpy, scikit-image, fast-simplification).
-  - Khung xương và chuyển động: `app/src/three/rig3d.js`, `exercises.js`.
-  - Nhân vật gắn xương: `character2.js`.
-  - Khung xem 3D dùng chung: `viewer.js`.
+- Huấn luyện viên 3D làm mẫu từng bài, có tô nhóm cơ (cơ chính đỏ, cơ phụ cam):
+  - Nhân vật: người mẫu `sports-male-04` của [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, © 2020 Microsoft; văn bản giấy phép ở `app/src/three/LICENSE-rocketbox.txt`, được chép vào bản dựng thành `licenses/rocketbox.txt` và ghi trong Cài đặt). Tệp dùng trong app: `app/src/three/coach.glb` (khoảng 340 KB), làm bằng `app/tools/coach/make-coach.mjs` từ bản GLB trên Hugging Face (bỏ 175 hình dạng khuôn mặt, thu nhỏ ảnh bề mặt, nén hình học).
+  - Nạp nhân vật và tô cơ: `app/src/three/coach.js`.
+  - Tạo dáng: `app/src/three/rig.js` (góc khớp, với tới điểm bằng tay và chân, ghim một khớp vào điểm, hạ người cho chạm sàn). Đơn vị cm, người đứng ở gốc, mặt hướng +z.
+  - Chuyển động từng bài, góc máy và dụng cụ cần dùng: `app/src/three/moves.js`; dụng cụ (thảm, ghế, tường, khung cửa có xà, cánh cửa, dây kháng lực, khăn): `props.js`.
+  - Khung xem 3D dùng chung cho màn tập và thư viện bài: `viewer.js`. Bài chưa có chuyển động thì nhân vật đứng và tô cơ.
+  - Đã có chuyển động 32 bài: toàn bộ khởi động buổi đẩy, kéo, chân, buổi học kỹ thuật, giãn cơ sau buổi đẩy, cùng chống đẩy, squat chậm, dead bug, kéo xà.
+  - Xem thử và làm video duyệt: `app/tools/anim/render.mjs` (cần Playwright, Chrome và ffmpeg).
 - Quy tắc lịch: `app/src/app/schedule.js`.
   - 30 ngày làm theo thứ tự, mỗi ngày tối đa 1 buổi.
   - Ngày tự do tự hoàn thành.
@@ -27,7 +30,7 @@ Thư mục này chứa mã nguồn của app tập calisthenics tại nhà (web 
 
 Các bước của Đợt 1:
 
-1. ~~Màn hình huấn luyện~~ (xong): `app/src/app/run.js` (đồng hồ và quy tắc, không có DOM), `player.js` (giao diện), `player.css`. Số lần mỗi hiệp điền sẵn theo hiệp trước, buổi trước, rồi mức cao nhất; chỉnh bằng − và + lúc nghỉ. Khi dựng: nạp `character-data.js` bằng thẻ `<script>` thường trước bản dựng, vì nó đặt `window.CHAR_DATA`.
+1. ~~Màn hình huấn luyện~~ (xong): `app/src/app/run.js` (đồng hồ và quy tắc, không có DOM), `player.js` (giao diện), `player.css`. Số lần mỗi hiệp điền sẵn theo hiệp trước, buổi trước, rồi mức cao nhất; chỉnh bằng − và + lúc nghỉ. Hình 3D chỉ tải khi cần (`chunks/viewer-*.js` và `coach.glb`).
 2. ~~Giao diện~~ (xong): `main.js` (màn Bắt đầu, 5 tab, kiểm tra đầu vào và cuối series, ngày 30), `progress.js` (ghi buổi tập, lên mức, bảo lưu, đo chỉ số), `nutrition.js` (mục tiêu ăn uống), `app.css`, `src/index.html`. Dựng thử: `node tools/build.mjs` ra `dist/`. Thêm `?today=YYYY-MM-DD` vào địa chỉ để thử với ngày khác.
 3. ~~Giọng đọc tiếng Việt~~ (xong): 175 câu trong `app/src/audio/` (MP3 64 kbps, tên tệp kèm mã băm) và `voice.json`, giọng **Mai Anh** (nữ, giọng Bắc) của [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo (Apache 2.0). `tools/voice/phrases.mjs` liệt kê mọi câu app có thể đọc; số và đơn vị đọc liền một câu ("Mười hai lần."). Tên tiếng Anh (Plank, Squat) đọc theo kiểu tiếng Anh. `tools/voice/make_voice.py` tạo âm thanh: Whisper nghe lại từng câu, câu nghe sai thì đọc lại (tối đa 6 lần, giữ lần rõ nhất), mọi câu đưa về −14 LUFS, đỉnh −1 dBFS.
 4. ~~Bản dựng chạy không cần mạng~~ (xong): `node tools/build.mjs` ra `dist/`, kèm `manifest.webmanifest` (cài lên màn hình chính), biểu tượng trong `src/icons/` (người kéo xà trên nền cam; vẽ lại bằng `node tools/icons.mjs` từ `icon.svg`) và `sw.js` do `tools/sw.mjs` tạo: lưu sẵn mọi tệp của bản dựng (cả giọng đọc và hình 3D) vào bộ nhớ đệm `tap-luyen-<mã>`, mã đổi khi có tệp đổi; bộ nhớ đệm cũ của app tự xóa, bộ nhớ đệm của trang khác trên cùng tên miền không bị đụng. Bản mới có hiệu lực khi đóng hẳn app rồi mở lại, để không tải lại giữa buổi tập.
@@ -35,7 +38,7 @@ Các bước của Đợt 1:
 
 Sau đó:
 
-- Đợt 2: hoạt hình 3D cho toàn bộ Series 1.
+- Đợt 2: hoạt hình 3D cho toàn bộ Series 1 (đang làm theo từng phần; phần 1 gồm nhân vật mới và 32 bài nói ở trên).
 - Đợt 3: dinh dưỡng (cơm bình dân, công cụ chọn món).
 - Đợt 4: hoạt hình Series 2 và 3.
 
@@ -44,12 +47,15 @@ Sau đó:
 ```bash
 cd app && ln -s <đường dẫn node_modules có three và esbuild> node_modules
 node --test test/*.test.js
-python3 tools/sculpt/sculpt.py tools/sculpt/rest.json src/three/character-data.js medium   # sau khi chạy node tools/sculpt/rest.mjs
+# nhân vật: tải sports-male-04.glb (thư mục objects/) từ huggingface.co/datasets/codepawl/rocketbox-avatars-glb, cần @gltf-transform, meshoptimizer, sharp
+node tools/coach/make-coach.mjs sports-male-04.glb
+TILE=480x360 node tools/anim/render.mjs sheet /tmp/xem.png pushup,bird_dog 6   # ảnh các khung hình để soát động tác
+node tools/anim/render.mjs video /tmp/duyet.mp4 pushup,bird_dog 20 auto "Nhãn"   # video duyệt (CHROME=/đường/dẫn nếu Chrome nằm chỗ khác)
 # giọng đọc: pip install vieneu pyloudnorm faster-whisper, cần ffmpeg; lần đầu tải mô hình từ huggingface.co
 node tools/icons.mjs   # vẽ lại biểu tượng từ src/icons/icon.svg, cần Playwright
 node tools/voice/phrases.mjs > /tmp/phrases.json
 python3 tools/voice/make_voice.py /tmp/phrases.json src/audio --voice "Mai Anh" --takes 6
-node tools/build.mjs && node tools/phone-check.mjs   # dựng rồi thử trên khung điện thoại, cần Playwright
+node tools/build.mjs && node tools/phone-check.mjs   # dựng rồi thử trên khung điện thoại, cần Playwright (CHROME=/đường/dẫn để dùng Chrome có sẵn, PHONES="Galaxy S8,iPhone SE" để thử vài máy)
 rm -rf ../../tap-luyen && cp -r dist ../../tap-luyen   # đưa bản dựng lên trang (commit thư mục tap-luyen/)
 ```
 

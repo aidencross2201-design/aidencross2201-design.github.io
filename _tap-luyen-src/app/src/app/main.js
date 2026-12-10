@@ -57,17 +57,13 @@ function toast(text) {
 }
 
 // ---------- 3D viewer, loaded only when first needed ----------
-// character-data.js is a plain script that sets window.CHAR_DATA (the sculpted body, about 600 KB).
-function loadScript(src) {
-  if (window.CHAR_DATA) return Promise.resolve();
-  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
-}
+// The viewer code is its own chunk; it then loads coach.glb (the 3D coach, about 340 KB). If WebGL or the file is not
+// available it gives null and the screens list the muscles instead; the next screen tries again.
 let viewerP = null;
 function getViewer() {
-  if (!viewerP) viewerP = loadScript('character-data.js')
-    .then(() => import('../three/viewer.js'))
-    .then(m => { try { return m.createViewer(); } catch (e) { return null; } })
-    .catch(() => null);
+  if (!viewerP) viewerP = import('../three/viewer.js')
+    .then(m => m.createViewer())
+    .catch(() => { viewerP = null; return null; });
   return viewerP;
 }
 
@@ -572,6 +568,10 @@ function settingsView() {
   })));
   out.push(h('details', { class: 'card sources' }, h('summary', null, 'Nguyên tắc của lộ trình'), h('ul', null, program.principles.map(x => h('li', null, h('b', null, x.title + '. '), x.text)))));
   out.push(sourcesCard('Nguồn khoa học', program.sources));
+  out.push(h('details', { class: 'card sources' }, h('summary', null, 'Giấy phép'), h('ul', null,
+    h('li', null, 'Nhân vật 3D: Microsoft Rocketbox Avatar Library, © 2020 Microsoft, giấy phép MIT. ', h('a', { href: 'licenses/rocketbox.txt', target: '_blank', rel: 'noopener' }, 'Toàn văn giấy phép')),
+    h('li', null, 'Hình 3D: three.js, giấy phép MIT.'),
+    h('li', null, 'Giọng đọc: VieNeu-TTS, giấy phép Apache 2.0.'))));
   return out;
 }
 
