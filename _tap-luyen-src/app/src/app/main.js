@@ -72,16 +72,22 @@ function getViewer() {
 }
 
 // ---------- layout ----------
+// Tab icons are SVG so they are the same size on every phone (symbol characters differ from font to font).
 const TABS = [
-  { id: 'today', name: 'Hôm nay', icon: '●' },
-  { id: 'plan', name: 'Lộ trình', icon: '▦' },
-  { id: 'library', name: 'Thư viện', icon: '☰' },
-  { id: 'food', name: 'Dinh dưỡng', icon: '◐' },
-  { id: 'settings', name: 'Cài đặt', icon: '⚙' },
+  { id: 'today', name: 'Hôm nay', icon: '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>' },
+  { id: 'plan', name: 'Lộ trình', icon: '<rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M4.5 9.5h15M4.5 14.5h15M9.5 4.5v15M14.5 4.5v15" stroke-width="1.6"/>' },
+  { id: 'library', name: 'Thư viện', icon: '<path d="M5 7h14M5 12h14M5 17h14"/>' },
+  { id: 'food', name: 'Dinh dưỡng', icon: '<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 0 0 15z" fill="currentColor" stroke="none"/>' },
+  { id: 'settings', name: 'Cài đặt', icon: '<path d="M10.07 5.69L10.45 3.24L13.55 3.24L13.93 5.69A6.6 6.6 0 0 1 15.1 6.17L17.1 4.71L19.29 6.9L17.83 8.9A6.6 6.6 0 0 1 18.31 10.07L20.76 10.45L20.76 13.55L18.31 13.93A6.6 6.6 0 0 1 17.83 15.1L19.29 17.1L17.1 19.29L15.1 17.83A6.6 6.6 0 0 1 13.93 18.31L13.55 20.76L10.45 20.76L10.07 18.31A6.6 6.6 0 0 1 8.9 17.83L6.9 19.29L4.71 17.1L6.17 15.1A6.6 6.6 0 0 1 5.69 13.93L3.24 13.55L3.24 10.45L5.69 10.07A6.6 6.6 0 0 1 6.17 8.9L4.71 6.9L6.9 4.71L8.9 6.17A6.6 6.6 0 0 1 10.07 5.69Z"/><circle cx="12" cy="12" r="2.6"/>' },
 ];
+function tabIcon(svg) {
+  const s = h('span', { class: 'tab-icon', 'aria-hidden': 'true' });
+  s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>`;
+  return s;
+}
 const root = document.getElementById('app');
 const view = h('main', { class: 'view' });
-const nav = h('nav', { class: 'tabbar' }, TABS.map(t => h('a', { href: '#' + t.id, 'data-tab': t.id }, h('span', { class: 'tab-icon', 'aria-hidden': 'true' }, t.icon), h('span', null, t.name))));
+const nav = h('nav', { class: 'tabbar' }, TABS.map(t => h('a', { href: '#' + t.id, 'data-tab': t.id }, tabIcon(t.icon), h('span', null, t.name))));
 root.append(view, nav);
 
 let overlay = null;            // full-screen screens on top of the tabs (tests, details, results)
@@ -281,7 +287,7 @@ function resultScreen(session, sum, r) {
         h('div', { class: 'big-stat' }, sum && sum.activeSec ? `${Math.round(sum.activeSec / 60)} phút` : '✓'),
         h('p', { class: 'center' }, session.title),
         r.levelUps.length ? card(h('h2', null, 'Lên mức'), h('ul', { class: 'list' }, r.levelUps.map(u => h('li', null, h('span', null, exName(u.ex)), h('b', null, `Mức ${u.to}`))))) : null,
-        sets.length ? card(h('h2', null, 'Kết quả'), h('ul', { class: 'list' }, (sum.byKey || []).map(k => h('li', null, h('span', null, exName(k.ex)), h('span', { class: 'muted' }, k.results.join(' · ') || 'bỏ qua'))))) : null,
+        sets.length ? card(h('h2', null, 'Kết quả'), h('ul', { class: 'list' }, (sum.byKey || []).map(k => h('li', null, h('span', null, exName(k.ex)), h('span', { class: 'muted' }, k.results.length ? `${k.results.join(' · ')} ${k.unit}` : 'bỏ qua'))))) : null,
         r.finished ? h('p', { class: 'center' }, 'Bạn đã hoàn thành series này!') : null,
         btn('primary big', 'Xong', () => { closeOverlay(); render(); })));
   });
@@ -491,7 +497,7 @@ async function exerciseScreen(id, onBack) {
       h('div', { class: 'ov-body' },
         h('p', null, e.oneLine),
         h('ul', { class: 'list' },
-          h('li', null, h('span', null, 'Cơ chính'), h('b', null, e.primary.join(', '))),
+          e.primary.length ? h('li', null, h('span', null, 'Cơ chính'), h('b', null, e.primary.join(', '))) : null,
           e.secondary.length ? h('li', null, h('span', null, 'Cơ phụ'), h('span', null, e.secondary.join(', '))) : null,
           h('li', null, h('span', null, 'Dụng cụ'), h('span', null, e.equipment.filter(q => q !== 'none').map(q => EQ_NAMES[q] || q).join(', ') || 'không cần'))),
         e.lowBack === 'caution' ? h('div', { class: 'notice warn' }, 'Lưng dưới: ' + (e.lowBackNote || 'thận trọng, giữ lưng trung tính.')) : null,

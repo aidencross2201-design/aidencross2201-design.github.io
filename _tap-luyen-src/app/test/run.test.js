@@ -43,6 +43,9 @@ test('a whole session runs to the end with sounds and a result for every main se
   assert.equal(sum.sets.length, mainSets);
   assert.ok(sum.completed);
   for (const k of sum.byKey) assert.equal(k.results.length, S.steps.filter(s => s.key === k.key && s.ex === k.ex).length);
+  // each exercise carries its unit, so the result screen can say "30 · 30 giây" or "10 · 10 lần"
+  for (const k of sum.byKey) assert.equal(k.unit, S.steps.find(s => s.key === k.key).type === 'reps' ? 'lần' : 'giây');
+  assert.ok(sum.byKey.some(k => k.unit === 'giây') && sum.byKey.some(k => k.unit === 'lần'));
 });
 
 test('reps: the first guess is the top of the range, then the previous set, and can be adjusted during the rest', () => {

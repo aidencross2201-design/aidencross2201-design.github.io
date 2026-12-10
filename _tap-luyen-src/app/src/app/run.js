@@ -178,7 +178,7 @@ export function createRun(session, opts = {}) {
     lastLog() {
       if (lastLogged < 0 || !results[lastLogged] || results[lastLogged].value == null) return null;
       const step = steps[lastLogged];
-      return { i: lastLogged, step, value: results[lastLogged].value, unit: step.type === 'hold' ? 'giây' : 'lần' };
+      return { i: lastLogged, step, value: results[lastLogged].value, unit: unitOf(step) };
     },
     adjust(delta) {
       const l = run.lastLog();
@@ -218,7 +218,7 @@ export function createRun(session, opts = {}) {
         const r = results[i];
         sets.push({ key: s.key, ex: s.ex, level: s.level, set: s.set, sets: s.sets, reps: s.reps, value: r ? r.value : null, skipped: !r || !!r.skipped });
         if (!s.key) return;
-        const k = byKey[s.key] || (byKey[s.key] = { key: s.key, ex: s.ex, level: s.level, reps: s.reps, results: [], skipped: 0 });
+        const k = byKey[s.key] || (byKey[s.key] = { key: s.key, ex: s.ex, level: s.level, reps: s.reps, unit: unitOf(s), results: [], skipped: 0 });
         if (r && r.value != null) k.results.push(r.value); else k.skipped++;
       });
       const end = endedAt != null ? endedAt : pausedAt != null ? pausedAt : null;
@@ -232,6 +232,9 @@ export function createRun(session, opts = {}) {
   };
   return run;
 }
+
+// The unit of a logged result: seconds for holds and timed work, otherwise reps.
+export const unitOf = step => (step.type === 'hold' || step.type === 'timed' ? 'giây' : 'lần');
 
 // "8-12" -> "8–12 lần", "20-30s/bên" -> "20–30 giây mỗi bên"
 export function repsLabel(step) {
