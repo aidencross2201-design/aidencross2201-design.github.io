@@ -23,12 +23,12 @@ Thư mục này chứa mã nguồn của app tập calisthenics tại nhà (web 
 - Dựng buổi tập (khởi động, bài chính ghép cặp có nghỉ, bài kết, giãn cơ, sóng tuần 3 và 4): `app/src/app/session.js`.
 - Lưu dữ liệu trên máy, sao lưu và khôi phục: `app/src/app/store.js`.
 - Âm thanh: `app/src/app/audio.js` (tiếng bíp tổng hợp và giọng đọc thu sẵn).
-- Kiểm thử: `node --test app/test/*.test.js` (19/19 đạt).
+- Kiểm thử: `node --test app/test/*.test.js` (24/24 đạt).
 
 Còn lại của Đợt 1:
 
 1. ~~Màn hình huấn luyện~~ (xong): `app/src/app/run.js` (đồng hồ và quy tắc, không có DOM), `player.js` (giao diện), `player.css`. Số lần mỗi hiệp điền sẵn theo hiệp trước, buổi trước, rồi mức cao nhất; chỉnh bằng − và + lúc nghỉ. Khi dựng: nạp `character-data.js` bằng thẻ `<script>` thường trước bản dựng, vì nó đặt `window.CHAR_DATA`.
-2. Giao diện `app/src/app/main.js`, `index.html`, `app.css`: Bắt đầu, Hôm nay, Lộ trình, Thư viện, Dinh dưỡng (mục tiêu), Cài đặt, màn kiểm tra đầu vào và cuối series.
+2. ~~Giao diện~~ (xong): `main.js` (màn Bắt đầu, 5 tab, kiểm tra đầu vào và cuối series, ngày 30), `progress.js` (ghi buổi tập, lên mức, bảo lưu, đo chỉ số), `nutrition.js` (mục tiêu ăn uống), `app.css`, `src/index.html`. Dựng thử: `node tools/build.mjs` ra `dist/`. Thêm `?today=YYYY-MM-DD` vào địa chỉ để thử với ngày khác.
 3. Tạo giọng đọc tiếng Việt cho các câu nhắc và tên bài: Piper, giọng `vi_VN-vais1000-medium`, chuẩn hóa −14 LUFS.
 4. Bản dựng: esbuild, service worker chạy không cần mạng, manifest, biểu tượng.
 5. Thử trên khung điện thoại bằng Playwright, rồi đưa bản dựng vào `tap-luyen/`.

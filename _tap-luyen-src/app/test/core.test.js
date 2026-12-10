@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { newSeries, reconcile, todayStatus, completeDay, startPause, canPause, dayKind } from '../src/app/schedule.js';
 import { addDays } from '../src/app/dates.js';
 import { assignLevels, pickExercise, shouldLevelUp, topOf, isHold, isPerSide } from '../src/app/levels.js';
-import { buildSession } from '../src/app/session.js';
+import { buildSession, mainPreview } from '../src/app/session.js';
 
 const P = JSON.parse(fs.readFileSync(new URL('../src/program.json', import.meta.url)));
 const D0 = '2026-12-14';
@@ -107,4 +107,5 @@ test('sessions: every hard day of every series builds with rests and the week-3 
   const w4 = buildSession(P, st, 1, 23).steps.filter(x => x.key === 'vpull').length;
   assert.equal(w3, w1 + 1); assert.equal(w4, w1 - 1);
   assert.equal(buildSession(P, st, 1, 4).kind, 'light');
+  for (const x of mainPreview(P, st, 1, 2)) assert.ok(x.ex && x.sets > 0, 'preview has no rests');
 });

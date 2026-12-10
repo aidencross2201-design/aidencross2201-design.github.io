@@ -81,6 +81,6 @@ export function buildSession(program, st, seriesId, dayNum) {
 export function mainPreview(program, st, seriesId, dayNum) {
   const s = buildSession(program, st, seriesId, dayNum);
   const seen = new Map();
-  for (const x of s.steps) if (x.phase === 'main' && !seen.has(x.key + x.ex)) seen.set(x.key + x.ex, x);
+  for (const x of s.steps) if (x.phase === 'main' && x.type !== 'rest' && !seen.has(x.key + x.ex)) seen.set(x.key + x.ex, x);
   return [...seen.values()].map(x => ({ ex: x.ex, sets: x.sets, reps: x.reps, level: x.level, slot: x.slot }));
 }
