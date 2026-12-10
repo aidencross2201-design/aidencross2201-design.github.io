@@ -1,0 +1,415 @@
+{
+  "web_access": "WebSearch ok (15 lượt tìm trong phiên này: 14 standard + 1 extended) + khai thác ~50 lượt tìm của người nghiên cứu trước lưu trong prior-searches-training.md. Không mở được toàn văn (HTTP trực tiếp bị chặn) nên con số lấy từ tóm tắt bài báo và phần tổng hợp của kết quả tìm kiếm; chỗ nào chỉ dựa trên hiểu biết về toàn văn đã được ghi rõ trong trường numbers.",
+  "findings": [
+    {
+      "topic": "A. Tần suất tập và nghỉ giữa các buổi",
+      "claim_vi": "ACSM (2009) khuyến nghị số buổi tập kháng lực theo trình độ: người mới 2–3 buổi/tuần (tập toàn thân), trung cấp 3–4 buổi/tuần, nâng cao 4–5 buổi/tuần (thường chia nhóm cơ). Cho mục tiêu tăng cơ: tải 1–12RM, trọng tâm vùng 6–12RM, nghỉ 1–2 phút giữa hiệp, tốc độ vừa, ưu tiên chương trình nhiều hiệp. Quy tắc tăng tải: khi làm được nhiều hơn mục tiêu 1–2 lần lặp thì tăng tải 2–10%.",
+      "numbers": "Tần suất: người mới 2–3 ngày/tuần; trung cấp 3–4; nâng cao 4–5. Người mới: tải 8–12RM. Tăng cơ: nhấn 6–12RM, nghỉ 1–2 phút. Sức bền cơ: >15 lần, nghỉ <90 giây. Tăng tải 2–10% khi vượt mục tiêu 1–2 lần lặp. Tốc độ vừa: 1–2 giây lên, 1–2 giây xuống.",
+      "apply_vi": "Lịch 5 buổi nặng/tuần cao hơn mức ACSM dành cho người mới (2–3 buổi toàn thân), nên bắt buộc phải CHIA NHÓM CƠ để mỗi nhóm cơ chỉ bị tập nặng 2 lần/tuần và khối lượng mỗi buổi thấp (buổi 30–45 phút). Dùng vùng 6–12 lần cho bài chính, nghỉ 60–120 giây. Chuyển quy tắc 'tăng 2–10% khi dư 1–2 lần' thành quy tắc bodyweight: khi mọi hiệp chạm đỉnh khoảng lặp thì lên biến thể khó hơn. Tuần 1 của Series 1 giữ RPE 6–7 vì 5 buổi nặng/tuần là tần suất của người tập nâng cao.",
+      "source_title": "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults",
+      "source_org_or_authors": "American College of Sports Medicine (ACSM)",
+      "year": "2009",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "A. Tần suất tập và nghỉ giữa các buổi",
+      "claim_vi": "ACSM (2011, Garber và cs.) khuyến nghị người trưởng thành tập kháng lực cho mỗi nhóm cơ lớn 2–3 ngày/tuần và để ít nhất 48 giờ giữa hai buổi tập cùng một nhóm cơ. Cơ sở sinh lý: tổng hợp protein cơ tăng mạnh trong khoảng 24 giờ sau buổi tập nặng và gần về mức nền sau khoảng 36 giờ (MacDougall 1995); ở người đã quen tập, đáp ứng này ngắn hơn.",
+      "numbers": "Mỗi nhóm cơ lớn 2–3 ngày/tuần; nghỉ ≥48 giờ giữa 2 buổi cùng nhóm cơ; 2–4 hiệp, 8–12 lần; nghỉ giữa hiệp 2–3 phút (số hiệp/lần/nghỉ theo bảng khuyến nghị của bài gốc, chưa hiện trong đoạn trích tìm kiếm; mốc 48 giờ được hai bản tóm tắt hướng dẫn ACSM trong kết quả tìm kiếm xác nhận). MacDougall 1995: tổng hợp protein cơ +109% ở 24 giờ, chỉ còn +14% (không có ý nghĩa thống kê) ở 36 giờ. Sách NSCA: giữa 2 buổi cùng nhóm cơ nên có ít nhất 1 nhưng không quá 3 ngày nghỉ (chưa xác minh qua tìm kiếm).",
+      "apply_vi": "Đây là nguồn gốc của quy tắc cứng 'mỗi nhóm cơ nghỉ tối thiểu 48 giờ trước khi bị tập nặng lần nữa'. Với lịch Đẩy (N1) – Kéo (N2) – Chân (N3) – Nhẹ (N4) – Thân trên (N5) – Thân dưới + bụng (N6) – Tự do (N7), khoảng cách thực tế là 72–96 giờ cho mọi nhóm cơ lớn, tức dư an toàn so với mốc 48 giờ và không vượt quá 3 ngày nghỉ giữa hai lần. Ghi mốc này vào restMatrix và recovery.betweenDays. Mốc 48–72 giờ xuất phát chủ yếu từ nghiên cứu cấp tính, nên trình bày như ngưỡng an toàn tối thiểu chứ không phải con số tối ưu chính xác.",
+      "source_title": "Quantity and Quality of Exercise for Developing and Maintaining Cardiorespiratory, Musculoskeletal, and Neuromotor Fitness in Apparently Healthy Adults: Guidance for Prescribing Exercise",
+      "source_org_or_authors": "American College of Sports Medicine (Garber CE và cộng sự)",
+      "year": "2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21694556/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "A. Tần suất tập và nghỉ giữa các buổi",
+      "claim_vi": "Phân tích gộp của Schoenfeld, Ogborn & Krieger (2016): khi tổng khối lượng tương đương, tập mỗi nhóm cơ 2 lần/tuần cho tăng cơ tốt hơn 1 lần/tuần; kết luận là các nhóm cơ lớn nên được tập ít nhất 2 lần/tuần, còn 3 lần có hơn 2 lần hay không thì chưa rõ. Các phân tích sau (Schoenfeld, Grgic & Krieger 2019; Grgic và cs. 2019) cho thấy khi khối lượng tuần bằng nhau thì tần suất ảnh hưởng rất ít — tần suất chủ yếu là công cụ để chia khối lượng.",
+      "numbers": "Hiệu ứng tăng cơ: tần suất cao 0,49 so với tần suất thấp 0,30 (P = 0,002; giá trị 0,30 theo tóm tắt bài báo, đoạn trích tìm kiếm bị cắt sau 0,49); phạm vi so sánh 1–3 buổi/tuần cho mỗi nhóm cơ. Phân tích 2019: khi khối lượng bằng nhau, khác biệt giữa 1, 2, 3 lần/tuần là nhỏ.",
+      "apply_vi": "Giữ đúng 2 lần tập nặng/tuần cho mỗi nhóm cơ (khớp ràng buộc F của chương trình). Không cần ép lên 3 lần/tuần; thay vào đó chia tổng số hiệp tuần cho 2 buổi (ví dụ ngực: khoảng 60% ở ngày Đẩy, 40% ở ngày Thân trên) để mỗi buổi ngắn và chất lượng hiệp cao.",
+      "source_title": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
+      "source_org_or_authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+      "year": "2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27102172/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "A. Tần suất tập và nghỉ giữa các buổi",
+      "claim_vi": "Tuyên bố lập trường mới của ACSM (2026) — tổng quan của 137 tổng quan hệ thống với hơn 30.000 người, thay thế bản 2009 — nhấn mạnh: điều quan trọng nhất là tập đều tất cả nhóm cơ lớn ít nhất 2 buổi/tuần; để tăng cơ nên đạt khối lượng tuần cao hơn (khoảng từ 10 hiệp/nhóm cơ/tuần) và chú trọng pha hạ (eccentric); để tăng sức mạnh dùng tải nặng (≥80% 1RM) 2–3 hiệp với biên độ đầy đủ. Tập đến kiệt sức hoàn toàn, loại dụng cụ (máy hay tạ tự do) và chu kỳ hóa phức tạp KHÔNG tạo khác biệt nhất quán.",
+      "numbers": "137 tổng quan hệ thống, >30.000 người; ≥2 buổi/tuần; tăng cơ ≥10 hiệp/nhóm cơ/tuần; sức mạnh ≥80% 1RM × 2–3 hiệp; sức bật 30–70% 1RM với pha lên nhanh. Med Sci Sports Exerc 58(4):851–872. (Số liệu lấy từ tóm tắt và tài liệu truyền thông của ACSM, chưa đọc toàn văn.)",
+      "apply_vi": "Dùng làm nguyên tắc số 1 trong 'principles': đều đặn + mỗi nhóm cơ 2 lần/tuần + khoảng 10 hiệp/tuần quan trọng hơn chương trình cầu kỳ. Điều này cho phép thiết kế đơn giản, không cần máy tập: bài bodyweight hoàn toàn hợp lệ. Không yêu cầu làm đến kiệt sức; dừng trước khi hỏng kỹ thuật. Nhấn pha hạ có kiểm soát (2–3 giây) trong trường tempo.",
+      "source_title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+      "source_org_or_authors": "American College of Sports Medicine (ACSM); nhóm tác giả có Phillips SM",
+      "year": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "B. Khối lượng tuần, khoảng lặp và mức gắng sức",
+      "claim_vi": "Phân tích gộp liều–đáp ứng (Schoenfeld, Ogborn & Krieger 2017): càng nhiều hiệp/tuần cho một nhóm cơ thì tăng cơ càng nhiều, theo bậc: dưới 5 hiệp < 5–9 hiệp < từ 10 hiệp trở lên. Dữ liệu thời điểm đó chưa đủ để kết luận trên 10 hiệp có lợi thêm bao nhiêu.",
+      "numbers": "34 nhóm can thiệp từ 15 nghiên cứu; số hiệp tuần (biến liên tục) có ảnh hưởng P = 0,002; mỗi hiệp thêm ≈ +0,023 đơn vị hiệu ứng ≈ +0,37% tăng cơ; ba mức <5, 5–9, ≥10 hiệp/tuần tương ứng tăng khoảng 5,4%, 6,6%, 9,8% (xu hướng P = 0,074). Các số ES và % lấy theo tóm tắt/toàn văn bài báo; đoạn trích tìm kiếm chỉ hiện 34 nhóm/15 nghiên cứu và hai giá trị P.",
+      "apply_vi": "Mốc cho Series 1: mỗi nhóm cơ lớn khoảng 8–12 hiệp nặng/tuần, hướng tới ≥10; không để nhóm nào (đặc biệt đùi sau, bắp chân, vai sau) dưới 5 hiệp/tuần. Vì lợi ích tăng nhưng giảm dần, Series 1 không cần vượt 12–14 hiệp.",
+      "source_title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+      "source_org_or_authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+      "year": "2017 (đăng trực tuyến 2016)",
+      "url": "https://researchgate.net/profile/Brad-Schoenfeld/publication/305455324_Dose-response_relationship_between_weekly_resistance_training_volume_and_increases_in_muscle_mass_A_systematic_review_and_meta-analysis/links/59dc0269458515e9ab4527d6/Dose-response-relationship-between-weekly-resistance-training-volume-and-increases-in-muscle-mass-A-systematic-review-and-meta-analysis.pdf",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "B. Khối lượng tuần, khoảng lặp và mức gắng sức",
+      "claim_vi": "Ở người đã có kinh nghiệm tập, tổng quan hệ thống của Baz-Valle và cs. (2022) đề xuất 12–20 hiệp/nhóm cơ/tuần là mức chuẩn tối ưu cho tăng cơ; trên 20 hiệp không hơn rõ (trừ tay sau). Hồi quy gộp của Pelland và cs. cho thấy quan hệ liều–đáp ứng dương nhưng lợi ích giảm dần, và cách đếm hợp lý nhất là 'hiệp phân số': hiệp tác động gián tiếp lên một nhóm cơ chỉ tính 0,5 hiệp.",
+      "numbers": "Phân loại: thấp <12, vừa 12–20, cao >20 hiệp/nhóm cơ/tuần; 7 nghiên cứu (6 vào phân tích gộp), nam trẻ đã tập luyện; vừa so với cao: đùi trước p = 0,19, tay trước p = 0,59, tay sau p = 0,01 (nghiêng về cao). Pelland: hiệp trực tiếp = 1, hiệp gián tiếp = 0,5 (bản preprint, chưa bình duyệt tại thời điểm đăng).",
+      "apply_vi": "Thang khối lượng theo series: Series 1 khoảng 8–12 (trần 14) hiệp/nhóm cơ/tuần, Series 2 khoảng 10–16, Series 3 khoảng 12–18 — tức đi từ mốc khoảng 10 hiệp của người mới lên vùng 12–20 hiệp của người đã tập, không vượt 20. Khi đếm hiệp cho từng nhóm cơ: cơ chính = 1 hiệp, cơ hỗ trợ = 0,5 hiệp (ví dụ chống đẩy: ngực 1, tay sau 0,5, vai 0,5; kéo xà/row: lưng 1, tay trước 0,5) để bảng khối lượng trung thực và không dồn quá tải lên tay và vai.",
+      "source_title": "A Systematic Review of the Effects of Different Resistance Training Volumes on Muscle Hypertrophy",
+      "source_org_or_authors": "Baz-Valle E, Balsalobre-Fernández C, Alix-Fages C, Santos-Concejero J",
+      "year": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "B. Khối lượng tuần, khoảng lặp và mức gắng sức",
+      "claim_vi": "Tải nhẹ làm sát ngưỡng kiệt sức vẫn tăng cơ tương đương tải nặng: phân tích gộp 21 nghiên cứu (Schoenfeld và cs. 2017) cho thấy phì đại cơ tương tự giữa tải ≤60% 1RM và >60% 1RM; tải nặng chỉ hơn ở sức mạnh tối đa 1RM. Morton và cs. (2016): 20–25 lần/hiệp (khoảng 30–50% 1RM) so với 8–12 lần/hiệp (khoảng 75–90% 1RM), đều làm đến kiệt sức, cho tăng cơ như nhau ở nam đã tập luyện. Giới hạn dưới: tải quá nhẹ (khoảng 20% 1RM) kém hiệu quả (Lasevicius và cs. 2018).",
+      "numbers": "21 nghiên cứu; ngưỡng phân loại 60% 1RM; sức mạnh đẳng trường không khác biệt. Morton 2016: 49 nam đã tập, 3 hiệp × 20–25 lần (30–50% 1RM) so với 8–12 lần (75–90% 1RM), 12 tuần. Lasevicius 2018: 20% 1RM tăng thiết diện cơ khoảng 9–11% so với khoảng 20–25% ở 40–80% 1RM sau 12 tuần (các số % theo tóm tắt bài báo, chưa hiện trong đoạn trích tìm kiếm).",
+      "apply_vi": "Bài bodyweight đủ để tăng cơ nếu hiệp đủ khó: chọn biến thể sao cho làm được khoảng 6–15 lần (tối đa khoảng 20) và dừng cách kiệt sức 1–3 lần. Nếu một bài làm được hơn 20 lần/hiệp (ví dụ chống đẩy thường với người đã làm được khoảng 40 cái) thì bài đó quá nhẹ và tốn thời gian → chuyển lên biến thể khó hơn (kê cao chân, xuống sâu hơn, chậm hơn, một bên, thêm dây kháng lực hoặc ba lô). Sức mạnh tối đa cần tải nặng hơn, nên mỗi mẫu chuyển động nên có 1 bài ở vùng 6–10 lần.",
+      "source_title": "Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis",
+      "source_org_or_authors": "Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW",
+      "year": "2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28834797/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "B. Khối lượng tuần, khoảng lặp và mức gắng sức",
+      "claim_vi": "Chống đẩy tăng tiến theo biến thể (calisthenics) cải thiện sức mạnh thân trên và độ dày cơ tương đương đẩy ngực với tạ: sau 4 tuần, 3 buổi/tuần, hai nhóm không khác nhau về độ dày cơ và các chỉ số sức mạnh khác; nhóm chống đẩy tiến bộ hơn hẳn ở thang biến thể chống đẩy.",
+      "numbers": "23 nam tập luyện mức vừa (nhóm chống đẩy n = 14, nhóm đẩy ngực n = 9); 3 buổi/tuần × 4 tuần; tăng tiến bằng cách đổi sang biến thể khó dần.",
+      "apply_vi": "Bằng chứng trực tiếp cho mô hình 'series 4 tuần + thang biến thể': thiết kế mỗi ô bài tập thành thang 3 mức (dễ/chuẩn/khó) và cho lên mức khi đạt đỉnh khoảng lặp. Một series 4 tuần đủ dài để đo được tiến bộ ở bài kiểm tra cuối (ngày 29). Cỡ mẫu nhỏ nên dùng như bằng chứng hỗ trợ, không phải chứng minh tuyệt đối.",
+      "source_title": "Effect of Progressive Calisthenic Push-up Training on Muscle Strength and Thickness",
+      "source_org_or_authors": "Kotarsky CJ, Christensen BK, Miller JS, Hackney KJ",
+      "year": "2018",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29466268/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "B. Khối lượng tuần, khoảng lặp và mức gắng sức",
+      "claim_vi": "Chống đẩy với tải tương đương 40% 1RM cho tăng cơ và sức mạnh tương đương đẩy ngực tải nhẹ sau 8 tuần (Kikuchi & Nakazato 2017). Khi cần tải nặng hơn, chống đẩy có dây kháng lực ở mức 6RM cho mức tăng sức mạnh tương đương đẩy ngực 6RM sau 5 tuần (Calatayud và cs. 2015). Một chương trình calisthenics 8 tuần, 3 buổi/tuần ở nam chưa tập cải thiện tư thế, sức mạnh và thành phần cơ thể mà không cần dụng cụ lớn (Thomas và cs. 2017).",
+      "numbers": "Kikuchi: 18 nam chưa tập (9 + 9), 3 hiệp, 2 buổi/tuần × 8 tuần, tải 40% 1RM. Calatayud: 30 sinh viên có kinh nghiệm tập, 6RM, 5 tuần, 1RM và 6RM tăng tương đương ở hai nhóm. Thomas: 28 nam, 8 tuần, chống đẩy +16,4%, kéo xà +39,2%, khối mỡ 14,8 ± 5,1 so với 11,4 ± 5,9 (p < 0,01; đơn vị và chiều trước/sau cần đối chiếu toàn văn).",
+      "apply_vi": "Bạn bè ở mức 1–2 có thể tăng cơ bằng chống đẩy thường hoặc kê tay cao. Với người đã mạnh (mức 3), bộ dây kháng lực ở Series 1 không chỉ để hỗ trợ kéo xà mà còn để TĂNG tải cho chống đẩy (vòng dây qua lưng) nhằm đưa bài về vùng 6–10 lần. Dùng số liệu Thomas làm kỳ vọng thực tế khi mô tả series: sau khoảng 8 tuần (2 series) có thể thấy rõ thay đổi ở sức kéo, sức đẩy và lượng mỡ.",
+      "source_title": "Low-load bench press and push-up induce similar muscle hypertrophy and strength gain",
+      "source_org_or_authors": "Kikuchi N, Nakazato K",
+      "year": "2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29541130/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "B. Khối lượng tuần, khoảng lặp và mức gắng sức",
+      "claim_vi": "Không cần tập đến kiệt sức hoàn toàn để tăng cơ: phân tích gộp của Refalo và cs. (2023) chỉ thấy lợi thế rất nhỏ của tập đến 'thất bại' so với dừng sớm, và không có lợi thế khi so thất bại tức thời thực sự với không thất bại. Hồi quy gộp của Robinson và cs. (2024) cho thấy tăng cơ tốt hơn khi hiệp kết thúc gần kiệt sức hơn, còn tăng sức mạnh gần như không phụ thuộc. Với tải nhẹ/nhiều lần lặp, mức gắng sức cao quan trọng hơn (Lasevicius và cs. 2022).",
+      "numbers": "Refalo 2023: 15 nghiên cứu; thất bại (mọi định nghĩa) so với không thất bại: ES = 0,19 (KTC 95% 0,00–0,37; p = 0,045); thất bại tức thời so với không thất bại: ES = 0,12 (KTC 95% −0,13 đến 0,37; p = 0,343). Robinson 2024: Sports Medicine 54:2209–2231, số lần còn dư ở nhóm không thất bại là ước lượng.",
+      "apply_vi": "Quy định mức gắng sức bằng RPE và số lần còn dư: tuần 1 RPE 6–7 (dư 3–4 lần), tuần 2 RPE 7–8 (dư 2–3), tuần 3 RPE 8–9 (dư 1–2), tuần 4 giảm tải RPE 6–7. Chỉ cho phép hiệp cuối của bài an toàn (chống đẩy, row, kéo xà có hỗ trợ) chạm sát kiệt sức; các bài bản lề hông, bụng và mọi bài tải lên lưng dưới luôn dừng dư ít nhất 2–3 lần với kỹ thuật sạch. Vì bài bodyweight thuộc loại 'tải nhẹ', không dừng quá sớm (dư hơn 4 lần) ở tuần 2–3.",
+      "source_title": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis",
+      "source_org_or_authors": "Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ",
+      "year": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36334240/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "C. Nghỉ giữa hiệp và phương pháp tiết kiệm thời gian",
+      "claim_vi": "Thử nghiệm ngẫu nhiên của Schoenfeld và cs. (2016): ở nam trẻ đã tập luyện, nghỉ 3 phút giữa hiệp cho mức tăng sức mạnh và độ dày cơ lớn hơn nghỉ 1 phút khi các biến khác giống nhau (nghỉ quá ngắn làm giảm số lần lặp và khối lượng tải của các hiệp sau).",
+      "numbers": "21 nam đã tập; nghỉ 1 phút so với 3 phút; 3 hiệp × 8–12RM, 7 bài, 3 buổi/tuần, 8 tuần (chi tiết số bài và số tuần theo toàn văn, chưa hiện trong đoạn trích tìm kiếm).",
+      "apply_vi": "Không rút nghỉ xuống 30–45 giây cho bài đa khớp chính với lý do 'đốt mỡ' — làm vậy giảm chất lượng hiệp và kết quả tăng cơ. Muốn tiết kiệm thời gian thì dùng hiệp ghép đối kháng (đẩy + kéo) thay vì cắt nghỉ. Bài nặng nhất của mức 3 (6–8 lần) được nghỉ 120 giây.",
+      "source_title": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men",
+      "source_org_or_authors": "Schoenfeld BJ và cộng sự",
+      "year": "2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "C. Nghỉ giữa hiệp và phương pháp tiết kiệm thời gian",
+      "claim_vi": "Phân tích gộp Bayes của Singer và cs. (2024): nghỉ giữa hiệp trên 60 giây có lợi nhỏ cho tăng cơ so với nghỉ ngắn hơn, nhưng nghỉ trên 90 giây không cho thêm khác biệt đáng kể; kết quả không đổi dù tập đến kiệt sức hay dừng sớm. Tổng quan trước đó của Grgic và cs. (2017): với người chưa tập, nghỉ ngắn hay dài đều hiệu quả; người đã có kinh nghiệm hưởng lợi từ nghỉ dài hơn.",
+      "numbers": "9 nghiên cứu, 19 phép đo (đùi 10, tay 6, toàn thân 3); lợi ích nhỏ khi nghỉ >60 giây; không khác biệt đáng kể khi >90 giây; độ không đồng nhất cao. Bài báo dẫn khuyến nghị NSCA 30–90 giây cho tăng cơ. ACSM 2009: 1–2 phút cho tăng cơ. Tài liệu NSCA: 1–2 phút cho bài phụ một khớp, 2–5 phút cho bài đa khớp tải nặng.",
+      "apply_vi": "Chốt đồng hồ nghỉ của app: 90–120 giây sau hiệp đa khớp nặng (6–10 lần sát kiệt sức: chống đẩy biến thể khó, kéo xà, squat một chân), 60–90 giây sau hiệp vừa (10–15 lần), 30–60 giây sau bài bụng, bài cô lập, bài dễ. Không đặt nghỉ dưới 60 giây cho bài đa khớp chính; không cần quá 120 giây vì tốn thời gian mà không thêm lợi ích tăng cơ rõ. Bạn bè ở mức 1 có thể dùng cận dưới của mỗi khoảng.",
+      "source_title": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy",
+      "source_org_or_authors": "Singer A, Wolf M, Generoso L, và cộng sự (tác giả liên hệ: Schoenfeld BJ)",
+      "year": "2024",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11349676/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "C. Nghỉ giữa hiệp và phương pháp tiết kiệm thời gian",
+      "claim_vi": "Tổng quan 'No Time to Lift?' (Iversen và cs. 2021) về tập tiết kiệm thời gian: ưu tiên bài đa khớp, hai bên, biên độ đầy đủ; tối thiểu 4 hiệp/nhóm cơ/tuần; tải 6–15RM (có thể 15–40 lần nếu làm đến kiệt sức); khối lượng tuần quan trọng hơn tần suất. Hiệp ghép (superset), drop set và rest-pause giảm khoảng một nửa thời gian buổi tập mà vẫn giữ khối lượng — hợp cho tăng cơ hơn là sức mạnh tối đa. Khởi động chỉ cần đặc thù theo bài; chỉ ưu tiên giãn cơ nếu mục tiêu là độ dẻo.",
+      "numbers": "≥4 hiệp/nhóm cơ/tuần; 6–15RM (15–40 lần nếu đến kiệt sức); superset, drop set, rest-pause giảm khoảng 50% thời gian; nên có ít nhất 1 bài đẩy chân, 1 bài kéo thân trên, 1 bài đẩy thân trên.",
+      "apply_vi": "Theo công thức thời lượng của chương trình, buổi 30–45 phút (trừ 10–12 phút khởi động + giãn cơ) chỉ chứa khoảng 12–15 hiệp chính nếu tập hiệp thường → mỗi buổi chọn 4–6 bài, ưu tiên đa khớp; bài cô lập chỉ dành cho nhóm hay bị thiếu (vai sau, bắp chân, đùi sau, liên sườn). Ngày Thân trên (N5) dùng hiệp ghép đẩy + kéo để đủ khối lượng. Khởi động 5–6 phút nên gồm động tác động + 1 hiệp nhẹ của bài đầu tiên. Mốc 4 hiệp/tuần là sàn tối thiểu cho tuần giảm tải hoặc tuần bận.",
+      "source_title": "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review",
+      "source_org_or_authors": "Iversen VM, Norum M, Schoenfeld BJ, Fimland MS",
+      "year": "2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34125411/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "C. Nghỉ giữa hiệp và phương pháp tiết kiệm thời gian",
+      "claim_vi": "Phân tích gộp về superset (Zhang và cs. 2025): so với hiệp thường, superset cho tổng số lần lặp và khối lượng tải tương đương nhưng buổi tập ngắn hơn và hiệu suất cao hơn; riêng kiểu ghép cơ đối kháng (đẩy–kéo) còn làm được NHIỀU lần lặp hơn; thích nghi dài hạn về sức mạnh, sức bền cơ và tăng cơ không khác đáng kể. Cảnh báo: thử nghiệm 10 tuần của Iversen và cs. (2024) cho thấy superset bài đa khớp toàn thân làm giảm nhẹ mức tăng sức mạnh tối đa ở một số bài, và superset cho cảm giác gắng sức cao hơn.",
+      "numbers": "Zhang 2025: 19 nghiên cứu, 313 người; hiệu suất tập SMD = 1,74 (p = 0,01); ghép đối kháng: số lần lặp SMD = 0,68 (p = 0,01). Iversen 2024: 10 tuần, 2 buổi/tuần; nhóm hiệp thường tăng bài kéo xà máy nhiều hơn 5,2 kg (p = 0,033); thành phần cơ thể cải thiện như nhau; thời gian buổi tập giảm gần một nửa.",
+      "apply_vi": "Dùng hiệp ghép đối kháng (1 bài đẩy + 1 bài kéo, hoặc thân trên + thân dưới) ở ngày Thân trên (N5) và có thể ở ngày Thân dưới + bụng (N6): làm bài A → chuyển ngay sang bài B → nghỉ chung 60–90 giây; điền 'pairWith' cho cả hai. Không ghép hai bài cùng nhóm cơ. Giữ bài nặng nhất đầu buổi của N1–N3 ở dạng hiệp thường với nghỉ đủ 90–120 giây để bảo toàn sức mạnh; không ghép bài kỹ thuật khó hoặc bài tải lên lưng dưới.",
+      "source_title": "Superset Versus Traditional Resistance Training Prescriptions: A Systematic Review and Meta-analysis Exploring Acute and Chronic Effects on Mechanical, Metabolic, and Perceptual Variables",
+      "source_org_or_authors": "Zhang X, Weakley J, và cộng sự",
+      "year": "2025",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/11908",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "D. Cách chia buổi cho 5 ngày nặng/tuần",
+      "claim_vi": "Chia nhóm cơ (split) hay tập toàn thân (full-body) không tạo khác biệt đáng kể về sức mạnh và tăng cơ khi tổng khối lượng tuần bằng nhau (Ramos-Campo và cs. 2024) → có thể chọn cách chia theo lịch, sở thích và khả năng hồi phục. Với 5 buổi nặng/tuần, bố cục lai Đẩy/Kéo/Chân + Thân trên/Thân dưới (PPL + Upper/Lower) là cách phổ biến để mỗi nhóm cơ được tập 2 lần/tuần.",
+      "numbers": "14 nghiên cứu, 392 người, can thiệp 4–12 tuần; 12/14 nghiên cứu cân bằng khối lượng giữa hai nhóm (theo các bản tóm tắt thứ cấp). Bố cục PPLUL điển hình: Đẩy – Kéo – Chân – nghỉ – Thân trên – Thân dưới – nghỉ; khoảng cách giữa 2 lần tập nặng của cùng nhóm cơ: 72–96 giờ.",
+      "apply_vi": "Không có bằng chứng cho thấy một bố cục khác 'tốt hơn rõ rệt', nên giữ bố cục đề xuất: N1 Đẩy, N2 Kéo, N3 Chân, N4 Nhẹ, N5 Thân trên, N6 Thân dưới + bụng, N7 tự do. Lý do chọn split thay vì full-body: 5 ngày nặng kiểu full-body sẽ vi phạm quy tắc nghỉ 48 giờ, còn split cho mọi nhóm cơ 72–96 giờ. Vì thân trên có 3 buổi (N1, N2, N5) mà chân chỉ có 2 (N3, N6), phải cân lại bằng số hiệp: tổng hiệp chân và chuỗi cơ sau ≥ tổng hiệp đẩy, và tổng hiệp kéo ≥ tổng hiệp đẩy. Xem bảng bố cục tuần để biết các điểm dễ vi phạm (vai sau, lưng dưới, bụng).",
+      "source_title": "Efficacy of Split Versus Full-Body Resistance Training on Strength and Muscle Growth: A Systematic Review With Meta-Analysis",
+      "source_org_or_authors": "Ramos-Campo DJ và cộng sự",
+      "year": "2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38595233/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. Tái cấu trúc cơ thể, bước chân và hoạt động aerobic",
+      "claim_vi": "Tái cấu trúc cơ thể (giảm mỡ và tăng cơ cùng lúc) là có thật: thường gặp nhất ở người mới tập, người quay lại tập và người có mỡ cơ thể cao, nhưng tổng quan của Barakat và cs. (2020) cho thấy cả người đã tập luyện cũng đạt được. Mức độ phụ thuộc vào trình độ tập, chất lượng chương trình và thành phần cơ thể ban đầu. Hai đòn bẩy chính là tập kháng lực tăng tiến và dinh dưỡng giàu đạm; giấc ngủ là yếu tố ngoài tập luyện quan trọng.",
+      "numbers": "Khuyến nghị thực hành của bài (theo toàn văn, chưa xác nhận lại qua đoạn trích tìm kiếm): tập kháng lực tăng tiến ≥3 buổi/tuần; đạm 2,6–3,5 g/kg khối nạc/ngày; ưu tiên số lượng và chất lượng giấc ngủ; theo dõi tiến độ để điều chỉnh. Một bản tóm tắt thứ cấp ghi khoảng 70% đối tượng cải thiện thành phần cơ thể khi ăn giàu đạm. Strength Cond J 42(5):7–21.",
+      "apply_vi": "Người tập chính (mới với calisthenics, chưa từng tập kéo, mục tiêu giảm mỡ + tăng cơ) thuộc nhóm có khả năng tái cấu trúc cao → KHÔNG cần chia giai đoạn 'xả' rồi 'siết'; chạy thẳng 3 series với thâm hụt năng lượng nhỏ, đạm cao và ngủ đủ. Ngày 30 nên đo vòng eo, cân nặng, ảnh chụp và so số lần lặp ở bài kiểm tra (không chỉ nhìn cân nặng), vì tái cấu trúc thường làm cân nặng ít đổi. Mức đạm cụ thể để phần dinh dưỡng chốt; sàn tối thiểu khoảng 1,6 g/kg cân nặng/ngày (Morton và cs. 2018).",
+      "source_title": "Body Recomposition: Can Trained Individuals Build Muscle and Lose Fat at the Same Time?",
+      "source_org_or_authors": "Barakat C, Pearson J, Escalante G, Campbell B, De Souza EO",
+      "year": "2020",
+      "url": "https://www.ovid.com/jnls/nsca-scj/fulltext/10.1519/ssc.0000000000000584~body-recomposition-can-trained-individuals-build-muscle-and",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "E. Tái cấu trúc cơ thể, bước chân và hoạt động aerobic",
+      "claim_vi": "Thâm hụt năng lượng làm giảm mức tăng khối nạc do tập kháng lực nhưng không làm giảm rõ mức tăng sức mạnh; thâm hụt khoảng 500 kcal/ngày đủ để triệt tiêu tăng khối nạc (phân tích gộp và hồi quy gộp của Murphy & Koehler 2022).",
+      "numbers": "Khối nạc: ES = −0,57 (p = 0,02); sức mạnh: ES = −0,31 (p = 0,28); ngưỡng khoảng 500 kcal/ngày; thâm hụt càng lớn thì khối nạc càng giảm (quan hệ tuyến tính). Phần lớn đối tượng là người ít vận động mới bắt đầu tập.",
+      "apply_vi": "Để vừa giảm mỡ vừa giữ và tăng cơ, thực đơn nên đặt thâm hụt NHỎ (khoảng 200–400 kcal/ngày, không vượt 500 kcal/ngày) thay vì ăn kiêng gắt; phần thâm hụt còn lại đến từ bước chân hằng ngày. Trong app: nếu số lần lặp ở các bài chính tụt 2 tuần liền kèm cân giảm nhanh hơn khoảng 0,4–0,5 kg/tuần (tương ứng thâm hụt trên 500 kcal/ngày) thì nhắc ăn thêm. Sức mạnh vẫn tăng được khi thâm hụt nhẹ, nên bài kiểm tra ngày 29 vẫn là thước đo tiến bộ hợp lệ.",
+      "source_title": "Energy deficiency impairs resistance training gains in lean mass but not strength: A meta-analysis and meta-regression",
+      "source_org_or_authors": "Murphy C, Koehler K",
+      "year": "2022",
+      "url": "https://www.pubmed.gov/34623696/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. Tái cấu trúc cơ thể, bước chân và hoạt động aerobic",
+      "claim_vi": "Tập aerobic kết hợp với tập sức mạnh KHÔNG làm giảm tăng cơ và sức mạnh tối đa (phân tích gộp cập nhật 43 nghiên cứu, Schumann và cs. 2022); chỉ sức mạnh bột phát bị giảm nhẹ, chủ yếu khi hai loại tập nằm chung một buổi. Kết quả không phụ thuộc loại aerobic, tần suất, trình độ hay tuổi.",
+      "numbers": "43 nghiên cứu; SMD sức mạnh tối đa −0,06 (KTC 95% −0,20 đến 0,09; p = 0,446); phì đại cơ −0,01 (−0,16 đến 0,18; p = 0,919); sức mạnh bột phát −0,28 (−0,48 đến −0,08; p = 0,007); giảm rõ hơn khi tập chung buổi (p = 0,043) so với tách nhau ít nhất 3 giờ.",
+      "apply_vi": "Yên tâm đưa đi bộ nhanh và cardio nhẹ vào ngày Nhẹ (N4), ngày tự do và mục tiêu bước chân hằng ngày — không 'ăn mất cơ'. Bài kết thúc (finisher) ít va chạm 4–8 phút ở N6 đặt SAU phần sức mạnh. Chương trình không có mục tiêu bật nhảy nên hạn chế nhỏ về sức mạnh bột phát không đáng lo. Giữ cardio ở cường độ nhẹ–vừa, ít va chạm để không cộng thêm mỏi cho chân và lưng dưới trước ngày Chân.",
+      "source_title": "Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis",
+      "source_org_or_authors": "Schumann M, Feuerbacher JF, Sünkeler M, và cộng sự",
+      "year": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34757594/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. Tái cấu trúc cơ thể, bước chân và hoạt động aerobic",
+      "claim_vi": "WHO (2020): người trưởng thành nên tích lũy 150–300 phút/tuần hoạt động aerobic cường độ vừa, hoặc 75–150 phút/tuần cường độ mạnh (hoặc kết hợp tương đương), và tập tăng cường cơ ở cường độ vừa trở lên cho tất cả nhóm cơ lớn ít nhất 2 ngày/tuần; nên giảm thời gian ngồi và thay bằng vận động ở bất kỳ cường độ nào; vượt mức trên còn có lợi thêm.",
+      "numbers": "150–300 phút cường độ vừa hoặc 75–150 phút cường độ mạnh mỗi tuần; tăng cường cơ ≥2 ngày/tuần (khuyến nghị mạnh, chứng cứ mức trung bình); chưa đủ chứng cứ để đặt ngưỡng thời gian ngồi. Br J Sports Med 2020;54:1451–1462.",
+      "apply_vi": "Chương trình đã vượt xa phần 'tăng cường cơ' (5 ngày so với tối thiểu 2). Phần còn thiếu là aerobic: 5 buổi kháng lực không tự động đủ 150 phút aerobic cường độ vừa. Bù bằng đi bộ nhanh 20–30 phút trong ngày Nhẹ (N4), gợi ý đi bộ hoặc đạp xe 30–60 phút ở ngày tự do (N7), cộng mục tiêu bước chân hằng ngày để đạt ít nhất 150 phút/tuần. Ghi con số này trong recovery.steps và freeDayIdeas.",
+      "source_title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+      "source_org_or_authors": "World Health Organization (Bull FC và cộng sự)",
+      "year": "2020",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7719906/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. Tái cấu trúc cơ thể, bước chân và hoạt động aerobic",
+      "claim_vi": "Bước chân hằng ngày: phân tích gộp 15 đoàn hệ (Paluch và cs. 2022) cho thấy càng nhiều bước/ngày thì nguy cơ tử vong càng thấp, lợi ích chững lại ở khoảng 8.000–10.000 bước/ngày với người dưới 60 tuổi. Với kiểm soát cân nặng: một phân tích gộp 14 thử nghiệm công bố năm 2026 ghi nhận người giữ được cân sau khi giảm thường duy trì từ khoảng 8.500 bước/ngày; mỗi 1.000 bước tăng thêm gắn với việc giữ được thêm khoảng 1,1–1,3% mức giảm cân.",
+      "numbers": "Paluch 2022: tỉ số nguy cơ so với nhóm ít bước nhất là 0,60 / 0,55 / 0,47 cho tứ phân vị 2 / 3 / 4; ngưỡng chững 8.000–10.000 bước (<60 tuổi) và 6.000–8.000 bước (≥60 tuổi) theo tóm tắt bài báo — đoạn trích tìm kiếm chỉ hiện 'mức chững thay đổi theo tuổi'. Phân tích 2026 (qua bài báo chí): khoảng 7.200 bước lúc đầu → 8.400–8.500 bước trong giai đoạn giảm cân. Năng lượng tiêu hao ngoài tập luyện (NEAT) có thể chênh tới khoảng 2.000 kcal/ngày giữa những người cùng cỡ.",
+      "apply_vi": "Đặt mục tiêu trong recovery.steps: nền 8.000 bước/ngày, hướng tới 8.000–10.000; nếu hiện đang thấp thì tăng dần khoảng 1.000 bước/ngày mỗi tuần. Bước chân là cách tạo thâm hụt năng lượng nhẹ nhàng nhất cho mục tiêu giảm mỡ mà không tăng mỏi cho cơ và lưng dưới; ngày Nhẹ và ngày tự do nên đạt cận trên. App chỉ cần nhắc và cho nhập tay số bước.",
+      "source_title": "Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts",
+      "source_org_or_authors": "Paluch AE và cộng sự (Steps for Health Collaborative)",
+      "year": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35247352/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "F. Tăng tiến, giảm tải và cách tăng tải cho bài bodyweight",
+      "claim_vi": "Tăng tiến bằng cách thêm số lần lặp (giữ nguyên tải) hiệu quả tương đương tăng tải (giữ nguyên số lần) cho tăng cơ, sức mạnh và sức bền cơ trong 8 tuần (Plotkin và cs. 2022). Vì vậy 'tăng tiến kép' — thêm lần lặp trước, đạt đỉnh khoảng lặp rồi mới tăng độ khó — là hợp lệ cho bài bodyweight, nơi không thể thêm tạ từng nấc nhỏ.",
+      "numbers": "43 người đã tập (nhóm tăng tải n = 22; nhóm tăng lần lặp n = 21); 8 tuần, 2 buổi/tuần, 4 hiệp/bài; cơ thẳng đùi nghiêng nhẹ về nhóm tăng lần lặp: 2,8 mm (KTC 90% −0,5 đến 5,8); 1RM nghiêng nhẹ về nhóm tăng tải: 2,0 kg; các khác biệt còn lại <1 mm độ dày cơ và <1% sức bền.",
+      "apply_vi": "Viết progressionRule theo tăng tiến kép: trong mỗi ô giữ nguyên biến thể và cố thêm 1 lần lặp/hiệp mỗi buổi; khi MỌI hiệp chạm đỉnh khoảng lặp với kỹ thuật sạch trong 2 buổi liên tiếp → lên mức hoặc biến thể khó hơn và quay về đáy khoảng lặp. Thứ tự ưu tiên tăng độ khó: (1) thêm lần lặp, (2) chậm pha hạ hoặc thêm điểm dừng, (3) tăng biên độ, (4) đổi đòn bẩy/biến thể, (5) thêm hiệp (chỉ ở tuần đỉnh). Không tăng đồng thời 2 biến số trong cùng một tuần.",
+      "source_title": "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations",
+      "source_org_or_authors": "Plotkin D, Coleman M, Van Every D, và cộng sự",
+      "year": "2022",
+      "url": "https://peerj.com/articles/14142",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "F. Tăng tiến, giảm tải và cách tăng tải cho bài bodyweight",
+      "claim_vi": "Đổi đòn bẩy làm thay đổi tải của bài bodyweight một cách đo được: lực đỉnh khi chống đẩy, tính theo % trọng lượng cơ thể, tăng dần từ kê tay cao → quỳ gối → chống đẩy thường → kê chân cao (phân tích động lực học của nhóm Ebben).",
+      "numbers": "Kê tay cao 61 cm ≈ 41% trọng lượng cơ thể; quỳ gối ≈ 49%; kê tay cao 30 cm ≈ 55%; chống đẩy thường ≈ 64%; kê chân cao 30 cm ≈ 70%; kê chân cao 61 cm ≈ 74%. Các giá trị % lấy qua bài tóm tắt thứ cấp của nghiên cứu nên coi là xấp xỉ; năm công bố chưa xác nhận qua tìm kiếm.",
+      "apply_vi": "Dùng làm thang 3 mức cho ô 'đẩy ngang': mức 1 kê tay cao hoặc quỳ gối (41–55%), mức 2 chống đẩy thường (64%), mức 3 kê chân cao 30–60 cm (70–74%) rồi tiến tới biến thể lệch tải (archer, giả planche), thêm dây kháng lực hoặc ba lô. Từ chống đẩy thường lên kê chân cao tải chỉ tăng khoảng 6–10 điểm %, nên với người đã làm được khoảng 40 cái, mức 3 của Series 1 phải kết hợp thêm tempo chậm, biên độ sâu (tay kê cao) hoặc dây kháng lực mới đưa được bài về 6–10 lần. Áp dụng cùng nguyên lý đòn bẩy cho row (hạ thấp thân), squat (một chân), cầu mông (một chân), plank (đưa tay ra xa).",
+      "source_title": "Kinetic Analysis of Several Variations of Push-Ups",
+      "source_org_or_authors": "Wurm B, VanderZanden TL, Spadavecchia ML, Durocher JJ, Bickham CT, Petushek EJ, Ebben WP",
+      "year": "2011",
+      "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/4457",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "F. Tăng tiến, giảm tải và cách tăng tải cho bài bodyweight",
+      "claim_vi": "Tempo và biên độ là hai cách tăng tải không cần tạ, nhưng có giới hạn: thời lượng mỗi lần lặp từ khoảng 0,5 đến 8 giây cho tăng cơ tương đương khi hiệp làm sát kiệt sức, còn cố ý rất chậm (trên 10 giây/lần) thì kém hơn (Schoenfeld và cs. 2015). Tập biên độ đầy đủ cho sức mạnh và tăng cơ chân tốt hơn biên độ một phần (Pallarés và cs. 2021); khác biệt nhìn chung nhỏ, và phần biên độ ở tư thế cơ bị kéo dài có vẻ quan trọng nhất (Wolf và cs. 2023).",
+      "numbers": "Schoenfeld 2015: 8 nghiên cứu; 0,5–8 giây/lần cho kết quả tương đương (khoảng này theo tóm tắt bài báo và một bài trích dẫn lại); >10 giây/lần kém hơn. Pallarés 2021: biên độ đầy đủ hơn biên độ một phần — sức mạnh ES = 0,56 (p = 0,004), phì đại chi dưới ES = 0,88 (p = 0,027). Wolf 2023: đầy đủ so với một phần SMD = 0,12 (không rõ ràng); một phần ở tư thế cơ dài so với đầy đủ: −0,28 (KTC 95% −0,81 đến 0,16).",
+      "apply_vi": "Chuẩn tempo trong dữ liệu: Series 1 dùng '2-0-1-0' (hạ 2 giây); Series 2 thêm '3-1-1-0' (hạ 3 giây, dừng 1 giây ở đáy); Series 3 dùng dừng 2 giây và kiểu 1,5 lần lặp; không kê tempo quá khoảng 6–8 giây/lần. Công thức thời lượng của chương trình tính 3,5 giây/lần — tempo chậm hơn phải giảm đỉnh khoảng lặp tương ứng (ví dụ 3-1-1-0 ≈ 5 giây/lần → 6–10 lần thay vì 8–12) để buổi vẫn không quá 45 phút. Mọi bài làm hết biên độ không đau; ưu tiên biến thể kéo giãn cơ ở đáy (chống đẩy tay kê cao để ngực xuống sâu, squat sâu, split squat chân sau kê cao, nhón gót trên bậc).",
+      "source_title": "Effect of repetition duration during resistance training on muscle hypertrophy: a systematic review and meta-analysis",
+      "source_org_or_authors": "Schoenfeld BJ, Ogborn DI, Krieger JW",
+      "year": "2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25601394/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "F. Tăng tiến, giảm tải và cách tăng tải cho bài bodyweight",
+      "claim_vi": "Giảm tải (deload): đồng thuận Delphi quốc tế (Bell và cs. 2023) định nghĩa đây là giai đoạn giảm áp lực tập luyện để giảm mỏi, hồi phục và sẵn sàng cho chu kỳ tiếp theo, thường đặt ở cuối mỗi khối tập. Khảo sát vận động viên sức mạnh và thể hình (Rogerson và cs. 2024): deload thường kéo dài khoảng 1 tuần và lặp lại mỗi 4–6 tuần; cách làm là giảm số hiệp và số lần lặp, giảm mức gắng sức, giữ nguyên tần suất và bài tập. Thử nghiệm của Coleman và cs. (2024): nghỉ hẳn 1 tuần giữa chương trình 9 tuần không làm hại tăng cơ nhưng làm giảm nhẹ mức tăng sức mạnh — tức không cần nghỉ hẳn.",
+      "numbers": "Rogerson 2024: deload 6,4 ± 1,7 ngày, lặp lại mỗi 5,6 ± 2,3 tuần; giảm số hiệp/tuần và số lần lặp/hiệp, tăng số lần còn dư, giữ tần suất và bài tập. Khảo sát huấn luyện viên 2022: 5–7 ngày, mỗi 4–6 tuần. Bell 2023: Delphi 3 vòng (34 → 29 → 21 huấn luyện viên). Coleman 2024: 39 người hoàn thành, 9 tuần, nghỉ 1 tuần ở giữa.",
+      "apply_vi": "Khối 30 ngày khớp đúng nhịp 4–6 tuần: tuần 1 làm quen (RPE 6–7), tuần 2 tích lũy (RPE 7–8), tuần 3 đỉnh (setsDelta +1 nếu buổi vẫn không quá 45 phút, RPE 8–9), tuần 4 giảm tải (setsDelta −1, RPE 6–7, giữ nguyên bài và số buổi), ngày 28 tự do, ngày 29 kiểm tra khi cơ thể tươi, ngày 30 hồi phục + đo. Người mới ở Series 1 tích mỏi ít nên giảm tải chỉ cần cắt khoảng 1 hiệp/bài và dừng dư 3–4 lần, KHÔNG nghỉ hẳn. Ghi vào recovery.deload: nếu số lần lặp tụt 2 buổi liền, đau khớp hoặc gân âm ỉ, hoặc ngủ kém thì chuyển sớm sang tuần giảm tải.",
+      "source_title": "Deloading Practices in Strength and Physique Sports: A Cross-sectional Survey",
+      "source_org_or_authors": "Rogerson D và cộng sự (đồng tác giả có Bell L)",
+      "year": "2024",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10948666/",
+      "verified": true,
+      "confidence": "medium"
+    }
+  ],
+  "tables": [
+    {
+      "name": "Bố cục tuần 5 buổi nặng (Đẩy/Kéo/Chân + Thân trên/Thân dưới) và khoảng nghỉ giữa hai lần tập nặng",
+      "columns": ["Ngày", "Loại", "Trọng tâm", "Nhóm cơ tập nặng", "Lần tập nặng gần nhất trước đó", "Khoảng cách (giờ)"],
+      "rows": [
+        ["1", "Nặng", "Đẩy", "Ngực, Vai, Tay sau", "Ngày 5 tuần trước", "72"],
+        ["2", "Nặng", "Kéo (+ bụng lần 1 nếu xếp ở đây)", "Lưng, Tay trước, Cẳng tay (+ Bụng, Liên sườn)", "Ngày 5 tuần trước (bụng: ngày 6 tuần trước)", "96 (bụng 72)"],
+        ["3", "Nặng", "Chân", "Đùi trước, Mông, Đùi sau, Bắp chân, Lưng dưới (bản lề hông)", "Ngày 6 tuần trước", "96"],
+        ["4", "Nhẹ", "Vận động khớp + chăm sóc lưng dưới + kỹ năng nhẹ + đi bộ", "Không có hiệp nặng", "—", "—"],
+        ["5", "Nặng", "Thân trên (đẩy + kéo ở góc khác, hiệp ghép)", "Ngực, Vai, Tay sau, Lưng, Tay trước, Cẳng tay", "Ngày 1 (đẩy) / Ngày 2 (kéo)", "96 / 72"],
+        ["6", "Nặng", "Thân dưới + bụng + bài kết thúc ít va chạm", "Đùi trước, Mông, Đùi sau, Bắp chân, Lưng dưới, Bụng, Liên sườn", "Ngày 3 (chân) / Ngày 2 (bụng)", "72 / 96"],
+        ["7", "Tự do", "Không lập trình", "—", "—", "—"]
+      ],
+      "note": "Khoảng cách tính theo 24 giờ/ngày, tuần nối vòng; mọi nhóm cơ đạt tối thiểu 72 giờ, vượt mốc 48 giờ của ACSM. Ngày 26–27 → ngày 29 (kiểm tra): thân trên 72 giờ, thân dưới và bụng 48 giờ. Điểm dễ vi phạm cần tránh khi viết chương trình: (1) Vai — bài vai sau trực tiếp nên đặt ở ngày 5 (ghép với bài đẩy) hoặc gắn cơ chính là Lưng ở ngày 2, nếu không Vai sẽ bị tính tập nặng ở ngày 1 và ngày 2 (cách 24 giờ). (2) Lưng dưới — ngày 2 và ngày 5 dùng row có điểm tựa (row ngược dưới bàn/xà thấp, row một tay có tay chống) thay vì row cúi gập, để Lưng dưới chỉ bị tải nặng ở ngày 3 và ngày 6. (3) Bụng/Liên sườn — đặt bài bụng trực tiếp ở ngày 2 và ngày 6 (72–96 giờ); không đặt ở cả ngày 5 và ngày 6. (4) Cẳng tay — bài treo xà/giữ nắm chỉ ở ngày 2 và ngày 5. (5) Bài đánh giá ngày 1 của Series 1 nên dừng trước kiệt sức 1–2 lần ở phần kéo và chân để không biến thành buổi nặng ngay trước ngày Kéo và ngày Chân. Bố cục này trùng với kiểu 'PPLUL' phổ biến trong giới tập luyện (nguồn thực hành, không phải nghiên cứu bình duyệt: https://www.strengthlog.com/pplul-split/ và https://www.hevyapp.com/pplul-split/). Bảng là phần suy ra của người tổng hợp từ bố cục trong PROGRAM_SPEC."
+    },
+    {
+      "name": "Nghỉ giữa hiệp theo loại hiệp",
+      "columns": ["Loại hiệp", "Ví dụ", "Nghỉ đề xuất (giây)", "Căn cứ"],
+      "rows": [
+        ["Đa khớp nặng, 6–10 lần, dư 1–2 lần", "Chống đẩy biến thể khó, kéo xà hoặc hạ chậm, squat một chân, pike push-up", "90–120", "Schoenfeld 2016 (3 phút tốt hơn 1 phút); Singer 2024 (có lợi khi >60 giây, không thêm khi >90 giây); ACSM 2009 (1–2 phút)"],
+        ["Đa khớp vừa, 10–15 lần, dư 2–3 lần", "Chống đẩy thường, row nghiêng, squat, lunge, cầu mông", "60–90", "Singer 2024; ACSM 2009; NSCA 30–90 giây cho tăng cơ"],
+        ["Cô lập, bụng, giữ tĩnh, bài dễ", "Kéo dây cho vai sau, nhón gót, dead bug, plank nghiêng, bird-dog", "30–60", "ACSM 2009 (sức bền cơ: nghỉ <90 giây); tài liệu NSCA (bài phụ một khớp cần nghỉ ít hơn bài đa khớp)"],
+        ["Hiệp ghép đối kháng (A đẩy + B kéo, hoặc trên + dưới)", "Chống đẩy + row; pike push-up + kéo xà có hỗ trợ", "A → chuyển ngay sang B → nghỉ chung 60–90", "Zhang 2025 (khối lượng giữ nguyên, buổi ngắn hơn, ghép đối kháng làm được nhiều lần lặp hơn); Iversen 2021 (giảm khoảng 50% thời gian)"],
+        ["Người mới ở mức 1", "Mọi bài", "Cận dưới của mỗi khoảng", "Grgic 2017 (người chưa tập: nghỉ ngắn hay dài đều hiệu quả)"]
+      ],
+      "note": "Các khoảng nghỉ là tổng hợp của người nghiên cứu từ những nguồn nêu ở cột 'Căn cứ' và khớp ràng buộc D của PROGRAM_SPEC. Hai nguồn không hoàn toàn thống nhất (Singer 2024: trên 90 giây không thêm lợi ích tăng cơ; Schoenfeld 2016: 3 phút tốt hơn 1 phút) nên 90–120 giây là mức dung hòa cho buổi 30–45 phút."
+    },
+    {
+      "name": "Khối lượng tuần theo series (hiệp nặng/nhóm cơ/tuần)",
+      "columns": ["Series", "Trình độ tương ứng", "Hiệp nặng cho nhóm cơ lớn", "Hiệp cho nhóm nhỏ hay thiếu (vai sau, bắp chân, đùi sau, liên sườn)", "Khoảng lặp chính", "Căn cứ"],
+      "rows": [
+        ["1 – Nền tảng", "Người mới với calisthenics", "8–12 (trần 14)", "4–8", "8–12 lần (mức 3: 6–10); giữ tĩnh 20–30 giây", "Schoenfeld 2017 (≥10 hiệp tốt hơn <5 và 5–9); ACSM 2026 (khoảng 10 hiệp/tuần); Iversen 2021 (sàn 4 hiệp)"],
+        ["2", "Người mới → trung cấp", "10–16", "6–10", "6–12 lần; thêm tempo 3-1-1-0", "Baz-Valle 2022 (12–20 hiệp cho người đã tập); Pelland (lợi ích giảm dần)"],
+        ["3", "Trung cấp", "12–18", "8–12", "5–12 lần; bài một bên, dừng, 1,5 lần lặp, hiệp ghép", "Baz-Valle 2022 (12–20; trên 20 không hơn rõ)"]
+      ],
+      "note": "Đếm theo cách 'hiệp phân số': cơ chính = 1 hiệp, cơ hỗ trợ = 0,5 hiệp. Ước tính của người tổng hợp theo công thức thời lượng trong PROGRAM_SPEC (không phải số liệu nghiên cứu): một hiệp thường tốn khoảng 2,1–2,6 phút (35–42 giây tập + 90–120 giây nghỉ), nên một buổi nặng 30–45 phút chứa khoảng 12–15 hiệp thường, hoặc 16–18 hiệp nếu dùng hiệp ghép (khoảng 1,3 phút/hiệp); cả tuần khoảng 60–75 hiệp nặng. Tuần có setsDelta +1 cộng thêm khoảng 8–11 phút/buổi, nên tuần gốc cần ở mức khoảng 33–36 phút để tuần đỉnh không vượt 45 phút."
+    },
+    {
+      "name": "Tải chống đẩy theo biến thể (% trọng lượng cơ thể)",
+      "columns": ["Biến thể", "Lực đỉnh xấp xỉ (% trọng lượng cơ thể)", "Gợi ý mức"],
+      "rows": [
+        ["Kê tay cao khoảng 61 cm", "41%", "Mức 1 (rất dễ)"],
+        ["Quỳ gối", "49%", "Mức 1"],
+        ["Kê tay cao khoảng 30 cm", "55%", "Mức 1–2"],
+        ["Chống đẩy thường", "64%", "Mức 2"],
+        ["Kê chân cao khoảng 30 cm", "70%", "Mức 2–3"],
+        ["Kê chân cao khoảng 61 cm", "74%", "Mức 3"]
+      ],
+      "note": "Nguồn: 'Kinetic Analysis of Several Variations of Push-Ups' (nhóm Ebben), https://ojs.ub.uni-konstanz.de/cpa/article/view/4457 ; các giá trị % được trích qua một bài tóm tắt thứ cấp nên dùng như con số xấp xỉ để xếp thứ tự độ khó."
+    },
+    {
+      "name": "Phương pháp tăng tải cho bài bodyweight",
+      "columns": ["Phương pháp", "Cách làm", "Con số áp dụng", "Bằng chứng / nguồn", "Dùng từ series"],
+      "rows": [
+        ["Đòn bẩy / góc thân", "Kê cao chân, hạ thấp thân khi row, đưa tay ra xa khi plank, dồn trọng tâm về tay", "Chống đẩy: 41% → 74% trọng lượng cơ thể", "Phân tích động lực học chống đẩy (nhóm Ebben); Kotarsky 2018", "1"],
+        ["Biên độ", "Xuống sâu hơn nhờ tay kê cao hoặc parallettes, squat sâu, chân sau kê cao, nhón gót trên bậc", "Biên độ đầy đủ hơn biên độ một phần: sức mạnh ES 0,56; phì đại chi dưới ES 0,88", "Pallarés 2021; Wolf 2023", "1"],
+        ["Tempo (hạ chậm)", "Hạ 2–3 giây, lên 1 giây", "0,5–8 giây/lần cho kết quả tương đương; trên 10 giây kém hơn", "Schoenfeld 2015; ACSM 2026 (nhấn pha hạ)", "1–2"],
+        ["Dừng / giữ tĩnh", "Dừng 1–2 giây ở đáy hoặc ở vị trí khó nhất", "Tổng thời lượng không quá khoảng 8 giây/lần", "Suy ra từ giới hạn tempo (Schoenfeld 2015); chưa có phân tích gộp riêng được xác minh trong phiên này", "2"],
+        ["Một bên / lệch tải", "Split squat → chân sau kê cao → squat một chân có hỗ trợ; archer push-up; row một tay; cầu mông một chân", "Dồn tải lên một bên mà không cần tạ", "ACSM 2009 (khuyến nghị cả bài hai bên và một bên); thang biến thể của r/bodyweightfitness (nguồn thực hành)", "2–3"],
+        ["Mật độ (hiệp ghép, rest-pause)", "Ghép đẩy + kéo; rest-pause: nghỉ rất ngắn rồi làm tiếp", "Giảm khoảng 50% thời gian, giữ khối lượng", "Iversen 2021; Zhang 2025", "1 (ngày 5), mở rộng ở 2–3"],
+        ["Thêm kháng lực ngoài", "Dây kháng lực vòng qua lưng khi chống đẩy; ba lô nặng; quả tạ 10 kg có sẵn cho goblet squat và bản lề hông nhẹ", "Chống đẩy với dây ở mức 6RM tăng sức mạnh tương đương đẩy ngực 6RM", "Calatayud 2015", "1 (mức 3)"],
+        ["Thêm lần lặp rồi mới thêm hiệp", "Tăng tiến kép trong khoảng lặp; +1 hiệp ở tuần đỉnh", "Tăng lần lặp hiệu quả tương đương tăng tải trong 8 tuần", "Plotkin 2022; Schoenfeld 2017 (liều–đáp ứng)", "1"],
+        ["1,5 lần lặp", "Xuống hết – lên nửa – xuống hết – lên hết = 1 lần", "Kéo dài thời gian căng cơ ở tư thế cơ dài", "Suy ra từ bằng chứng biên độ ở tư thế cơ dài (Wolf 2023); chưa có thử nghiệm riêng được xác minh trong phiên này", "3"]
+      ],
+      "note": "Các dòng ghi 'suy ra' là lập luận của người tổng hợp, không phải kết quả trực tiếp của một nghiên cứu."
+    },
+    {
+      "name": "Gợi ý sóng tải trong khối 4 tuần",
+      "columns": ["Tuần", "Chủ đề", "setsDelta gợi ý", "RPE (số lần còn dư)", "Ghi chú"],
+      "rows": [
+        ["1", "Làm quen kỹ thuật", "0", "6–7 (dư 3–4)", "Series 1: ngày 1 là bài đánh giá + học kỹ thuật; giữ tempo chuẩn, không hiệp nào sát kiệt sức"],
+        ["2", "Tích lũy", "0", "7–8 (dư 2–3)", "Thêm lần lặp theo tăng tiến kép"],
+        ["3", "Đỉnh", "+1 (nếu buổi vẫn không quá 45 phút; nếu không thì 0 và tăng bằng lần lặp hoặc tempo)", "8–9 (dư 1–2)", "Hiệp cuối của bài an toàn có thể sát kiệt sức; bài bản lề hông và bụng vẫn dư 2–3 lần"],
+        ["4", "Giảm tải + chốt", "−1", "6–7 (dư 3–4)", "Giữ nguyên bài và số buổi; ngày 28 tự do → ngày 29 kiểm tra → ngày 30 hồi phục và đo"]
+      ],
+      "note": "Đề xuất tổng hợp của người nghiên cứu dựa trên Rogerson 2024 và Bell 2023 (giảm tải ở cuối khối: giảm hiệp và mức gắng sức, giữ tần suất và bài tập), Coleman 2024 (không cần nghỉ hẳn), Refalo 2023 và Robinson 2024 (gần kiệt sức có lợi cho tăng cơ nhưng không cần thất bại), Schoenfeld 2017 (thêm hiệp thì tăng cơ thêm). Không phải phác đồ lấy nguyên từ một nghiên cứu; chưa có thử nghiệm về giảm tải ở người mới tập bodyweight."
+    },
+    {
+      "name": "Nguồn bổ sung đã xuất hiện trong kết quả tìm kiếm (dùng cho danh mục sources)",
+      "columns": ["Nguồn", "Tác giả / tổ chức", "Năm", "URL", "Dùng để chứng minh"],
+      "rows": [
+        ["The time course for elevated muscle protein synthesis following heavy resistance exercise", "MacDougall JD và cộng sự", "1995", "https://pubmed.ncbi.nlm.nih.gov/8563679/", "Tổng hợp protein cơ +109% ở 24 giờ, gần về nền ở 36 giờ → cơ sở sinh lý của mốc nghỉ 48 giờ"],
+        ["How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency", "Schoenfeld BJ, Grgic J, Krieger J", "2019", "https://vuir.vu.edu.au/38370/", "Khi khối lượng bằng nhau, tần suất ảnh hưởng rất ít đến tăng cơ"],
+        ["Resistance training frequency and skeletal muscle hypertrophy: A review of available evidence", "Grgic J, Schoenfeld BJ, Latella C", "2019", "https://pubmed.ncbi.nlm.nih.gov/30236847/", "Tần suất là công cụ chia khối lượng"],
+        ["Determination of Resistance Training Frequency", "National Strength and Conditioning Association (NSCA)", "", "https://www.nsca.com/education/articles/kinetic-select/determination-of-resistance-training-frequency/", "Người ít kinh nghiệm cần nghỉ nhiều hơn giữa các buổi; trung cấp 3–4 buổi/tuần"],
+        ["How to Manipulate Rest Intervals to Maximize Strength Training Effectiveness (NSCA Personal Training Quarterly)", "National Strength and Conditioning Association (NSCA)", "", "https://www.nsca.com/contentassets/fb8a7be6eb174934bb8844703c4de4cc/ptq-10.1.3-how-to-manipulate-rest-intervals-to-maixmize-strength-training-effectiveness.pdf", "Nghỉ 1–2 phút cho bài phụ một khớp, 2–5 phút cho bài đa khớp tải nặng"],
+        ["Neither load nor systemic hormones determine resistance training-mediated hypertrophy or strength gains in resistance-trained young men", "Morton RW và cộng sự", "2016", "https://pubmed.ncbi.nlm.nih.gov/27174923/", "20–25 lần/hiệp đến kiệt sức tăng cơ như 8–12 lần/hiệp"],
+        ["Effects of different intensities of resistance training with equated volume load on muscle strength and hypertrophy", "Lasevicius T và cộng sự", "2018", "https://repositorio.usp.br/item/002898683", "Tải khoảng 20% 1RM kém hiệu quả → giới hạn dưới của 'tải nhẹ'"],
+        ["Muscle Failure Promotes Greater Muscle Hypertrophy in Low-Load but Not in High-Load Resistance Training", "Lasevicius T và cộng sự", "2022", "https://pubmed.ncbi.nlm.nih.gov/31895290/", "Với tải nhẹ, cần làm gần kiệt sức"],
+        ["Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions", "Robinson ZP, Pelland JC, Remmert JF, và cộng sự", "2024", "https://rke.abertay.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/", "Tăng cơ tốt hơn khi hiệp kết thúc gần kiệt sức; sức mạnh ít phụ thuộc"],
+        ["The Resistance Training Dose-Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gain", "Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC", "2024 (preprint)", "https://sportrxiv.org/index.php/server/preprint/view/460", "Cách đếm hiệp phân số; lợi ích khối lượng giảm dần"],
+        ["Bench press and push-up at comparable levels of muscle activity results in similar strength gains", "Calatayud J và cộng sự", "2015", "https://pubmed.ncbi.nlm.nih.gov/24983847/", "Chống đẩy với dây kháng lực 6RM tương đương đẩy ngực 6RM"],
+        ["The effects of a calisthenics training intervention on posture, strength and body composition", "Thomas E, Bianco A, và cộng sự", "2017", "https://content.iospress.com/articles/isokinetics-and-exercise-science/ies170001", "Calisthenics 8 tuần cải thiện sức mạnh và thành phần cơ thể"],
+        ["The effects of short versus long inter-set rest intervals in resistance training on measures of muscle hypertrophy: A systematic review", "Grgic J, Lazinica B, Mikulic P, Krieger JW, Schoenfeld BJ", "2017", "https://pubmed.ncbi.nlm.nih.gov/28641044/", "Người chưa tập: nghỉ ngắn hay dài đều được; người có kinh nghiệm: nghỉ dài hơn có lợi"],
+        ["Thử nghiệm ngẫu nhiên superset so với hiệp thường, toàn thân, 10 tuần (J Strength Cond Res; tên bài chưa xác nhận)", "Iversen VM và cộng sự", "2024", "https://pubmed.ncbi.nlm.nih.gov/39072654/", "Superset bài đa khớp giảm nhẹ mức tăng sức mạnh tối đa, thành phần cơ thể cải thiện như nhau, buổi tập ngắn gần một nửa"],
+        ["Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis", "Pallarés JG và cộng sự", "2021", "https://pubmed.ncbi.nlm.nih.gov/34170576/", "Biên độ đầy đủ tốt hơn biên độ một phần cho sức mạnh và tăng cơ chân"],
+        ["Partial vs full range of motion resistance training: A systematic review and meta-analysis", "Wolf M và cộng sự", "2023", "https://pure.solent.ac.uk/en/publications/partial-vs-full-range-of-motion-resistance-training-a-systematic-/", "Khác biệt nhỏ; phần biên độ ở tư thế cơ dài quan trọng"],
+        ["Integrating Deloading into Strength and Physique Sports Training Programmes: An International Delphi Consensus Approach", "Bell L, Strafford BW, Coleman M, Androulakis Korakakis P, Nolan D", "2023", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10511399/", "Định nghĩa và vị trí của giảm tải trong khối tập"],
+        ["Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations", "Coleman M và cộng sự", "2024", "https://peerj.com/articles/16777", "Nghỉ hẳn 1 tuần không giúp tăng cơ và làm giảm nhẹ mức tăng sức mạnh"],
+        ["A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults", "Morton RW và cộng sự", "2018", "https://pubmed.ncbi.nlm.nih.gov/28698222/", "Lợi ích của đạm chững ở khoảng 1,6 g/kg/ngày (49 nghiên cứu, 1.863 người)"],
+        ["Prevention, diagnosis and treatment of the overtraining syndrome: joint consensus statement of the European College of Sport Science (ECSS) and the American College of Sports Medicine (ACSM)", "Meeusen R và cộng sự", "2013", "https://pubmed.ncbi.nlm.nih.gov/23247672/", "Quá tải chức năng / không chức năng / hội chứng tập quá sức; không có chỉ dấu đơn lẻ → theo dõi thành tích, tâm trạng, giấc ngủ"],
+        ["Recommended Routine (wiki của cộng đồng r/bodyweightfitness, bản GitHub)", "r/bodyweightfitness", "", "https://redditbwf.github.io/wiki/recommended_routine.html", "Mẫu thực hành: 3 hiệp × 5–8 lần, tập theo cặp, nghỉ 90 giây, lên biến thể khó hơn khi đủ lần lặp, 3 buổi toàn thân/tuần"],
+        ["The Best PPLUL (Push Pull Legs Upper Lower) Split for Building Muscle & Strength", "StrengthLog (nguồn thực hành)", "", "https://www.strengthlog.com/pplul-split/", "Bố cục 5 buổi Đẩy – Kéo – Chân – nghỉ – Thân trên – Thân dưới – nghỉ"],
+        ["Bài báo chí về phân tích gộp 14 thử nghiệm (2026) về số bước và giữ cân sau giảm", "Newsweek", "2026", "https://www.newsweek.com/scientists-find-daily-step-count-linked-to-keeping-weight-off-11929156", "Khoảng 8.500 bước/ngày gắn với giữ cân tốt hơn"],
+        ["Tổng quan về năng lượng tiêu hao ngoài tập luyện (NEAT) trên NCBI Bookshelf", "NCBI Bookshelf", "", "https://www.ncbi.nlm.nih.gov/sites/books/NBK279077/", "NEAT có thể chênh tới khoảng 2.000 kcal/ngày giữa những người cùng cỡ"]
+      ],
+      "note": "Tất cả URL trong bảng đều đã xuất hiện trong kết quả tìm kiếm (của phiên này hoặc trong prior-searches-training.md). Ô 'Năm' để trống khi kết quả tìm kiếm không cho biết năm."
+    }
+  ],
+  "caveats": [
+    "Lịch 5 buổi nặng/tuần là yêu cầu cứng của chủ dự án nhưng cao hơn mức ACSM 2009 dành cho người mới (2–3 buổi toàn thân/tuần). Bằng chứng chỉ ủng hộ lịch này khi: chia nhóm cơ để mỗi nhóm tập nặng 2 lần/tuần cách nhau 72–96 giờ, khối lượng mỗi buổi thấp (khoảng 12–15 hiệp), tuần 1 nhẹ (RPE 6–7), có ngày Nhẹ thật sự nhẹ và có tuần giảm tải. Khớp vai, khuỷu, cổ tay bị dùng ở 3/5 buổi nặng (N1, N2, N5) — nên giữ khối lượng thân trên của Series 1 ở cận dưới; phiên này chưa xác minh nguồn riêng về tốc độ thích nghi của gân và khớp.",
+    "Phần lớn nghiên cứu được làm với tạ hoặc máy, trên nam trẻ, trong 4–12 tuần. Việc áp dụng sang tập bodyweight tại nhà là suy luận hợp lý nhưng gián tiếp; bằng chứng trực tiếp về calisthenics đều là nghiên cứu nhỏ (Kotarsky n = 23, Kikuchi n = 18, Thomas n = 28).",
+    "Mốc nghỉ 48 giờ là ngưỡng an toàn theo đồng thuận, chủ yếu dựa trên nghiên cứu cấp tính về tổng hợp protein cơ; một bài trên Frontiers in Physiology (2018, https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.00725/pdf) lưu ý rằng ảnh hưởng dài hạn của khoảng nghỉ giữa các buổi lên sức mạnh và khối cơ chưa rõ ràng.",
+    "Một số con số được ghi chú 'theo toàn văn/tóm tắt, chưa hiện trong đoạn trích tìm kiếm' (chi tiết bảng ACSM 2011: 2–4 hiệp, 8–12 lần, nghỉ 2–3 phút; các tỉ lệ 5,4% / 6,6% / 9,8% và 0,37%/hiệp của Schoenfeld 2017; giá trị 0,30 của Schoenfeld 2016; khuyến nghị thực hành của Barakat 2020; ngưỡng 8.000–10.000 bước theo tuổi của Paluch 2022; thiết kế chi tiết của Schoenfeld 2016 về nghỉ giữa hiệp; số liệu của Morton 2016 và Lasevicius 2018; quy tắc 1–3 ngày nghỉ của NSCA). Chúng dựa trên hiểu biết của người tổng hợp về các bài báo này; nên đối chiếu toàn văn trước khi trích nguyên văn ra ngoài.",
+    "Tuyên bố lập trường ACSM 2026 mới chỉ được tiếp cận qua tóm tắt và tài liệu truyền thông của ACSM; chưa đọc toàn văn nên chưa biết bản mới có giữ bảng tần suất theo trình độ hay khuyến nghị nghỉ giữa hiệp cụ thể hay không (một bản tóm tắt nói thời gian nghỉ giữa hiệp không ảnh hưởng nhất quán đến sức mạnh).",
+    "Bảng bố cục tuần, bảng nghỉ giữa hiệp, bảng khối lượng theo series, bảng sóng tải 4 tuần và ước tính số hiệp mỗi buổi là phần tổng hợp/suy ra của người nghiên cứu từ các nguồn đã nêu và từ công thức thời lượng trong PROGRAM_SPEC, không lấy nguyên từ một nghiên cứu nào.",
+    "Bằng chứng về giảm tải đến từ khảo sát và đồng thuận chuyên gia trên vận động viên sức mạnh/thể hình có kinh nghiệm; chưa có thử nghiệm về giảm tải ở người mới tập bodyweight. Thử nghiệm duy nhất (Coleman 2024) dùng nghỉ hẳn 1 tuần, khác với giảm tải bằng cách cắt hiệp.",
+    "Bằng chứng về bước chân là quan sát (kết cục tử vong) hoặc lấy qua bài báo chí về một phân tích gộp năm 2026 (giữ cân); không phải bằng chứng trực tiếp về thay đổi thành phần cơ thể, và quan hệ nhân quả giữa bước chân và giữ cân chưa được khẳng định.",
+    "Giá trị % trọng lượng cơ thể của các biến thể chống đẩy được trích qua nguồn thứ cấp; chỉ dùng để xếp thứ tự độ khó, không dùng như số đo chính xác cho từng người.",
+    "Nghiên cứu của Pelland và cộng sự là bản preprint (chưa bình duyệt tại thời điểm đăng); kết quả tìm kiếm gợi ý đã có bản đăng tạp chí sau đó nhưng chưa xác nhận được. Tên bài của thử nghiệm Iversen 2024 chưa được xác nhận qua tìm kiếm.",
+    "Các nguồn thực hành (bố cục PPLUL của StrengthLog/Hevy, Recommended Routine của r/bodyweightfitness) không phải nghiên cứu bình duyệt; chỉ dùng để minh họa cách sắp xếp phổ biến, không dùng làm bằng chứng hiệu quả."
+  ]
+}

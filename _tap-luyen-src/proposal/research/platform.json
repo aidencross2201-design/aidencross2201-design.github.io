@@ -1,0 +1,451 @@
+{
+  "web_access": "WebSearch ok (42 searches, standard mode). Direct page fetches were not possible (outbound HTTP is blocked on this machine), so the numbers come from search-result summaries of the cited pages; every URL below appeared in a search result in this session.",
+  "findings": [
+    {
+      "topic": "A. Cài đặt trên iPhone/iPad: thay đổi từ iOS 26",
+      "claim_vi": "Từ iOS/iPadOS 26 (Safari 26.0, phát hành tháng 9/2025), mọi trang web được thêm vào Màn hình chính đều mặc định mở như một ứng dụng web toàn màn hình, kể cả trang không khai báo manifest. Hộp thoại thêm vào Màn hình chính có công tắc “Open as Web App” bật sẵn; nếu tắt, biểu tượng chỉ là dấu trang mở trong trình duyệt. Ở iOS 18 trở về trước, trang phải khai báo manifest (display: standalone) hoặc thẻ meta apple-mobile-web-app-capable thì mới mở dạng ứng dụng. WebKit nói rõ thay đổi này không bỏ tính năng web app nào đang có. Bài tổng hợp của WebKit về Safari 27 beta (WWDC26, tháng 6/2026) không nêu thay đổi nào về cách cài web app.",
+      "numbers": "iOS/iPadOS 26.0 (9/2025): mặc định mở dạng web app; iOS 18.x trở về trước: cần manifest hoặc thẻ meta; Safari 27 beta (6/2026): không thấy thay đổi về cài đặt",
+      "apply_vi": "Vẫn làm manifest đầy đủ (name, short_name, start_url, scope, display: standalone, theme_color, background_color, icon 192 và 512) và apple-touch-icon 180×180 để app mở đúng trên iPhone còn chạy iOS 16–18 và có tên, biểu tượng đẹp. Trong màn hình hướng dẫn cài đặt, dặn rõ giữ BẬT công tắc “Open as Web App”. Mức hỗ trợ đề xuất ghi trong đề án: iPhone từ iOS 16.4; đầy đủ tính năng (giữ sáng màn hình trong app đã cài) từ iOS 18.4.",
+      "source_title": "News from WWDC25: WebKit in Safari 26 beta",
+      "source_org_or_authors": "WebKit (Apple); đối chiếu: “News from WWDC26” (WebKit, 2026), heise online, iDownloadBlog",
+      "year": "2025",
+      "url": "https://webkit.org/?p=16993",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "A. Các bước một người bạn làm sau khi nhận link (iPhone)",
+      "claim_vi": "Trên Safari của iOS 26: chạm nút ba chấm (•••) bên phải thanh địa chỉ → Chia sẻ → cuộn xuống chọn “Thêm vào Màn hình chính” → giữ bật “Open as Web App”, sửa tên nếu muốn → chạm “Thêm”. Trên iOS 18 trở về trước, nút Chia sẻ nằm ngay ở thanh công cụ phía dưới. iOS không có lời mời cài đặt tự động (không có sự kiện beforeinstallprompt), nên trang web phải tự hướng dẫn. Trong giai đoạn beta của iOS 26 từng có báo cáo hộp thoại thêm vào Màn hình chính hiện trống, nút “Thêm” bị mờ trên một số máy.",
+      "numbers": "5 thao tác chạm trên iOS 26; 3–4 thao tác trên iOS 18 trở về trước; 0 lời mời cài tự động trên iOS",
+      "apply_vi": "Làm màn hình “Cài app vào điện thoại” bằng tiếng Việt, có hình minh hoạ từng bước, tự nhận diện iPhone/Android và phiên bản; chỉ hiện khi app chưa chạy ở chế độ đã cài (kiểm tra matchMedia('(display-mode: standalone)') hoặc navigator.standalone). Không cho bắt đầu series khi app chưa được cài (hoặc buộc người dùng xác nhận chấp nhận rủi ro), vì tiến độ lưu trong tab Safari có thể mất. Nhãn tiếng Việt của các mục menu phải được đối chiếu trên máy thật trước khi vẽ hình hướng dẫn.",
+      "source_title": "Save a Safari Bookmark or Web App to Your iPhone Home Screen (how-to)",
+      "source_org_or_authors": "MacRumors; đối chiếu: Apple Developer Forums thread 794662",
+      "year": "2025",
+      "url": "https://www.macrumors.com/how-to/save-safari-bookmark-web-app-iphone-home-screen/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "A. Trình duyệt khác trên iOS, trình duyệt nhúng trong Zalo/Messenger và trường hợp EU",
+      "claim_vi": "Từ iOS/iPadOS 16.4 (tháng 3/2023), trình duyệt bên thứ ba trên iOS có thể thêm web app vào Màn hình chính từ bảng Chia sẻ nếu hãng trình duyệt tự triển khai (Edge có sớm, Chrome cho iOS thêm vào giữa năm 2023; Safari View Controller từ iOS 17.0). Mọi web app Màn hình chính vẫn chạy bằng WebKit. Trình duyệt nhúng trong các ứng dụng (WKWebView) thường không có mục “Thêm vào Màn hình chính”, người dùng phải mở link bằng Safari. Riêng EU: Apple từng định bỏ web app Màn hình chính trong iOS 17.4 vì đạo luật DMA nhưng đã rút lại ngày 1/3/2024 – web app vẫn được giữ, chỉ chạy trên WebKit; không tìm thấy thay đổi nào khác tính đến tháng 12/2026.",
+      "numbers": "iOS 16.4 (27/3/2023); Chrome cho iOS: 7/2023; Safari View Controller: iOS 17.0; EU: rút lại ngày 1/3/2024",
+      "apply_vi": "Bạn bè ở Việt Nam chủ yếu nhận link qua Zalo/Messenger, nên app phải nhận diện trình duyệt nhúng (chuỗi user agent chứa FBAN, FBAV, Zalo...) và hiện ngay thông báo “Hãy mở bằng Safari (iPhone) hoặc Chrome (Android) để cài app”, kèm nút sao chép link. Trong lời nhắn chia sẻ mẫu ghi sẵn: “Mở link bằng Safari/Chrome rồi thêm vào màn hình chính”. Hướng dẫn chính thức chỉ dùng Safari trên iPhone cho thống nhất. Không cần xử lý riêng cho EU.",
+      "source_title": "Web Push for Web Apps on iOS and iPadOS",
+      "source_org_or_authors": "WebKit (Apple); đối chiếu: firt.dev “iOS PWA Compatibility”, 9to5Mac (Chrome iOS, 2023), MacRumors (EU, 2024), DZone “iOS PWA installation”",
+      "year": "2023",
+      "url": "https://webkit.org/?p=13878",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "A. Cài đặt trên Android (lời mời cài của Chrome, WebAPK)",
+      "claim_vi": "Trên Chrome Android, PWA đạt tiêu chí sẽ được cài thành WebAPK – một gói APK tạo từ manifest, xuất hiện trong ngăn ứng dụng và trong Cài đặt > Ứng dụng. Tiêu chí: phục vụ qua HTTPS; manifest có name hoặc short_name, icon 192px và 512px, start_url, display là standalone, fullscreen hoặc minimal-ui; không đặt prefer_related_applications. Chrome phát sự kiện beforeinstallprompt sau khi người dùng đã chạm vào trang ít nhất 1 lần và xem ít nhất 30 giây, cho phép app tự hiện nút cài. Cách thủ công: menu ⋮ → “Thêm vào màn hình chính” → “Cài đặt” (trang không đạt tiêu chí chỉ có “Tạo lối tắt”). Chỉ Chrome trên máy có Google Mobile Services và Samsung Internet trên máy Samsung tạo WebAPK; Firefox, Edge, Opera chỉ tạo lối tắt mở trong trình duyệt. Quyền (thông báo...) vẫn do Chrome quản lý và phải xin lúc chạy.",
+      "numbers": "icon 192×192 và 512×512; ít nhất 1 lần chạm và 30 giây xem trang; WebAPK: chỉ Chrome (máy có GMS) và Samsung Internet",
+      "apply_vi": "Trên Android: bắt sự kiện beforeinstallprompt để hiện nút lớn “Cài app” ngay màn hình chào; nếu sự kiện không đến thì hiện hướng dẫn thủ công qua menu ⋮. Hướng dẫn ghi rõ “mở bằng Chrome”. Manifest cần thêm icon maskable, description và screenshots để hộp thoại cài đặt hiển thị đầy đủ. App vốn có service worker cho offline nên đáp ứng mọi phiên bản tiêu chí của Chrome.",
+      "source_title": "What does it take to be installable?",
+      "source_org_or_authors": "web.dev (Google); đối chiếu: Chrome for Developers “Helping developers build powerful, installable web apps”, web.dev “WebAPKs on Android”, MDN “Making PWAs installable”",
+      "year": "2024",
+      "url": "https://web.dev/articles/install-criteria",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "B. Hạn mức lưu trữ và cơ chế xoá dữ liệu trên iOS (Safari 17 trở lên)",
+      "claim_vi": "Từ Safari 17 (iOS 17, tháng 9/2023), mỗi origin được dùng tới 60% tổng dung lượng đĩa khi chạy trong trình duyệt và trong web app Màn hình chính (15% với ứng dụng khác nhúng WebView); tổng dữ liệu của mọi origin tối đa 80% đĩa (20% với ứng dụng nhúng). Web app Màn hình chính có cùng hạn mức như khi mở trong trình duyệt. Khi thiết bị thiếu dung lượng, WebKit xoá dữ liệu theo từng origin (xoá trọn gói), theo thứ tự ít được dùng gần đây nhất; origin đang có trang mở hoặc đã ở chế độ persistent được loại khỏi danh sách xoá. Con số “khoảng 50 MB bộ nhớ đệm trên iOS” hay được nhắc là thông tin cũ, trước iOS 17.",
+      "numbers": "60% đĩa cho mỗi origin; 80% cho tất cả origin; 15% và 20% với ứng dụng nhúng WebView; thứ tự xoá: ít dùng gần đây nhất (LRU)",
+      "apply_vi": "Hạn mức không phải là trở ngại cho gói offline cỡ vài chục MB của app. Rủi ro thật là bị xoá cả origin khi máy đầy bộ nhớ, vì vậy: gọi navigator.storage.persist(), giữ gói offline gọn, và có sao lưu xuất/nhập cho tiến độ tập.",
+      "source_title": "Updates to Storage Policy",
+      "source_org_or_authors": "WebKit (Apple)",
+      "year": "2023",
+      "url": "https://webkit.org/?p=14403",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "B. Hạn mức lưu trữ và cơ chế xoá dữ liệu trên Android (Chrome)",
+      "claim_vi": "Chrome cho phép trình duyệt dùng tới 80% tổng dung lượng đĩa, mỗi origin tới 60%. Dữ liệu web chia hai loại: “best effort” (mặc định) có thể bị trình duyệt xoá khi thiết bị thiếu dung lượng mà không hỏi người dùng; “persistent” chỉ mất khi người dùng tự xoá. Với PWA cài dạng WebAPK, dữ liệu vẫn nằm trong hồ sơ Chrome: xoá hồ sơ Chrome hoặc xoá dữ liệu trang web thì dữ liệu của app cũng mất.",
+      "numbers": "80% đĩa cho toàn trình duyệt; 60% cho mỗi origin; 2 chế độ: best effort và persistent",
+      "apply_vi": "Trong màn Cài đặt của app hiện dung lượng đang dùng (navigator.storage.estimate()) và trạng thái bảo vệ dữ liệu; thêm cảnh báo cho người dùng Android: “Đừng xoá dữ liệu duyệt web của Chrome khi chưa xuất sao lưu”.",
+      "source_title": "Storage for the web",
+      "source_org_or_authors": "web.dev (Google); đối chiếu: web.dev “WebAPKs on Android”",
+      "year": "2024",
+      "url": "https://web.dev/articles/storage-for-the-web",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "B. Kích thước gói offline an toàn",
+      "claim_vi": "Service worker và Cache API không có giới hạn kích thước riêng ngoài hạn mức origin (60% đĩa). Giới hạn thực tế đến từ nơi đặt web và từ đường truyền: Cloudflare Pages cho tối đa 25 MiB mỗi tệp và 20.000 tệp mỗi site; GitHub Pages cho site tối đa 1 GB và tải tệp qua trình duyệt tối đa 25 MiB mỗi tệp. Lần cài đầu, điện thoại phải tải toàn bộ phần được đưa vào bộ nhớ đệm; nếu bước cài của service worker tải hỏng một tệp trong danh sách precache thì cả lần cài thất bại và phải thử lại (hiểu biết chung về cache.addAll).",
+      "numbers": "25 MiB/tệp và 20.000 tệp (Cloudflare Pages Free); 1 GB/site (GitHub Pages); 25 MiB/tệp khi tải lên GitHub qua trình duyệt",
+      "apply_vi": "Đặt ngân sách (đề xuất kỹ thuật, không phải quy định của nền tảng): phần lõi (HTML, JS, CSS, dữ liệu chương trình và thực đơn) dưới 3 MB, precache ngay khi cài; âm thanh và hoạt ảnh tổng cộng dưới 30–50 MB, mỗi tệp dưới 2 MB, chia theo series và tải dần vào bộ nhớ đệm (series 1 tải ngay, các series sau tải khi mở khoá hoặc khi có Wi-Fi), kèm thanh tiến trình “Đang tải dữ liệu để dùng offline” và nút thử lại khi lỗi. Ưu tiên hoạt ảnh dạng vector hoặc sprite thay cho video; âm thanh dùng MP3 hoặc AAC (.m4a) mono 64–96 kbps vì phát được trên mọi iPhone và Android. Giữ tổng số tệp dưới 1.000 để kéo thả lên Cloudflare Pages trong một lần.",
+      "source_title": "Cloudflare Pages: Limits",
+      "source_org_or_authors": "Cloudflare Docs; đối chiếu: GitHub Docs “GitHub Pages limits”, “Adding a file to a repository”",
+      "year": "2026",
+      "url": "https://developers.cloudflare.com/pages/platform/limits",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "B. Hành vi cập nhật khi phát hành phiên bản mới",
+      "claim_vi": "Trình duyệt kiểm tra tệp service worker mới mỗi khi người dùng điều hướng vào một trang thuộc phạm vi app (và khi có sự kiện push/sync nếu 24 giờ qua chưa kiểm tra). Chỉ cần tệp service worker hoặc script nó import khác 1 byte là trình duyệt coi như có bản mới, cài song song, rồi để ở trạng thái chờ cho đến khi mọi cửa sổ dùng bản cũ đóng hẳn; gọi self.skipWaiting() thì bản mới kích hoạt ngay. Tuỳ chọn updateViaCache (imports, all, none) quyết định bộ nhớ đệm HTTP có được dùng khi kiểm tra cập nhật hay không. Trên Android, khi manifest thay đổi Chrome phải tạo lại WebAPK.",
+      "numbers": "kiểm tra mỗi lần điều hướng; trần 24 giờ cho sự kiện push/sync; so sánh từng byte; updateViaCache có 3 giá trị",
+      "apply_vi": "Quy trình phát hành: mỗi bản tăng số phiên bản trong sw.js (đổi tên cache, ví dụ app-v12) rồi tải lên host. Trong app: khi thấy registration.waiting thì hiện dải thông báo “Có bản cập nhật – Cập nhật ngay”; người dùng bấm mới gửi lệnh skipWaiting và tải lại. Tuyệt đối không tự tải lại giữa buổi tập. Web app trên iPhone có thể nằm trong bộ nhớ nhiều ngày mà không điều hướng, nên gọi registration.update() mỗi khi app hiện lại (visibilitychange) và khi về màn hình chính. Dữ liệu người dùng trong IndexedDB không bị đụng tới khi đổi cache; mỗi lần đổi cấu trúc dữ liệu phải có bước chuyển đổi theo số schema. Chốt tên app, biểu tượng và địa chỉ trước khi chia sẻ: theo hiểu biết chung, iPhone không tự cập nhật tên/biểu tượng của app đã cài, muốn đổi phải xoá và cài lại (mất dữ liệu nếu chưa sao lưu).",
+      "source_title": "The service worker lifecycle",
+      "source_org_or_authors": "web.dev (Google); đối chiếu: Chrome for Developers “Fresher service workers, by default”, web.dev “WebAPKs on Android”",
+      "year": "2023",
+      "url": "https://web.dev/articles/service-worker-lifecycle",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "C. Quy tắc xoá sau 7 ngày của Safari và ngoại lệ cho web app đã cài",
+      "claim_vi": "Từ iOS/iPadOS 13.4 và Safari 13.1 (tháng 3/2020), cơ chế chống theo dõi ITP xoá toàn bộ bộ nhớ do script ghi của một trang (localStorage, IndexedDB, Cache API, đăng ký service worker) nếu trong 7 ngày có dùng Safari mà người dùng không tương tác với trang đó. Quy tắc này áp dụng cho trang mở trong tab Safari. Web app đã thêm vào Màn hình chính không thuộc Safari và có bộ đếm ngày sử dụng riêng, nên không bị xoá theo quy tắc 7 ngày (web.dev ghi rõ chính sách này không áp dụng cho PWA đã cài lên Màn hình chính). Tuy vậy WebKit Bugzilla giai đoạn 2021–2022 có vài báo cáo web app đã cài vẫn mất dữ liệu sau khoảng một tuần không dùng.",
+      "numbers": "7 ngày có dùng Safari mà không tương tác; áp dụng từ iOS 13.4 / Safari 13.1 (24/3/2020); web app Màn hình chính: được miễn",
+      "apply_vi": "Trên iPhone, việc thêm app vào Màn hình chính là BẮT BUỘC trước khi bắt đầu một series 30 ngày: nếu chỉ dùng trong tab Safari, nghỉ quá một tuần là có thể mất tiến độ và phải tập lại từ ngày 1. Khi app chạy trong tab (chưa cài), hiện cảnh báo nổi bật “Tiến độ có thể bị xoá sau 7 ngày – hãy cài app vào màn hình chính”. Vẫn giữ sao lưu xuất/nhập vì ngoại lệ này từng có lỗi.",
+      "source_title": "Full Third-Party Cookie Blocking and More",
+      "source_org_or_authors": "WebKit (John Wilander, Apple); đối chiếu: web.dev “Storage for the web”, WebKit Bugzilla 237350 và 232302",
+      "year": "2020",
+      "url": "https://webkit.org/?p=10218",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "C. navigator.storage.persist() có giữ được dữ liệu không",
+      "claim_vi": "navigator.storage.persist() xin chuyển bộ nhớ của origin sang chế độ persistent, tức trình duyệt không tự xoá khi thiếu dung lượng. Chrome/Edge và Safari tự chấp nhận hoặc từ chối dựa trên lịch sử tương tác của người dùng với trang, không hiện hộp thoại; Firefox thì hỏi người dùng. WebKit (từ Safari 17) cho biết đang cấp quyền theo heuristic, ví dụ trang có được mở dưới dạng web app Màn hình chính hay không. Kết quả không được đảm bảo: năm 2024 có báo cáo trên WebKit Bugzilla rằng persist() luôn trả về false. Ở cả hai chế độ, hạn mức của Chrome vẫn là 60% đĩa cho mỗi origin.",
+      "numbers": "Safari 17+ (9/2023): cấp theo heuristic, ưu tiên web app Màn hình chính; Chrome: tự quyết, không hỏi; Firefox: hỏi người dùng; hạn mức Chrome 60% ở cả hai chế độ",
+      "apply_vi": "Gọi navigator.storage.persist() ở lần chạy đầu tiên trong chế độ đã cài và gọi lại sau khi người dùng hoàn thành bài test đầu vào (khi mức tương tác đã cao hơn); đọc navigator.storage.persisted() để hiện dòng “Dữ liệu được bảo vệ: Có/Chưa” trong Cài đặt. Coi đây là lớp bảo vệ phụ; lớp chính là sao lưu xuất/nhập.",
+      "source_title": "Storage quotas and eviction criteria",
+      "source_org_or_authors": "MDN Web Docs (Mozilla); đối chiếu: WebKit “Updates to Storage Policy”",
+      "year": "2025",
+      "url": "https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "C. Xoá biểu tượng là mất dữ liệu: cần tính năng sao lưu xuất/nhập",
+      "claim_vi": "Trên iOS, web app Màn hình chính có bộ nhớ tách biệt với Safari: dữ liệu nhập trong tab Safari không xuất hiện trong app đã cài và ngược lại. Theo MDN, xoá biểu tượng khỏi Màn hình chính là xoá PWA; app cài từ Safari cũng không nằm trong danh sách ứng dụng ở phần Cài đặt. Không tìm thấy tài liệu chính thức của Apple nói rõ dữ liệu bị xoá ngay lúc đó, nhưng trên thực tế cài lại là bắt đầu từ trắng. Trên Android, dữ liệu của WebAPK nằm trong hồ sơ Chrome nên có thể còn sau khi gỡ app, nhưng mất khi xoá dữ liệu trang web trong Chrome. Hiện không có sự kiện “gỡ cài đặt” nào để trang web kịp sao lưu. Dữ liệu cũng không đi theo khi đổi điện thoại, đổi trình duyệt hay đổi địa chỉ web.",
+      "numbers": "0 sự kiện gỡ cài đặt cho web; 2 kho dữ liệu tách biệt trên iPhone (Safari và app đã cài)",
+      "apply_vi": "CẦN có Sao lưu/Khôi phục ngay từ bản đầu: (1) “Xuất dữ liệu” tạo một tệp .json nhỏ (tiến độ series, kết quả bài test, mức bài tập đã chọn, cài đặt, nhật ký), gửi qua bảng Chia sẻ của máy (navigator.share kèm tệp) hoặc tải xuống; (2) “Nhập dữ liệu” bằng ô chọn tệp, có kiểm tra phiên bản và mã kiểm tra để tránh tệp hỏng; (3) nhắc sao lưu sau mỗi tuần tập và trước mỗi lần cập nhật lớn, hiện “Lần sao lưu gần nhất: … ngày trước”; (4) lần đầu mở app đã cài mà chưa có dữ liệu thì mời “Nhập sao lưu” (để chuyển dữ liệu từ tab Safari hoặc từ máy cũ); (5) trong hướng dẫn ghi rõ: xoá biểu tượng hoặc xoá dữ liệu trình duyệt là mất tiến độ. Việc này đặc biệt quan trọng vì quy tắc “bỏ dở thì tập lại từ ngày 1” khiến mất dữ liệu đồng nghĩa mất cả series.",
+      "source_title": "Installing and uninstalling web apps",
+      "source_org_or_authors": "MDN Web Docs (Mozilla); đối chiếu: WebKit Bugzilla 181849, DZone “iOS PWA installation”, web.dev “WebAPKs on Android”",
+      "year": "2025",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Developer_guide/Installing",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "D. Screen Wake Lock (giữ màn hình sáng trong buổi tập)",
+      "claim_vi": "Screen Wake Lock API (navigator.wakeLock.request('screen')) có trên Chrome Android từ bản 84–85 (2020) và trên Safari iOS từ 16.4 (tháng 3/2023). Riêng trong web app Màn hình chính của iOS, API này không hoạt động (WebKit bug 254545) cho tới khi được sửa ở Safari/iOS 18.4, phát hành ngày 31/3/2025. API chỉ dùng được trên HTTPS, chỉ trang đang hiển thị mới xin được khoá, khoá tự nhả khi trang bị ẩn và có thể bị thiết bị thu hồi.",
+      "numbers": "Chrome Android 84–85+; Safari iOS 16.4+ (trong tab); iOS 18.4+ (trong app đã cài, 31/3/2025)",
+      "apply_vi": "Xin khoá màn hình khi người dùng bấm “Bắt đầu buổi tập”; lắng nghe sự kiện release và xin lại khi app hiện trở lại (visibilitychange); nhả khoá khi kết thúc buổi. Dự phòng cho iPhone iOS 16.4–18.3 (app đã cài) và máy không hỗ trợ: phát lặp một video rất nhỏ, tắt tiếng, có playsinline (kỹ thuật kiểu NoSleep.js – theo hiểu biết chung) và hiện gợi ý tạm đặt Tự động khoá thành “Không bao giờ”. Hiện biểu tượng trạng thái “Màn hình luôn sáng” để người dùng biết tính năng có đang chạy. Đây là biện pháp quan trọng nhất để đồng hồ và âm thanh không bị ngắt.",
+      "source_title": "Safari 18.4 Release Notes",
+      "source_org_or_authors": "Apple; đối chiếu: WebKit Bugzilla 254545, MDN “Screen Wake Lock API”, caniuse “Screen Wake Lock API”, web.dev “The Screen Wake Lock API is now supported in all browsers”",
+      "year": "2025",
+      "url": "https://developer.apple.com/documentation/safari-release-notes/safari-18_4-release-notes.md",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "D. Vibration API (rung)",
+      "claim_vi": "navigator.vibrate() hoạt động trên Chrome Android nhưng không được hỗ trợ trên bất kỳ trình duyệt nào của iPhone/iPad: WebKit chưa từng triển khai và chính thức phản đối API này; bảng caniuse vẫn ghi “không hỗ trợ” đến các bản Safari iOS 26.x. Vài mẹo tạo rung không chính thức trên iOS 18 chỉ chạy ở một số bản và không đáng tin cậy. W3C vẫn duy trì đặc tả (bản CRD ngày 21/5/2026).",
+      "numbers": "iPhone/iPad: 0 trình duyệt hỗ trợ; Android Chrome: có; đặc tả W3C cập nhật 21/5/2026",
+      "apply_vi": "Coi rung là tín hiệu phụ chỉ có trên Android: rung ngắn khi hết hiệp, rung 3 nhịp khi sắp hết giờ nghỉ, luôn kiểm tra 'vibrate' in navigator trước khi gọi và có công tắc bật/tắt. Trên iPhone thay bằng âm báo to rõ và hiệu ứng nháy màu toàn màn hình. Không thiết kế tính năng nào chỉ dựa vào rung.",
+      "source_title": "Vibration API (browser support tables)",
+      "source_org_or_authors": "caniuse.com; đối chiếu: W3C Vibration API implementation report, MDN “Vibration API”",
+      "year": "2026",
+      "url": "https://caniuse.com/vibration",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "D. Web Share API (chia sẻ link và tệp sao lưu)",
+      "claim_vi": "navigator.share() được hỗ trợ trên Safari iOS từ 12.2 đến các bản 26.x và trên Chrome Android; Firefox desktop tắt mặc định. Theo đặc tả W3C (Recommendation, 30/5/2023), hàm chỉ chạy khi có thao tác trực tiếp của người dùng, nếu không sẽ bị từ chối với NotAllowedError; muốn chia sẻ tệp phải kiểm tra navigator.canShare({ files }) trước vì khả năng này tuỳ hệ điều hành.",
+      "numbers": "Safari iOS 12.2+; Chrome Android: có (theo hiểu biết chung: từ bản 61, chia sẻ tệp từ bản 75; iPhone chia sẻ tệp từ iOS 15); W3C Recommendation 30/5/2023",
+      "apply_vi": "Dùng cho 2 việc: (1) nút “Rủ bạn tập cùng” gửi link app kèm lời hướng dẫn cài qua Zalo/Messenger; (2) “Xuất sao lưu” gửi tệp .json sang Tệp, Zalo hoặc Drive. Luôn có đường dự phòng: sao chép link vào bộ nhớ tạm và tải tệp bằng liên kết download. Chỉ gọi trong trình xử lý sự kiện bấm nút.",
+      "source_title": "Web Share API (browser support tables)",
+      "source_org_or_authors": "caniuse.com; đặc tả: W3C “Web Share API”",
+      "year": "2026",
+      "url": "https://caniuse.com/web-share",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "D. Thông báo nhắc tập hằng ngày khi không có máy chủ",
+      "claim_vi": "Không có cách chuẩn nào để một PWA tự hẹn giờ hiện thông báo khi app đang đóng mà không có máy chủ gửi push. Trên iOS: web app Màn hình chính nhận được Web Push từ iOS 16.4 (xin quyền phải từ một thao tác chạm) và Declarative Web Push từ iOS 18.4, nhưng đều cần máy chủ gửi tin; Safari không có thông báo cục bộ hẹn giờ. Trên Android: Notification Triggers API (showTrigger, TimestampTrigger) mới dừng ở giai đoạn thử nghiệm origin trial, trang tài liệu của Chrome ghi dự án đã kết thúc và việc phát hành “chưa bắt đầu”; Periodic Background Sync chỉ có ở Chrome cho PWA đã cài, dùng để làm mới nội dung và không đảm bảo giờ chạy. Khi app đang mở thì hiện thông báo được, nhưng bộ hẹn giờ mất khi app bị đóng hoặc bị hệ thống treo.",
+      "numbers": "iOS 16.4 (Web Push, 3/2023); iOS 18.4 (Declarative Web Push, 3/2025); Notification Triggers: origin trial đã xong, phát hành: chưa bắt đầu",
+      "apply_vi": "Đề án KHÔNG hứa tính năng “thông báo nhắc tập tự động”. Thay bằng các cách không cần máy chủ: (a) nút “Thêm lịch tập vào Lịch” xuất tệp .ics với sự kiện lặp 6 buổi/tuần vào giờ người dùng chọn, có chuông báo của ứng dụng Lịch; (b) hướng dẫn đặt báo thức lặp lại trong ứng dụng Đồng hồ; (c) chuỗi ngày tập và lời nhắc hiển thị ngay khi mở app. Nếu về sau muốn push thật thì phải thêm một dịch vụ gửi push nhỏ – nằm ngoài phạm vi “không máy chủ, không tài khoản” và cần duyệt riêng.",
+      "source_title": "Notification Triggers API",
+      "source_org_or_authors": "Chrome for Developers (Google); đối chiếu: WebKit “Web Push for Web Apps on iOS and iPadOS”, WebKit “Meet Declarative Web Push”, Chrome “Periodic Background Sync API”, Apple Developer Forums threads 735402 và 786844",
+      "year": "2023",
+      "url": "https://developer.chrome.com/docs/web-platform/notification-triggers",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. GitHub Pages",
+      "claim_vi": "GitHub Pages miễn phí cho repository công khai trên gói GitHub Free; muốn dùng với repository riêng tư phải có GitHub Pro, Team hoặc Enterprise. Giới hạn: site xuất bản tối đa 1 GB; băng thông mềm 100 GB/tháng; giới hạn mềm 10 lần build/giờ (không áp dụng khi tự build bằng GitHub Actions); lần deploy quá 10 phút bị huỷ; mỗi tài khoản một site người dùng. Tệp thêm qua trình duyệt tối đa 25 MiB mỗi tệp (dòng lệnh: 100 MiB). Sau khi đẩy thay đổi, có thể mất tới 10 phút site mới cập nhật. Nguồn xuất bản là thư mục gốc hoặc thư mục /docs của một nhánh.",
+      "numbers": "1 GB/site; 100 GB/tháng (mềm); 10 build/giờ (mềm); timeout 10 phút; 25 MiB/tệp qua trình duyệt; cập nhật sau tối đa 10 phút",
+      "apply_vi": "Dùng làm địa chỉ dự phòng (hoặc chính, nếu chủ dự án chấp nhận công khai mã nguồn và dữ liệu bài tập; app không chứa dữ liệu cá nhân vì tiến độ nằm trên từng máy). Cách cập nhật cho người không chuyên: mở repo trên web → Add file → Upload files → kéo thả các tệp mới → Commit changes. Địa chỉ có dạng thư mục con (…github.io/tên-repo/) nên app phải dùng đường dẫn tương đối và đặt scope của service worker đúng thư mục.",
+      "source_title": "GitHub Pages limits",
+      "source_org_or_authors": "GitHub Docs; đối chiếu: “Quickstart for GitHub Pages”, “Configuring a publishing source for your GitHub Pages site”, “Adding a file to a repository”",
+      "year": "2026",
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. Cloudflare Pages (Direct Upload)",
+      "claim_vi": "Cloudflare Pages gói Free cho tối đa 20.000 tệp mỗi site (gói trả phí lên 100.000 từ 23/1/2026), mỗi tệp tối đa 25 MiB, 500 lượt build mỗi tháng, khoảng 100 project mỗi tài khoản, 100 tên miền riêng mỗi project, bản xem thử không giới hạn; yêu cầu tới tệp tĩnh miễn phí và không giới hạn trên cả gói miễn phí lẫn trả phí. Tính năng Direct Upload cho phép đưa site lên mà không cần Git: kéo thả một thư mục hoặc một tệp zip trên trang quản trị, hoặc dùng lệnh wrangler pages deploy (chỉ nhận thư mục). Một trang so sánh của bên thứ ba ghi giới hạn kéo thả là 1.000 tệp, 25 MiB mỗi tệp.",
+      "numbers": "20.000 tệp/site; 25 MiB/tệp; 500 build/tháng; khoảng 100 project; kéo thả: 1 thư mục hoặc 1 zip, khoảng 1.000 tệp (nguồn bên thứ ba)",
+      "apply_vi": "ĐỀ XUẤT CHÍNH cho chủ dự án không chuyên: tạo tài khoản Cloudflare miễn phí → mục Workers & Pages → tạo project Pages kiểu Upload assets → kéo thả thư mục app → nhận địa chỉ https://tên-project.pages.dev có sẵn HTTPS. Mỗi lần ra bản mới: mở project → Create new deployment → kéo thả thư mục mới (khoảng 1 phút, có thể quay lại bản cũ). Mã nguồn không bị công khai, không lo băng thông khi nhiều bạn tải gói offline. Đóng gói app sao cho dưới 1.000 tệp và mỗi tệp dưới 25 MiB. Tên menu trên trang quản trị có thể đổi theo thời gian nên hướng dẫn kèm ảnh chụp phải làm sát ngày bàn giao.",
+      "source_title": "Cloudflare Pages: Limits",
+      "source_org_or_authors": "Cloudflare Docs; đối chiếu: “Direct Upload”, “Pages Functions pricing”, changelog 2026-01-23, Vercel KB “Vercel Drop vs Cloudflare Direct Upload”",
+      "year": "2026",
+      "url": "https://developers.cloudflare.com/pages/platform/limits",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. Netlify (gói Free theo credit, 2026)",
+      "claim_vi": "Netlify đã chuyển sang gói tính theo credit: gói Free có 300 credit mỗi tháng, không cộng dồn sang tháng sau. Mỗi lần deploy production thành công tốn 15 credit (tức tối đa khoảng 20 lần/tháng nếu không tốn gì khác); băng thông và web request cũng trừ vào cùng quỹ. Mức quy đổi cho băng thông, web request và compute được Netlify cập nhật ngày 14/4/2026; một bài phân tích của bên thứ ba ước tính trần khoảng 15 GB truyền tải mỗi tháng ở mức 20 credit/GB. Vượt hạn mức của gói Free thì site bị tạm ngưng đến hết tháng. Bản xem thử (deploy preview) miễn phí. Gói miễn phí đời trước từng quảng cáo 100 GB băng thông.",
+      "numbers": "300 credit/tháng; 15 credit/lần deploy production (tối đa khoảng 20 lần/tháng); băng thông khoảng 20 credit/GB, tức khoảng 15 GB/tháng (nguồn bên thứ ba, cần kiểm tra lại); vượt mức: tạm ngưng site",
+      "apply_vi": "Không chọn làm địa chỉ chính: với gói offline 30–50 MB mỗi lượt cài, khoảng 300–500 lượt cài hoặc cập nhật là chạm trần băng thông ước tính, và khi site bị tạm ngưng thì người mới không cài được, người cũ không nhận được bản cập nhật (app đã cài vẫn chạy offline). Chỉ để làm phương án dự phòng thứ ba hoặc để xem thử nhanh.",
+      "source_title": "Credit-based pricing plans",
+      "source_org_or_authors": "Netlify Docs; đối chiếu: Netlify changelog “Free unlimited seats on Pro, unlimited form submissions, & updated credit rates” (14/4/2026), Netlify blog “Introducing Netlify’s Free plan”, supadrop.host (bên thứ ba)",
+      "year": "2026",
+      "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "E. Vercel (gói Hobby)",
+      "claim_vi": "Vercel gói Hobby miễn phí nhưng chỉ dành cho mục đích cá nhân, phi thương mại. Hạn mức: 100 GB Fast Data Transfer mỗi tháng, 100 deployment mỗi ngày; vượt hạn mức thì tính năng bị tạm dừng và thường phải chờ đủ 30 ngày. Theo The New Stack, từ tháng 9/2026 gói Hobby chỉ giữ 3 deployment production gần nhất của mỗi project và xoá ngay deployment cũ không được bảo vệ khi vượt 10 GB. Tại Việt Nam, một chủ đề trên diễn đàn NextDNS ghi nhận nhà mạng Viettel từng không kết nối được tới một số địa chỉ IP của Vercel (sau đó được báo đã khắc phục); Vercel có hướng dẫn riêng cho trường hợp nhà mạng chặn vercel.app.",
+      "numbers": "100 GB/tháng; 100 deployment/ngày; chờ 30 ngày khi vượt; giữ 3 deployment production; ngưỡng 10 GB",
+      "apply_vi": "Phương án dự phòng thứ hai. Dư dả về băng thông cho nhóm bạn bè, nhưng trước khi dùng phải thử link trên 4G của Viettel, Vinaphone, MobiFone và Wi-Fi FPT/VNPT; nếu một mạng không vào được thì bỏ. Điều khoản phi thương mại phù hợp với app dùng cá nhân, không thu tiền.",
+      "source_title": "Limits",
+      "source_org_or_authors": "Vercel Docs; đối chiếu: Vercel Docs “Hobby plan”, The New Stack (9/2026), diễn đàn NextDNS, Vercel Community",
+      "year": "2026",
+      "url": "https://vercel.com/docs/limits",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "E. Dịch vụ kéo-thả không cần tài khoản (Cloudflare Drop, Netlify Drop, Vercel Drop)",
+      "claim_vi": "Cả ba hãng đều có trang kéo thả cho ra link ngay mà chưa cần tài khoản, nhưng đều là link tạm. Cloudflare Drop (ra mắt 8/7/2026): thả một thư mục có index.html hoặc tệp zip, link xem thử sống 1 giờ, muốn giữ phải nhận về tài khoản (claim). Netlify Drop: site chưa claim bị xoá sau 1 giờ (rút từ 24 giờ xuống 1 giờ từ tháng 1/2022) và được khoá bằng mật khẩu tạm cho tới khi claim. Vercel Drop: không có tài khoản thì chỉ thả được site tĩnh, mỗi tệp tối đa 100 MB, cả lần thả tối đa 1 GB; deployment tạm hết hạn nếu không claim, và ai có link claim đều nhận được project.",
+      "numbers": "Cloudflare Drop: 1 giờ; Netlify Drop: 1 giờ (trước 1/2022 là 24 giờ); Vercel Drop: 100 MB/tệp, 1 GB/lần thả",
+      "apply_vi": "Chỉ dùng để chủ dự án xem thử bản demo trên chính điện thoại của mình trong lúc duyệt đề án. Không dùng để chia sẻ cho bạn bè: link biến mất sau khoảng 1 giờ, và khi đổi sang địa chỉ chính thức thì dữ liệu đã nhập ở link tạm không đi theo. Kết luận cho câu hỏi “có cần tài khoản không”: muốn có địa chỉ lâu dài thì host nào cũng cần một tài khoản miễn phí.",
+      "source_title": "Cloudflare Drop (changelog 2026-07-08)",
+      "source_org_or_authors": "Cloudflare; đối chiếu: Netlify Docs “Get started with Drop”, Netlify blog “Thirteen years of Netlify Drop”, Vercel Docs “Deploying with Vercel Drop”",
+      "year": "2026",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-07-08-cloudflare-drag-and-drop/",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "E. HTTPS, độ tin cậy tại Việt Nam và lựa chọn đề xuất",
+      "claim_vi": "Service worker chỉ chạy trên HTTPS; cả bốn host đều cấp HTTPS tự động trên tên miền con miễn phí. Không tìm thấy nguồn đáng tin nào cho thấy các nhà mạng Việt Nam chặn có hệ thống github.io, pages.dev, netlify.app hay vercel.app; chỉ có báo cáo lẻ về sự cố định tuyến từ Viettel tới Vercel. Trang mạng lưới của Cloudflare liệt kê ba thành phố tại Việt Nam có trung tâm dữ liệu: Hà Nội, TP. Hồ Chí Minh và Đà Nẵng (Hà Nội và TP. Hồ Chí Minh có từ 2018). Không tìm được số đo tốc độ hay thời gian hoạt động theo từng host tại Việt Nam.",
+      "numbers": "3 thành phố Việt Nam có trung tâm dữ liệu Cloudflare; 0 báo cáo chặn có hệ thống được tìm thấy; 1 báo cáo sự cố Viettel–Vercel",
+      "apply_vi": "Chọn Cloudflare Pages làm địa chỉ chính và GitHub Pages làm bản dự phòng. Vì app chạy offline sau lần cài đầu, chất lượng mạng chỉ ảnh hưởng lúc cài và lúc cập nhật. Chốt địa chỉ ngay từ đầu: mỗi địa chỉ là một origin riêng, đổi host hoặc đổi tên project thì dữ liệu trên máy người dùng không đi theo (phải xuất/nhập sao lưu). Trước khi gửi link cho bạn bè, thử cài trên ít nhất 2 nhà mạng di động và 1 mạng Wi-Fi.",
+      "source_title": "Cloudflare Global Network",
+      "source_org_or_authors": "Cloudflare; đối chiếu: Cloudflare blog “Ten new data centers” (2018), diễn đàn NextDNS (Viettel), iMAP Vietnam Internet Censorship Report 2024",
+      "year": "2026",
+      "url": "https://www.cloudflare.com/network/",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "F. Bộ đếm giờ bị bóp hoặc treo khi app không ở tiền cảnh",
+      "claim_vi": "Chrome giới hạn timer của trang bị ẩn còn tối đa 1 lần mỗi giây và có ngân sách CPU cho timer nền (từ Chrome 57). Từ Chrome 88 (tháng 1/2021) có thêm mức bóp mạnh: khi trang đã ẩn hơn 5 phút, chuỗi timer lồng từ 5 lần trở lên, trang im lặng ít nhất 30 giây và không dùng WebRTC, timer chỉ được kiểm tra 1 lần mỗi phút. Trang đang phát âm thanh nghe được thì được miễn; luồng âm thanh câm thì không. Chrome khuyên dùng sự kiện visibilitychange để bỏ việc không cần khi ở nền. Trên iPhone, khi khoá màn hình hoặc rời app thì web app Màn hình chính ngừng phát âm thanh và mã JavaScript bị treo (theo các báo cáo WebKit và hiểu biết chung).",
+      "numbers": "1 lần/giây khi trang ẩn; 1 lần/phút sau 5 phút ẩn (Chrome 88+); ngưỡng im lặng 30 giây; chuỗi timer từ 5 lần",
+      "apply_vi": "Không đếm giờ bằng cách cộng dồn số lần tick. Mỗi pha (tập, nghỉ, chuyển bài) lưu mốc kết thúc tuyệt đối endAt = Date.now() + thời lượng; mỗi lần vẽ tính lại thời gian còn lại = endAt − Date.now(). Khi app hiện trở lại (visibilitychange) thì tính lại ngay, nhảy qua các pha đã trôi qua, báo cho người dùng “Bạn đã rời app 40 giây” và cho chọn tiếp tục hoặc làm lại hiệp. Lưu trạng thái buổi tập (bài, hiệp, pha, endAt) xuống bộ nhớ sau mỗi lần chuyển pha để mở lại app vẫn tiếp tục được. Kết hợp giữ sáng màn hình để tình huống ở nền hiếm khi xảy ra. Lên lịch tiếng bíp đếm ngược bằng đồng hồ của Web Audio (AudioContext.currentTime) thay vì setTimeout để tiếng không lệch nhịp.",
+      "source_title": "Heavy throttling of chained JS timers beginning in Chrome 88",
+      "source_org_or_authors": "Chrome for Developers (Jake Archibald, Google); đối chiếu: “Background tabs in Chrome 57”",
+      "year": "2021",
+      "url": "https://developer.chrome.com/blog/timer-throttling-in-chrome-88",
+      "verified": true,
+      "confidence": "high"
+    },
+    {
+      "topic": "F. Âm thanh trên iPhone: nút gạt im lặng, khoá màn hình, chế độ app đã cài",
+      "claim_vi": "iOS coi âm thanh của Web Audio API (AudioContext) là loại “ambient”: bị tắt khi gạt nút im lặng và bị chặn khi app ở nền; phần tử audio/video thì không bị nút gạt im lặng tắt. Đặt navigator.audioSession.type = 'playback' (Audio Session API, có từ Safari 16.4 theo một nguồn, iOS 17 theo WebKit Bugzilla) giúp Web Audio phát được khi máy im lặng, nhưng kỹ sư WebKit xác nhận trường hợp ở nền vẫn chưa xong. Trong web app Màn hình chính, âm thanh dừng khi app không còn ở tiền cảnh (WebKit bug 198277, mở từ 2019, nhiều năm chưa đóng). Với iOS 26.0–26.1 có thêm báo cáo lỗi ở app đã cài: Web Audio chỉ chạy ở lần mở đầu tiên (bug 291892), phần tử audio/video không phát lại sau khi đóng và mở lại app.",
+      "numbers": "WebKit bug 198277 (từ 2019); bug 291892 (2025); Audio Session API: Safari 16.4 hoặc iOS 17 (nguồn chưa thống nhất); lỗi mới ở iOS 26.0–26.1",
+      "apply_vi": "(1) Mở khoá âm thanh ngay trong thao tác chạm “Bắt đầu buổi tập”: tạo hoặc resume AudioContext và phát một tiếng thử. (2) Đặt navigator.audioSession.type = 'playback' khi trình duyệt có hỗ trợ. (3) Xây một lớp phát âm thanh có hai đường: Web Audio (AudioBuffer giải mã sẵn, đúng nhịp) và phần tử audio dự phòng; khi app hiện trở lại, nếu AudioContext ở trạng thái suspended/interrupted thì resume, nếu vẫn câm thì tạo context mới. (4) Trước mỗi buổi có bước “Kiểm tra âm thanh” (phát tiếng bíp và hỏi “Bạn có nghe rõ không?”) kèm nhắc tăng âm lượng, tắt nút gạt im lặng. (5) Không trông vào âm thanh khi màn hình khoá: giữ sáng màn hình suốt buổi tập. (6) Luôn có tín hiệu hình ảnh song song (đếm ngược lớn, đổi màu nền khi chuyển pha) để buổi tập không hỏng nếu mất tiếng. (7) Kiểm thử trên iPhone thật ở cả Safari và app đã cài cho từng bản iOS lớn.",
+      "source_title": "Bug 198277 – Audio stops playing when standalone web app is no longer in foreground",
+      "source_org_or_authors": "WebKit Bugzilla; đối chiếu: WebKit Bugzilla 237322 và 291892, Apple Developer Forums thread 762582, MacRumors Forums “iOS 26 audio issues in web apps”, thư viện swevans/unmute",
+      "year": "2019–2025",
+      "url": "https://bugs.webkit.org/show_bug.cgi?id=198277",
+      "verified": true,
+      "confidence": "medium"
+    },
+    {
+      "topic": "F. Các lỗi vặt của chế độ app đã cài trên iPhone và cách né",
+      "claim_vi": "Các báo cáo trên WebKit Bugzilla và diễn đàn Apple Developer quanh iOS 26: giá trị 100vh/lvh sai trong web app chưa khai báo apple-mobile-web-app-status-bar-style và lỗi còn nguyên cho tới khi người dùng cài lại; iOS 26.1 hiện lại thanh trạng thái khiến app không còn phủ kín màn hình như ở 26.0; viewport tính sai vùng đáy; video dừng ở khung hình đầu sau khi buộc đóng rồi mở lại app (iOS 26.0.1); loé trắng giữa màn hình chờ và lần vẽ đầu; Picture-in-Picture không dùng được trong app đã cài. Đây là báo cáo của người dùng, chưa rõ đã được sửa ở các bản 26.x sau hay chưa.",
+      "numbers": "iOS 26.0, 26.0.1, 26.1 (2025); ít nhất 6 báo cáo lỗi riêng biệt về chế độ app đã cài",
+      "apply_vi": "Khai báo ngay từ đầu apple-mobile-web-app-status-bar-style và viewport-fit=cover; bố cục dùng 100dvh cùng env(safe-area-inset-*) thay cho 100vh; đặt background_color trùng màu nền để hết loé trắng; tự làm nút quay lại và nút “Tải lại app” vì chế độ này không có thanh công cụ trình duyệt; toàn bộ app là một trang duy nhất trong cùng scope. Hoạt ảnh minh hoạ nên là ảnh vector/sprite điều khiển bằng mã thay vì thẻ video, vừa nhẹ vừa tránh nhóm lỗi video của app đã cài (khớp với yêu cầu dùng hoạt ảnh 2D thay cho video nhúng). Dành một vòng kiểm thử trên iPhone thật (iOS 18 và iOS 26 trở lên) và một máy Android trước khi chia sẻ.",
+      "source_title": "PWA video playback stopped working after updating iOS to 26.0.1",
+      "source_org_or_authors": "Apple Developer Forums; đối chiếu: WebKit Bugzilla 301994, 300115, 295518, 300990, 316008, 303885",
+      "year": "2025",
+      "url": "https://developer.apple.com/forums/thread/805900",
+      "verified": true,
+      "confidence": "medium"
+    }
+  ],
+  "tables": [
+    {
+      "name": "hosting",
+      "columns": ["host", "free_limits", "account_needed", "how_to_publish", "url_form", "notes"],
+      "rows": [
+        [
+          "Cloudflare Pages (Direct Upload) – đề xuất chính",
+          "Gói Free: 20.000 tệp/site, 25 MiB/tệp, yêu cầu tới tệp tĩnh miễn phí và không giới hạn (không tính băng thông), 500 build/tháng (theo hiểu biết chung chỉ tính khi build từ Git), khoảng 100 project/tài khoản, bản xem thử không giới hạn. Kéo thả trên trang quản trị: 1 thư mục hoặc 1 tệp zip, khoảng 1.000 tệp mỗi lần theo nguồn bên thứ ba (wrangler: 20.000).",
+          "Có – tài khoản Cloudflare miễn phí (email).",
+          "Lần đầu: trang quản trị → Workers & Pages → Create → Pages → Upload assets → đặt tên project → kéo thả thư mục hoặc zip → Deploy. Bản mới: mở project → Create new deployment → kéo thả lại (khoảng 1 phút, có rollback). Người rành kỹ thuật có thể dùng: npx wrangler pages deploy <thư-mục>.",
+          "https://<tên-project>.pages.dev",
+          "HTTPS tự động. Mã nguồn không công khai. Cloudflare có trung tâm dữ liệu tại Hà Nội, TP. Hồ Chí Minh, Đà Nẵng. Không thấy báo cáo chặn pages.dev có hệ thống tại Việt Nam. Chốt tên project từ đầu vì đổi địa chỉ là đổi origin, dữ liệu trên máy người dùng không đi theo. Tên menu có thể thay đổi."
+        ],
+        [
+          "GitHub Pages – bản dự phòng",
+          "Chỉ miễn phí với repository CÔNG KHAI trên GitHub Free (repository riêng tư cần GitHub Pro trở lên). Site tối đa 1 GB; băng thông mềm 100 GB/tháng; mềm 10 build/giờ; deploy quá 10 phút bị huỷ; tải tệp qua trình duyệt tối đa 25 MiB/tệp (dòng lệnh 100 MiB).",
+          "Có – tài khoản GitHub miễn phí (email).",
+          "Lần đầu: tạo repository công khai → Add file → Upload files → kéo thả → Commit changes → Settings → Pages → Deploy from a branch → chọn nhánh main, thư mục / (root). Bản mới: tải đè tệp rồi Commit changes; site tự cập nhật sau tối đa khoảng 10 phút. Có thể dùng GitHub Desktop thay cho web.",
+          "https://<tên-tài-khoản>.github.io/<tên-repo>/ (hoặc https://<tên-tài-khoản>.github.io/ nếu repository đặt tên <tên-tài-khoản>.github.io)",
+          "HTTPS tự động. Mã nguồn và dữ liệu bài tập công khai cho mọi người xem. App nằm trong thư mục con nên phải dùng đường dẫn tương đối và đặt scope service worker đúng. Không thấy báo cáo chặn github.io tại Việt Nam; phục vụ qua CDN quốc tế nên có thể chậm hơn khi cáp quang biển gặp sự cố (suy luận, không có số đo)."
+        ],
+        [
+          "Vercel (Hobby) – dự phòng thứ hai",
+          "Chỉ cho mục đích cá nhân, phi thương mại. 100 GB Fast Data Transfer/tháng; 100 deployment/ngày; vượt hạn mức thì bị tạm dừng và thường phải chờ 30 ngày. Từ 9/2026 mỗi project chỉ giữ 3 deployment production gần nhất, xoá deployment cũ khi vượt 10 GB.",
+          "Có để giữ site lâu dài (email hoặc tài khoản GitHub). Vercel Drop cho thả site tĩnh không cần tài khoản (tối đa 100 MB/tệp, 1 GB/lần) nhưng sẽ hết hạn nếu không claim.",
+          "Kéo thả thư mục vào Vercel Drop khi đã đăng nhập để tạo project (thả lên project có sẵn cần tài khoản); hoặc lệnh vercel --prod; hoặc nối với GitHub để tự deploy khi có thay đổi.",
+          "https://<tên-project>.vercel.app",
+          "HTTPS tự động. Có báo cáo Viettel từng không kết nối được tới một số IP của Vercel (đã được báo khắc phục) và Vercel có hướng dẫn riêng khi nhà mạng chặn vercel.app – phải thử trên các nhà mạng Việt Nam trước khi dùng."
+        ],
+        [
+          "Netlify (Free theo credit) – dự phòng thứ ba",
+          "300 credit/tháng, không cộng dồn; 15 credit mỗi lần deploy production (tối đa khoảng 20 lần/tháng); băng thông và web request trừ chung quỹ (nguồn bên thứ ba: khoảng 20 credit/GB, tức trần khoảng 15 GB/tháng; Netlify cập nhật mức quy đổi ngày 14/4/2026 – cần xem trang giá); hết credit thì site bị tạm ngưng đến hết tháng; deploy preview miễn phí.",
+          "Có để giữ site lâu dài (email hoặc tài khoản GitHub). Netlify Drop cho thử không cần tài khoản nhưng site bị xoá sau 1 giờ nếu không claim.",
+          "Lần đầu: đăng nhập rồi kéo thả thư mục vào Netlify Drop. Bản mới: mở project → tab Deploys → kéo thả thư mục mới vào ô drag-and-drop (mỗi lần tốn 15 credit).",
+          "https://<tên-site>.netlify.app (tên ngẫu nhiên lúc đầu, đổi được)",
+          "HTTPS tự động. Rủi ro chính: hết credit giữa tháng làm site tạm ngưng – app đã cài vẫn chạy offline nhưng người mới không cài được và không ai nhận được bản cập nhật."
+        ],
+        [
+          "Kéo-thả không cần tài khoản: Cloudflare Drop / Netlify Drop / Vercel Drop – chỉ để xem thử",
+          "Cloudflare Drop (từ 8/7/2026): link xem thử sống 1 giờ. Netlify Drop: site chưa claim bị xoá sau 1 giờ, có mật khẩu tạm. Vercel Drop: site tĩnh tối đa 100 MB/tệp và 1 GB/lần, hết hạn nếu không claim.",
+          "Không cần để thử; CẦN tài khoản miễn phí để claim và giữ site.",
+          "Mở trang Drop của hãng → kéo thả thư mục có index.html (hoặc zip) → nhận link ngay.",
+          "Link tạm trên pages.dev / netlify.app / vercel.app",
+          "Dùng cho buổi duyệt đề án (xem demo trên điện thoại). Không dùng để chia sẻ cho bạn bè vì link biến mất sau khoảng 1 giờ và dữ liệu nhập ở link tạm không chuyển sang địa chỉ chính thức."
+        ]
+      ],
+      "note": "Xếp theo thứ tự đề xuất. Số liệu lấy từ tài liệu chính thức của từng hãng qua kết quả tìm kiếm tháng 12/2026; trước khi xây dựng thật cần mở lại trang giới hạn/giá của host được chọn. Cả bốn host đều cấp HTTPS tự động (điều kiện bắt buộc của service worker) và đều cần một tài khoản miễn phí để có địa chỉ lâu dài."
+    },
+    {
+      "name": "install_steps",
+      "columns": ["platform", "browser", "steps_vi", "notes_vi"],
+      "rows": [
+        [
+          "iPhone/iPad – iOS 26 trở lên",
+          "Safari",
+          "1) Mở link bằng Safari. 2) Chạm nút ba chấm (•••) cạnh thanh địa chỉ. 3) Chọn Chia sẻ. 4) Cuộn xuống, chọn “Thêm vào Màn hình chính” (iOS tiếng Việt có thể ghi tắt “Thêm vào MH chính”). 5) Giữ BẬT công tắc “Open as Web App”. 6) Chạm “Thêm”. 7) Mở app từ biểu tượng mới và dùng từ đó, không dùng tiếp trong Safari.",
+          "iOS không có lời mời cài tự động. Dữ liệu đã nhập trong tab Safari không chuyển sang app đã cài."
+        ],
+        [
+          "iPhone/iPad – iOS 16.4 đến 18.x",
+          "Safari",
+          "1) Mở link bằng Safari. 2) Chạm nút Chia sẻ (ô vuông có mũi tên hướng lên) ở thanh dưới. 3) Chọn “Thêm vào Màn hình chính”. 4) Chạm “Thêm”. 5) Mở app từ biểu tượng mới.",
+          "Cần manifest display: standalone để mở toàn màn hình. Giữ sáng màn hình trong app đã cài chỉ chạy từ iOS 18.4; bản cũ hơn dùng cách dự phòng."
+        ],
+        [
+          "iPhone/iPad – iOS 16.4 trở lên",
+          "Chrome / Edge",
+          "Chạm nút Chia sẻ của trình duyệt → “Thêm vào Màn hình chính” → “Thêm”.",
+          "Có từ iOS 16.4 nếu trình duyệt tự triển khai (Chrome từ giữa 2023). Vẫn chạy bằng WebKit. Khuyến nghị dùng Safari để hướng dẫn thống nhất."
+        ],
+        [
+          "iPhone – link mở bên trong Zalo / Messenger / Facebook",
+          "Trình duyệt nhúng của ứng dụng",
+          "1) Chạm ••• (hoặc biểu tượng mở bằng trình duyệt) → chọn mở bằng Safari. 2) Làm tiếp theo hàng iOS tương ứng.",
+          "Trình duyệt nhúng thường không có mục “Thêm vào Màn hình chính”. App tự phát hiện và hiện hướng dẫn kèm nút “Sao chép link”. Hành vi riêng của Zalo/Messenger cần thử trên máy thật."
+        ],
+        [
+          "Android",
+          "Chrome (máy có dịch vụ Google)",
+          "Cách 1: chạm nút “Cài app” do trang hiện ra → “Cài đặt”. Cách 2: chạm ⋮ ở góc trên bên phải → “Thêm vào màn hình chính” → “Cài đặt”. Biểu tượng xuất hiện ở màn hình chính và trong ngăn ứng dụng.",
+          "Chrome tạo WebAPK (ứng dụng thật trong Cài đặt > Ứng dụng). Nếu chỉ thấy “Tạo lối tắt” nghĩa là trang chưa đạt tiêu chí cài đặt. Nhãn menu có thể khác đôi chút giữa các bản Chrome."
+        ],
+        [
+          "Android – máy Samsung",
+          "Samsung Internet",
+          "Mở menu của trình duyệt → mục thêm trang vào Màn hình chờ (hoặc chạm biểu tượng cài đặt trên thanh địa chỉ nếu có).",
+          "Cũng tạo WebAPK trên máy Samsung. Khác trình duyệt là khác kho dữ liệu: dữ liệu ở Samsung Internet và ở Chrome không dùng chung. Nhãn menu cần đối chiếu trên máy thật."
+        ],
+        [
+          "Android – link mở bên trong Zalo / Messenger",
+          "Trình duyệt nhúng của ứng dụng",
+          "Chạm ⋮ → “Mở bằng Chrome” rồi cài như hàng Chrome.",
+          "Không cài được từ trình duyệt nhúng."
+        ],
+        [
+          "Android",
+          "Firefox / Edge / Opera",
+          "Menu → “Thêm vào màn hình chính”.",
+          "Chỉ tạo lối tắt mở trong trình duyệt, không phải WebAPK. Khuyến nghị dùng Chrome."
+        ]
+      ],
+      "note": "Các bước để đưa vào màn hình hướng dẫn cài đặt và vào lời nhắn chia sẻ mẫu. Nhãn tiếng Việt viết theo hiểu biết chung và phải đối chiếu trên máy thật trước khi vẽ hình minh hoạ."
+    },
+    {
+      "name": "api_support",
+      "columns": ["feature", "ios_safari_tab", "ios_home_screen_app", "android_chrome", "fallback_vi"],
+      "rows": [
+        ["Service worker + Cache API (chạy offline)", "Có; bị xoá nếu 7 ngày dùng Safari mà không mở trang", "Có; không chịu quy tắc 7 ngày", "Có", "Không cần"],
+        ["IndexedDB / localStorage (tiến độ tập)", "Có; cùng quy tắc 7 ngày", "Có; kho riêng, tách khỏi Safari; mất khi xoá biểu tượng", "Có; mất khi xoá dữ liệu trang trong Chrome", "Sao lưu xuất/nhập tệp .json"],
+        ["navigator.storage.persist()", "Có API; thường không được cấp", "Có; cấp theo heuristic (Safari 17+)", "Có; Chrome tự quyết theo mức gắn bó", "Sao lưu xuất/nhập"],
+        ["Screen Wake Lock", "Có từ iOS 16.4", "Có từ iOS 18.4 (31/3/2025); trước đó lỗi", "Có (Chrome 84–85+)", "Video nhỏ lặp, tắt tiếng (kiểu NoSleep.js) + gợi ý chỉnh Tự động khoá"],
+        ["Vibration API", "Không", "Không", "Có", "Âm báo + nháy màu toàn màn hình"],
+        ["Web Share (link, văn bản)", "Có từ iOS 12.2", "Có", "Có", "Sao chép vào bộ nhớ tạm"],
+        ["Web Share (tệp)", "Có (theo hiểu biết chung từ iOS 15); kiểm tra canShare", "Có; kiểm tra canShare", "Có (theo hiểu biết chung từ Chrome 75); kiểm tra canShare", "Tải tệp bằng liên kết download"],
+        ["Web Push (cần máy chủ)", "Không", "Có từ iOS 16.4; Declarative Web Push từ iOS 18.4", "Có", "Không dùng trong bản không máy chủ"],
+        ["Thông báo hẹn giờ cục bộ (không máy chủ)", "Không", "Không", "Không (Notification Triggers chưa phát hành)", "Tệp lịch .ics lặp lại + báo thức của máy"],
+        ["Periodic Background Sync", "Không", "Không", "Có với PWA đã cài; không đảm bảo giờ chạy", "Không dùng"],
+        ["Lời mời cài đặt (beforeinstallprompt)", "Không", "Không áp dụng", "Có", "Màn hình hướng dẫn cài thủ công"],
+        ["Web Audio API", "Có; bị nút gạt im lặng tắt; dừng khi ở nền", "Có; có báo cáo chỉ chạy lần mở đầu ở iOS 26.0–26.1", "Có", "Phần tử audio dự phòng + audioSession 'playback' + tín hiệu hình ảnh"],
+        ["Audio Session API (navigator.audioSession)", "Có (Safari 16.4 hoặc iOS 17, nguồn chưa thống nhất)", "Có", "Không", "Phát bằng phần tử audio; nhắc tắt nút gạt im lặng"]
+      ],
+      "note": "Bảng tổng hợp để quyết định tính năng nào được hứa trong đề án. “iOS home screen app” là web app đã thêm vào Màn hình chính. Mức hỗ trợ đề xuất: iPhone từ iOS 16.4 (đầy đủ từ iOS 18.4), Android dùng Chrome bản hiện hành."
+    },
+    {
+      "name": "timer_pitfalls",
+      "columns": ["problem_vi", "platforms", "workaround_vi"],
+      "rows": [
+        ["Đồng hồ chạy chậm hoặc dồn cục khi app ở nền (timer chỉ còn 1 lần/giây, sau 5 phút ẩn còn 1 lần/phút)", "Android Chrome; iPhone thì treo hẳn mã JavaScript", "Lưu mốc kết thúc tuyệt đối cho từng pha và tính lại từ Date.now(); khi visibilitychange thì cập nhật ngay và nhảy qua các pha đã trôi qua."],
+        ["Màn hình tự tắt giữa buổi tập làm app bị treo và mất tiếng", "iPhone và Android", "Screen Wake Lock khi bắt đầu buổi, xin lại khi app hiện trở lại; dự phòng bằng video nhỏ lặp tắt tiếng; hiện trạng thái “Màn hình luôn sáng”."],
+        ["Âm thanh không phát vì chưa có thao tác của người dùng", "iPhone và Android", "Tạo/resume AudioContext và phát một tiếng thử ngay trong lần chạm “Bắt đầu buổi tập”."],
+        ["Nút gạt im lặng của iPhone làm tắt âm thanh Web Audio", "iPhone", "Đặt navigator.audioSession.type = 'playback' nếu có; dự phòng phát bằng phần tử audio; bước “Kiểm tra âm thanh” trước buổi tập."],
+        ["Âm thanh dừng khi khoá màn hình hoặc chuyển sang app khác", "iPhone (app đã cài và Safari)", "Không dựa vào âm thanh nền; giữ sáng màn hình; khi quay lại thì resume âm thanh và báo thời gian đã trôi qua."],
+        ["AudioContext bị suspended/interrupted sau cuộc gọi, Siri, chuyển app; hoặc chỉ chạy ở lần mở đầu (iOS 26.0–26.1)", "iPhone", "Theo dõi statechange; resume khi app hiện lại hoặc khi có chạm; nếu vẫn câm thì tạo context mới; có nút “Bật lại âm thanh”."],
+        ["Tiếng bíp đếm ngược lệch nhịp do setTimeout không chính xác", "iPhone và Android", "Lên lịch âm thanh bằng AudioContext.currentTime; giải mã sẵn các tệp âm thanh trước khi bắt đầu buổi."],
+        ["Tệp âm thanh phát trễ ở lần đầu vì chưa tải hoặc chưa giải mã", "iPhone và Android", "Tải và giải mã trước toàn bộ âm thanh của buổi trong màn hình chuẩn bị; lưu trong bộ nhớ đệm offline."],
+        ["App bị hệ thống đóng giữa buổi (thiếu RAM, cuộc gọi đến) làm mất buổi tập", "iPhone và Android", "Ghi trạng thái buổi tập sau mỗi lần chuyển pha; khi mở lại hỏi “Tiếp tục buổi tập dở?”."],
+        ["Bố cục lệch trong app đã cài: 100vh sai, bị tai thỏ hoặc thanh Home che, thanh trạng thái hiện lại (iOS 26.1)", "iPhone (app đã cài)", "Dùng 100dvh, env(safe-area-inset-*), viewport-fit=cover, khai báo apple-mobile-web-app-status-bar-style."],
+        ["Tiến độ biến mất sau thời gian nghỉ tập hoặc sau khi cài lại", "iPhone (tab Safari: quy tắc 7 ngày; xoá biểu tượng); Android (xoá dữ liệu Chrome)", "Bắt buộc cài app trước khi bắt đầu series; gọi persist(); sao lưu xuất/nhập và nhắc sao lưu hằng tuần."],
+        ["Bản cập nhật tự tải lại app giữa buổi tập", "iPhone và Android", "Không tự skipWaiting; chỉ cập nhật khi người dùng bấm và không có buổi tập đang chạy."]
+      ],
+      "note": "Danh sách kiểm tra cho phần thiết kế bộ đếm giờ và âm thanh. Mọi mục liên quan đến iPhone phải được thử trên máy thật ở cả Safari lẫn app đã cài."
+    }
+  ],
+  "caveats": [
+    "Không tải trực tiếp được trang nguồn (máy chặn HTTP ra ngoài); số liệu dựa trên phần tóm tắt kết quả tìm kiếm. Trước khi xây dựng thật cần mở lại trang giới hạn/giá của host được chọn.",
+    "Netlify: mức quy đổi credit cho băng thông sau lần cập nhật ngày 14/4/2026 chưa xác minh được từ nguồn chính thức; con số khoảng 15 GB/tháng là ước tính của bên thứ ba.",
+    "Cloudflare Pages: giới hạn 1.000 tệp khi kéo thả lấy từ trang so sánh của Vercel; tài liệu Cloudflare thấy được trong phiên này chỉ nêu 20.000 tệp cho wrangler. Việc Direct Upload không tính vào 500 build/tháng là hiểu biết chung, chưa kiểm chứng lại.",
+    "iOS: không tìm thấy tài liệu chính thức của Apple xác nhận dữ liệu bị xoá đúng lúc xoá biểu tượng; MDN chỉ ghi xoá biểu tượng là xoá PWA. Thiết kế nên coi như mất dữ liệu.",
+    "navigator.storage.persist(): heuristic của WebKit và Chrome không được công bố chi tiết; có báo cáo lỗi năm 2024 trên WebKit rằng hàm trả về false. Không dựa vào nó như bảo đảm duy nhất.",
+    "EU: chỉ xác minh được diễn biến năm 2024 (Apple rút lại việc bỏ web app); không tìm thấy thay đổi mới tính đến tháng 12/2026.",
+    "iOS 27 / Safari 27: chỉ tìm thấy bài của WebKit về bản beta tại WWDC26; không tìm được ghi chú phát hành chính thức nói về web app Màn hình chính, nên phần “iOS 26 trở về sau” dựa chủ yếu vào iOS 26.",
+    "Các lỗi âm thanh, video, viewport ở iOS 26.0–26.1 là báo cáo của người dùng; tình trạng ở các bản mới hơn chưa rõ. Bắt buộc thử trên iPhone thật trước khi cam kết trải nghiệm.",
+    "Độ tin cậy tại Việt Nam: chỉ có bằng chứng lẻ tẻ (một sự cố Viettel–Vercel), không có số đo tốc độ hay thời gian hoạt động. Hành vi của trình duyệt nhúng trong Zalo/Messenger chưa được kiểm chứng riêng.",
+    "Nhãn menu tiếng Việt (iOS, Chrome, Samsung Internet, trang quản trị Cloudflare và GitHub) viết theo hiểu biết chung và có thể đổi theo phiên bản; cần đối chiếu trên máy thật khi làm hình hướng dẫn.",
+    "Một số chi tiết là hiểu biết chung chưa kiểm chứng lại trong phiên này: phiên bản Chrome Android cho Web Share (61, chia sẻ tệp 75) và iOS 15 cho chia sẻ tệp; kỹ thuật video ẩn kiểu NoSleep.js; iPhone không tự cập nhật tên/biểu tượng app đã cài; iPhone treo mã JavaScript khi khoá màn hình; ngày phát hành chính xác của iOS 26.0.",
+    "Ngân sách gói offline (lõi dưới 3 MB, âm thanh và hoạt ảnh 30–50 MB, dưới 1.000 tệp) là đề xuất kỹ thuật của nhóm nghiên cứu, không phải giới hạn của nền tảng.",
+    "Số lượt tìm kiếm (42) nhiều hơn kế hoạch 14–20 vì phải phủ sáu nhóm chủ đề và đối chiếu thêm các điểm còn mâu thuẫn."
+  ]
+}
