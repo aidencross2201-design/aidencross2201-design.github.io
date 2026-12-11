@@ -739,34 +739,38 @@ const chairProps = { mat: { at: [0, 0, -30] }, chair: { at: [0, 0, CHAIR_Z], yaw
 const chairHands = k => [k * 15.5, SEAT + 0.4, CHAIR_Z - 15];
 
 // Incline push-up: hands on the front corners of the seat, body straight, lower the chest to the edge, push up.
+// o.hands(k): where the palms go; o.pole(k): the elbows; o.dir(k): the fingers
+function inclinePush(move, rig, u, o) {
+  const body = (theta, zToes) => {
+    const P = plankLine(rig, theta, { zToes, neck: -6, head: -4, clav: [0, 5 - 9 * u] });
+    for (const s of S) {
+      const k = K[s];
+      P[s].arm = { palmAt: o.hands(k), hand: { dir: o.dir(k), palm: [0, -1, 0] }, pole: o.pole(k) };
+      P[s].fingers = -0.1;
+    }
+    return P;
+  };
+  // top: arms straight up from the hands; bottom: chest just above the seat edge
+  const m = measure(move, 'fit', rig, null, r => {
+    const top = 40;
+    // toes placed so that the shoulders sit right above the hands with the arms straight
+    const zToes = solve(-140, -40, z => { r.apply(resolve(body(top, z), r)); return r.pos('L_Hand').z - r.pos('L_UpperArm').z - 2; });
+    const reach = (r.apply(resolve(body(top, zToes), r)), r.pos('L_UpperArm').distanceTo(r.pos('L_Hand')));
+    const thTop = solve(30, 55, th => { r.apply(resolve(body(th, zToes), r)); return r.pos('L_UpperArm').distanceTo(r.pos('L_Hand')) - Math.min(reach, r.lens.L_UpperArm + r.lens.L_Forearm - 0.8); });
+    const thLow = solve(15, thTop, th => {
+      r.apply(resolve(body(th, zToes), r));
+      let lo = Infinity; for (const p of r.skin(/^(Spine2|Spine1)$/, 1)) if (Math.abs(p.z - (CHAIR_Z - 20)) < 8) lo = Math.min(lo, p.y);
+      return lo - (SEAT + 3);
+    });
+    return { zToes, thTop, thLow };
+  });
+  return body(lerp(m.thTop, m.thLow, u), m.zToes);
+}
 def('incline_pushup', {
   dur: 3.4, cam: { target: [0, 58, 0], dir: [-1, 0.26, 0.06], fit: [250, 165], fov: 30 }, props: chairProps,
   pose(t, rig) {
     const u = curve([[0, 0], [0.46, 1], [0.55, 1], [0.92, 0], [1, 0]], t);
-    const body = (theta, zToes) => {
-      const P = plankLine(rig, theta, { zToes, neck: -6, head: -4, clav: [0, 5 - 9 * u] });
-      for (const s of S) {
-        const k = K[s];
-        P[s].arm = { palmAt: chairHands(k), hand: { dir: [k * 0.1, 0, 1], palm: [0, -1, 0] }, pole: [k * 0.75, 0.3, -1] };
-        P[s].fingers = -0.1;
-      }
-      return P;
-    };
-    // top: arms straight up from the hands; bottom: chest just above the seat edge
-    const m = measure(this, 'fit', rig, null, r => {
-      const top = 40;
-      // toes placed so that the shoulders sit right above the hands with the arms straight
-      const zToes = solve(-140, -40, z => { r.apply(resolve(body(top, z), r)); return r.pos('L_Hand').z - r.pos('L_UpperArm').z - 2; });
-      const reach = (r.apply(resolve(body(top, zToes), r)), r.pos('L_UpperArm').distanceTo(r.pos('L_Hand')));
-      const thTop = solve(30, 55, th => { r.apply(resolve(body(th, zToes), r)); return r.pos('L_UpperArm').distanceTo(r.pos('L_Hand')) - Math.min(reach, r.lens.L_UpperArm + r.lens.L_Forearm - 0.8); });
-      const thLow = solve(15, thTop, th => {
-        r.apply(resolve(body(th, zToes), r));
-        let lo = Infinity; for (const p of r.skin(/^(Spine2|Spine1)$/, 1)) if (Math.abs(p.z - (CHAIR_Z - 20)) < 8) lo = Math.min(lo, p.y);
-        return lo - (SEAT + 3);
-      });
-      return { zToes, thTop, thLow };
-    });
-    return body(lerp(m.thTop, m.thLow, u), m.zToes);
+    return inclinePush(this, rig, u, { hands: chairHands, dir: k => [k * 0.1, 0, 1], pole: k => [k * 0.75, 0.3, -1] });
   },
 });
 
@@ -806,7 +810,7 @@ function hang(o = {}) {
   for (const s of S) {
     const k = K[s];
     P[s] = {
-      arm: { gripAt: [k * (o.grip ?? 27), BAR_Y, 0], hand: { dir: [k * 0.06, 1, 0], palm: [0, 0, 1] }, pole: o.pole ? o.pole(k) : [k * 0.6, -1, 0.3] },
+      arm: { gripAt: [k * (o.grip ?? 27), BAR_Y - (o.drop || 0), 0], hand: { dir: [k * 0.06, 1, 0], palm: o.palm || [0, 0, 1] }, pole: o.pole ? o.pole(k) : [k * 0.6, -1, 0.3] },
       clav: [o.elev ?? 18, o.prot ?? 0], fingers: 0.78, thumb: 0.8,
       leg: o.leg ? o.leg(s, k) : { elev: 14, plane: 3, rot: 4, knee: 62, ankle: -28 },
     };
@@ -941,59 +945,64 @@ def('active_hang', {
 // Band-assisted pull-up: band looped over the middle of the bar, the left knee in the loop; chin over the bar, all
 // the way down.
 const PULL_TOP = { y: 166, z: -15, lean: 9, elev: -10, prot: -8, chest: -5, neck: -6, head: -8 };
-function pullAt(u, y0, legs) {
+// o.grip, o.palm, o.pole: the hands (default an overhand grip a little wider than the shoulders)
+function pullAt(u, y0, legs, o = {}) {
   return hang({
     y: lerp(y0, PULL_TOP.y, u), z: lerp(-6, PULL_TOP.z, u), lean: PULL_TOP.lean * u, elev: lerp(18, PULL_TOP.elev, smooth(0, 0.5, u)),
-    prot: PULL_TOP.prot * u, chest: PULL_TOP.chest * u, neck: lerp(2, PULL_TOP.neck, u), head: lerp(-4, PULL_TOP.head, u), grip: 29,
-    pole: k => [k * 0.75, -1, 0.35], leg: legs,
+    prot: PULL_TOP.prot * u, chest: PULL_TOP.chest * u, neck: lerp(2, PULL_TOP.neck, u), head: lerp(-4, PULL_TOP.head, u), grip: o.grip ?? 29,
+    pole: o.pole || (k => [k * 0.75, -1, 0.35]), palm: o.palm, drop: o.drop, leg: legs,
   });
+}
+function bandPull(move, rig, t, o = {}) {
+  const u = curve([[0, 0], [0.08, 0], [0.42, 1], [0.52, 1], [0.92, 0], [1, 0]], t);
+  const legs = () => ({ elev: 26, plane: 2, rot: 4, knee: 96, ankle: -34 });
+  return pullAt(u, hangY(move, rig, { elev: 18, z: -6, leg: legs, grip: o.grip, palm: o.palm, pole: o.pole, drop: o.drop }, 'y0'), legs, o);
+}
+// the band looped over the middle of the bar and round the left knee
+function kneeBand(rig) {
+  const kn = rig.pos('L_Calf'), at = (dx, dy, dz) => [kn.x + dx, kn.y + dy, kn.z + dz];
+  return [[-2.4, BAR_Y + 1.8, 0.3], at(-4.2, 1, 2.5), at(0, -4.8, 3.2), at(4.6, 1, 2.5), [2.4, BAR_Y + 1.8, 0.3]];
 }
 def('band_pullup', {
   dur: 4.4, cam: { target: [0, 150, -4], dir: [1, 0.14, -0.55], fit: [205, 262], fov: 30 },
-  props(t, rig) {
-    const kn = rig.pos('L_Calf'), at = (dx, dy, dz) => [kn.x + dx, kn.y + dy, kn.z + dz];
-    return barProps({ band: [[-2.4, BAR_Y + 1.8, 0.3], at(-4.2, 1, 2.5), at(0, -4.8, 3.2), at(4.6, 1, 2.5), [2.4, BAR_Y + 1.8, 0.3]] });
-  },
-  pose(t, rig) {
-    const u = curve([[0, 0], [0.08, 0], [0.42, 1], [0.52, 1], [0.92, 0], [1, 0]], t);
-    const legs = () => ({ elev: 26, plane: 2, rot: 4, knee: 96, ankle: -34 });
-    return pullAt(u, hangY(this, rig, { elev: 18, z: -6, leg: legs }, 'y0'), legs);
-  },
+  props(t, rig) { return barProps({ band: kneeBand(rig) }); },
+  pose(t, rig) { return bandPull(this, rig, t); },
 });
 
 // Negative pull-up: standing on a chair just behind the bar, jump to chin over the bar, lift the feet and lower for
 // 5 seconds to a straight-arm hang; step back onto the chair.
 const NEG_Z = -38;           // chair behind the coach, its back away from the bar
+function negPull(move, rig, t, o = {}) {
+  const legsHang = () => ({ elev: 10, plane: 2, rot: 4, knee: 16, ankle: -30 });
+  const y0 = hangY(move, rig, { elev: 18, z: -6, leg: legsHang, grip: o.grip, palm: o.palm, pole: o.pole, drop: o.drop }, 'y0');
+  // pull-up position: 1 chin over the bar, 0 straight-arm hang; the lowering runs at an even speed
+  const u = t < 0.22 ? 1 : t < 0.75 ? 1 - (t - 0.22) / 0.53 : 0;
+  const P = pullAt(u, y0, legsHang, o);
+  // standing on the chair, hands on the bar in front: w = 1 on the chair
+  const w = clamp01(1 - smooth(0.085, 0.16, t) + smooth(0.86, 0.97, t));
+  const CH = { y: SEAT + 88.6 - 0.5 - 5 * pulse(0.03, 0.075, 0.08, 0.11, t), z: NEG_Z + 2 };
+  P.pelvis.at = [0, lerp(P.pelvis.at[1], CH.y, w), lerp(P.pelvis.at[2], CH.z, w)];
+  const lean = lerp(PULL_TOP.lean * u, -10, w) * D;
+  P.pelvis.up = [0, cos(lean), -sin(lean)]; P.pelvis.front = [0, sin(lean), cos(lean)];
+  P.chest = [lerp(P.chest[0], 0, w), 0, 0];
+  // feet: on the seat, tucked (jumping off, stepping back), or hanging
+  const wt = smooth(0.085, 0.16, t) * (1 - smooth(0.87, 0.95, t));
+  const wh = smooth(0.16, 0.3, t) * (1 - smooth(0.8, 0.87, t));
+  for (const s of S) {
+    const k = K[s];
+    P[s].clav = [lerp(P[s].clav[0], 12, w), lerp(P[s].clav[1], 4, w)];
+    const foot = { out: 6, pitch: 0 };
+    const seat = { ik: rig.ankleFor(s, [k * 12, SEAT + 0.4, NEG_Z + 14], foot), pole: [k * 0.1, 0, 1] };
+    const tuck = { ik: { bone: 'Pelvis', frame: 'Pelvis', off: [k * 10, -50, -14] }, pole: { frame: 'Pelvis', v: [0, 0.2, 1] } };
+    const air = { ik: { bone: 'Pelvis', frame: 'Pelvis', off: [k * 10, -76, 5] }, pole: { frame: 'Pelvis', v: [0, 0, 1] } };
+    P[s].leg = { ...seat, to: { ...tuck, to: air, w: wh }, w: wt, foot: { out: 6, pitch: -40 * wt }, toesFlat: wt < 0.5 };
+  }
+  return P;
+}
 def('negative_pullup', {
   dur: 10, cam: { target: [0, 150, -16], dir: [1, 0.12, -0.42], fit: [230, 262], fov: 30 },
   props: barProps({ chair: { at: [0, 0, NEG_Z], yaw: 0 } }),
-  pose(t, rig) {
-    const legsHang = () => ({ elev: 10, plane: 2, rot: 4, knee: 16, ankle: -30 });
-    const y0 = hangY(this, rig, { elev: 18, z: -6, leg: legsHang }, 'y0');
-    // pull-up position: 1 chin over the bar, 0 straight-arm hang; the lowering runs at an even speed
-    const u = t < 0.22 ? 1 : t < 0.75 ? 1 - (t - 0.22) / 0.53 : 0;
-    const P = pullAt(u, y0, legsHang);
-    // standing on the chair, hands on the bar in front: w = 1 on the chair
-    const w = clamp01(1 - smooth(0.085, 0.16, t) + smooth(0.86, 0.97, t));
-    const CH = { y: SEAT + 88.6 - 0.5 - 5 * pulse(0.03, 0.075, 0.08, 0.11, t), z: NEG_Z + 2 };
-    P.pelvis.at = [0, lerp(P.pelvis.at[1], CH.y, w), lerp(P.pelvis.at[2], CH.z, w)];
-    const lean = lerp(PULL_TOP.lean * u, -10, w) * D;
-    P.pelvis.up = [0, cos(lean), -sin(lean)]; P.pelvis.front = [0, sin(lean), cos(lean)];
-    P.chest = [lerp(P.chest[0], 0, w), 0, 0];
-    // feet: on the seat, tucked (jumping off, stepping back), or hanging
-    const wt = smooth(0.085, 0.16, t) * (1 - smooth(0.87, 0.95, t));
-    const wh = smooth(0.16, 0.3, t) * (1 - smooth(0.8, 0.87, t));
-    for (const s of S) {
-      const k = K[s];
-      P[s].clav = [lerp(P[s].clav[0], 12, w), lerp(P[s].clav[1], 4, w)];
-      const foot = { out: 6, pitch: 0 };
-      const seat = { ik: rig.ankleFor(s, [k * 12, SEAT + 0.4, NEG_Z + 14], foot), pole: [k * 0.1, 0, 1] };
-      const tuck = { ik: { bone: 'Pelvis', frame: 'Pelvis', off: [k * 10, -50, -14] }, pole: { frame: 'Pelvis', v: [0, 0.2, 1] } };
-      const air = { ik: { bone: 'Pelvis', frame: 'Pelvis', off: [k * 10, -76, 5] }, pole: { frame: 'Pelvis', v: [0, 0, 1] } };
-      P[s].leg = { ...seat, to: { ...tuck, to: air, w: wh }, w: wt, foot: { out: 6, pitch: -40 * wt }, toesFlat: wt < 0.5 };
-    }
-    return P;
-  },
+  pose(t, rig) { return negPull(this, rig, t); },
 });
 
 // ----- low bar at hip height (a bar on two sturdy supports): rows and curls lying under it, head towards -z
@@ -1690,6 +1699,650 @@ def('calf_stretch', {
       return P;
     });
     P.cam = cam;
+    return P;
+  },
+});
+
+// =============================== series 1, day 1 (push) and day 5 (upper body) ===============================
+
+// ----- push-up variants: the body straight from head to heels with the toes pinned at o.toe = [height, z]; the hands
+// placed by o.arm(k, sh, u) from where the shoulder (sh, [x, y, z]) is at the body angle o.ref; the arms just straight
+// at the top, the chest o.chest cm above the floor at the bottom. u: 0 top, 1 bottom.
+const PUSH_CAM = { target: [0, 32, 20], dir: [-1, 0.34, 0.5], fit: [245, 130], fov: 30 };
+const pushCurve = t => curve([[0, 0], [0.46, 1], [0.55, 1], [0.92, 0], [1, 0]], t);
+function pushVariant(move, rig, u, o) {
+  const toe = o.toe || [2.4, -62], ref = o.ref ?? 21.5;
+  const body = (th, v, sh) => {
+    const P = plankLine(rig, th, { zToes: toe[1], neck: lerp(-8, o.neck ?? -12, v), head: -5, clav: [0, lerp(6, -4, v)] });
+    P.pin.at[1] = toe[0];
+    for (const s of S) {
+      const k = K[s];
+      if (sh) P[s].arm = o.arm(k, sh, v);
+      if (o.grip) { P[s].fingers = 0.8; P[s].thumb = 0.7; }
+      if (o.legs) Object.assign(P[s].leg, o.legs(k));
+    }
+    return P;
+  };
+  const m = measure(move, 'push', rig, null, r => {
+    r.apply(resolve(body(ref, 0, null), r));
+    const sh = r.pos('L_UpperArm').toArray(), reach = r.lens.L_UpperArm + r.lens.L_Forearm;
+    const thTop = solve(ref - 15, ref + 25, th => { r.apply(resolve(body(th, 0, sh), r)); return reach * 0.995 - r.pos('L_UpperArm').distanceTo(r.pos('L_Hand')); });
+    const thLow = solve(ref - 45, thTop, th => { r.apply(resolve(body(th, 1, sh), r)); return r.lowest(/^(Spine1|Spine2)$/, 1) - o.chest; });
+    return { sh, thTop, thLow };
+  });
+  return body(lerp(m.thTop, m.thLow, u), u, m.sh);
+}
+const flatHand = (k, x, z, dir, pole) => ({ palmAt: [k * x, 0, z], hand: { dir, palm: [0, -1, 0] }, pole });
+
+// Close-grip push-up: hands under the shoulders, elbows brushing the ribs on the way down.
+def('close_pushup', {
+  dur: 3.4, cam: PUSH_CAM, props: { mat: { at: [0, 0, -8] } },
+  pose(t, rig) {
+    return pushVariant(this, rig, pushCurve(t), { chest: 4.5, arm: (k, sh) => flatHand(k, sh[0] - 4, sh[2] - 2, [0, 0, 1], [k * 0.28, 0.45, -1]) });
+  },
+});
+// Diamond push-up: thumbs and index fingers touching under the middle of the chest; lower the chest to the hands.
+def('diamond_pushup', {
+  dur: 3.4, cam: { ...PUSH_CAM, dir: [-1, 0.42, 0.62] }, props: { mat: { at: [0, 0, -8] } },
+  pose(t, rig) {
+    return pushVariant(this, rig, pushCurve(t), { chest: 4.6, arm: (k, sh) => flatHand(k, 6.5, sh[2] - 9, norm([-k * 0.64, 0, 0.77]), [k * 0.85, 0.45, -0.55]) });
+  },
+});
+// Wide push-up: hands one and a half shoulder widths apart, elbows about 60° out from the body.
+def('wide_pushup', {
+  dur: 3.4, cam: { target: [0, 34, 28], dir: [-0.62, 0.5, 1], fit: [205, 158], fov: 30 }, props: { mat: { at: [0, 0, -8] } },
+  pose(t, rig) {
+    return pushVariant(this, rig, pushCurve(t), { chest: 4.5, arm: (k, sh) => flatHand(k, sh[0] + 15, sh[2] - 3, norm([k * 0.35, 0, 1]), [k * 0.87, 0.4, -0.5]) });
+  },
+});
+// Decline push-up: balls of the feet on the chair seat, hands on the floor, body straight; chest near the floor.
+def('decline_pushup', {
+  dur: 3.4, cam: { target: [0, 40, 6], dir: [-1, 0.3, 0.42], fit: [268, 140], fov: 30 },
+  props: { mat: { at: [0, 0, 20] }, chair: { at: [0, 0, -79], yaw: 0 } },
+  pose(t, rig) {
+    return pushVariant(this, rig, pushCurve(t), { toe: [SEAT + 2.4, -62], ref: 3, chest: 5, neck: -14, arm: (k, sh) => flatHand(k, sh[0] + 6, sh[2] - 1, [k * 0.12, 0, 1], [k * 0.75, 0.45, -1]) });
+  },
+});
+// Deficit push-up: hands on parallettes (or two stacks of books), so the chest sinks below the hands.
+const PAR_H = 13;
+def('deficit_pushup', {
+  dur: 3.6, cam: { target: [0, 34, 20], dir: [-1, 0.3, 0.5], fit: [245, 132], fov: 30 },
+  props(t, rig) { return { mat: { at: [0, 0, -8] }, parallettes: { at: [0, 0, (this._m && this._m.push && this._m.push.sh[2] - 1) || 76], w: 2 * ((this._m && this._m.push && this._m.push.sh[0] + 6) || 24) } }; },
+  pose(t, rig) {
+    return pushVariant(this, rig, pushCurve(t), { chest: 8, grip: true, arm: (k, sh) => ({ gripAt: [k * (sh[0] + 6), PAR_H, sh[2] - 1], hand: { dir: [0, -1, 0.04], palm: [-k, 0, 0] }, pole: [k * 0.6, 0.4, -1] }) });
+  },
+});
+
+// Incline close-grip push-up: hands side by side on the front edge of the seat, elbows close to the ribs.
+def('incline_close_pushup', {
+  dur: 3.4, cam: { target: [0, 58, 0], dir: [-1, 0.26, 0.06], fit: [250, 165], fov: 30 }, props: chairProps,
+  pose(t, rig) {
+    const u = curve([[0, 0], [0.46, 1], [0.55, 1], [0.92, 0], [1, 0]], t);
+    return inclinePush(this, rig, u, { hands: k => [k * 6.5, SEAT + 0.4, CHAIR_Z - 15], dir: k => [-k * 0.12, 0, 1], pole: k => [k * 0.3, 0.3, -1] });
+  },
+});
+
+// ----- pike push-ups: hands on the floor, hips high, legs straight, toes pinned at o.toe = [height, z]. a: the trunk
+// pointing down towards the hands, deg below the horizontal; beta: the legs, deg below the horizontal (hip to foot).
+// At the top the arms are just straight; going down the whole body turns forward about the toes (the hip angle stays)
+// until the top of the head nearly touches the floor in front of the hands.
+function pikeBody(a, beta, o, zToes, arms) {
+  const A = a * D, h = a + beta;
+  const P = {
+    pelvis: { at: [0, 80, 0], up: [0, -sin(A), cos(A)], front: [0, -cos(A), -sin(A)] },
+    spine: [-3, 0, 0], neck: [o.neck ?? -6, 0, 0], head: [-4, 0, 0],
+    pin: { joint: 'toes', at: [0, o.toe[0], zToes] },
+  };
+  const heel = o.heel ?? 28;
+  for (const s of S) {
+    const k = K[s];
+    P[s] = { leg: { elev: h, plane: 3, rot: 2, knee: 3, ankle: 90 - beta - heel, toe: heel }, clav: [10, 2], fingers: -0.1, thumb: 0.15 };
+    if (arms) P[s].arm = { palmAt: [k * (o.handX ?? 22), 0, 0], hand: { dir: [k * 0.12, 0, 1], palm: [0, -1, 0] }, pole: [k * 0.8, 0.8, -0.6] };
+  }
+  return P;
+}
+const CROWN = { bone: 'Head', frame: 'Head', off: [0, 21, 1.2] };     // top of the head
+function pike(move, rig, u, o) {
+  const m = measure(move, 'pike', rig, null, r => {
+    const reach = r.lens.L_UpperArm + r.lens.L_Forearm;
+    const at = (a, b, z) => { r.apply(resolve(pikeBody(a, b, o, z, true), r)); return r; };
+    // toes where the shoulders are right above the hands, then back until the arms are just straight
+    const zAbove = solve(-220, 40, z => at(o.a, o.beta, z).pos('L_UpperArm').z, 14);
+    const zToes = solve(zAbove - 90, zAbove, z => { at(o.a, o.beta, z); return reach * 0.995 - r.pos('L_UpperArm').distanceTo(r.pos('L_Hand')); }, 14);
+    // bottom: the trunk steeper by da and the legs flatter by db, so that the top of the head comes down to the floor
+    // just in front of the hands (head and hands make a triangle), the elbows pointing back
+    const down = db => solve(-40, 60, da => at(o.a + da, o.beta - db, zToes).point(CROWN).y - 2, 12);
+    const db = solve(0, o.beta - 8, x => { const da = down(x); return o.crownZ - at(o.a + da, o.beta - x, zToes).point(CROWN).z; }, 12);
+    return { zToes, da: down(db), db };
+  });
+  const P = pikeBody(o.a + m.da * u, o.beta - m.db * u, o, m.zToes, true);
+  for (const s of S) P[s].clav = [lerp(10, 4, u), lerp(2, -2, u)];
+  return P;
+}
+// Pike push-up: hands on the floor, hips pushed high into an upside-down V; lower the top of the head to the floor
+// between and just in front of the hands, push back up.
+def('pike_pushup', {
+  dur: 3.6, cam: { target: [0, 52, -28], dir: [-1, 0.22, 0.3], fit: [215, 150], fov: 30 }, props: { mat: { at: [0, 0, -30] } },
+  pose(t, rig) { return pike(this, rig, pushCurve(t), { toe: [2.4], a: 52, beta: 66, crownZ: 4 }); },
+});
+// Feet-elevated pike push-up: balls of the feet on the chair seat, hips bent to about a right angle, trunk steep;
+// lower the top of the head to the floor, push back up to straight arms.
+def('elevated_pike_pushup', {
+  dur: 3.6, cam: { target: [0, 66, -30], dir: [-1, 0.2, 0.32], fit: [220, 175], fov: 30 },
+  props(t, rig) { const z = (this._m && this._m.pike && this._m.pike.zToes) || -70; return { mat: { at: [0, 0, 10] }, chair: { at: [0, 0, z - 17], yaw: 0 } }; },
+  pose(t, rig) { return pike(this, rig, pushCurve(t), { toe: [SEAT + 2.4], a: 62, beta: 34, heel: 18, crownZ: 4 }); },
+});
+
+// ----- band pulls to the face: the band anchored at face height in the hinge side of a door straight in front
+const FACE_Z = 96;
+function faceProps(rig, y) {
+  return { mat: MAT, door: { at: [-40, 0, FACE_Z], yaw: 180, leaf: true, side: 30 },
+    band: [rig.gripPoint('L').toArray(), [1.8, y, FACE_Z + 1.5], [0.4, y, FACE_Z + 3], [-1.8, y, FACE_Z + 1.5], rig.gripPoint('R').toArray()] };
+}
+// a: hands reaching to the anchor; b: in front of the face, elbows high and wide; c: the W (elbows down by the ribs,
+// forearms turned back, hands level with the ears)
+const FP = {
+  a: k => ({ gripAt: [k * 11, 144, 50], pole: [k * 0.35, -1, -0.1], hand: { dir: [0, 0.04, 1], palm: [-k, -0.25, 0] } }),
+  b: k => ({ gripAt: [k * 27, 162, -1], pole: [k * 0.75, 0.05, -0.65], hand: { dir: [0, 1, 0.08], palm: [-k * 0.25, 0, 1] } }),
+  w0: k => ({ gripAt: [k * 21, 152, 18], pole: [k * 0.85, -0.55, -0.35], hand: { dir: [0, 0.6, 1], palm: [-k * 0.7, 0, 0.4] } }),
+  w: k => ({ gripAt: [k * 46, 148, -12], pole: [k * 0.5, -1, -0.25], hand: { dir: [k * 0.25, 1, -0.15], palm: [-k * 0.2, 0, 1] } }),
+};
+function pullArms(P, specs, ws, clav) {
+  for (const s of S) {
+    const k = K[s];
+    let A = specs[specs.length - 1](k);
+    for (let i = specs.length - 2; i >= 0; i--) A = { ...specs[i](k), to: A, w: ws[i] };
+    P[s].arm = A; P[s].clav = clav; P[s].fingers = 0.8; P[s].thumb = 0.6;
+  }
+  return P;
+}
+// Band face pull: pull both hands back beside the ears, elbows high and level with the shoulders, squeeze the shoulder
+// blades; reach back out slowly.
+def('band_face_pull', {
+  dur: 4, cam: { target: [0, 112, 34], dir: [1, 0.22, 0.12], fit: [255, 225], fov: 30 },
+  props(t, rig) { return faceProps(rig, 160); },
+  pose(t) {
+    const u = curve([[0, 0], [0.08, 0], [0.42, 1], [0.56, 1], [0.95, 0], [1, 0]], t);
+    return pullArms(stand({ flex: -2 - 2 * u, z: 14 }), [FP.a, FP.b], [u], [lerp(2, 8, u), lerp(7, -14, u)]);
+  },
+});
+// Band W pull: pull the band to the face, then turn the forearms back so the arms make a W, squeeze and hold 2 s.
+def('band_w_pull', {
+  dur: 6, cam: { target: [0, 114, 26], dir: [1, 0.26, 0.8], fit: [225, 225], fov: 30 },
+  props(t, rig) { return faceProps(rig, 150); },
+  pose(t) {
+    const a = smooth(0.08, 0.3, t) * (1 - smooth(0.8, 0.96, t));         // pulled in to the face
+    const b = smooth(0.29, 0.42, t) * (1 - smooth(0.72, 0.84, t));       // turned out into the W
+    return pullArms(stand({ flex: -2 - 2 * b, z: 14 }), [FP.a, FP.w0, FP.w], [a, b], [lerp(2, 3, a) - 2 * b, lerp(7, -6, a) - 10 * b]);
+  },
+});
+
+// ----- under the low bar
+// Underhand row: knees bent, palms facing the head, elbows close to the ribs; pull the lower chest to the bar.
+const UROW = {
+  arm: (k, u) => ({ gripAt: [k * 20, LOW_H, 0], hand: { dir: [0, 1, -0.05], palm: [0, 0.05, -1] }, pole: [k * 0.22, -1, 0.35] }),
+  clav: u => [0, lerp(6, -12, u)], touch: { bone: 'Spine2', frame: 'Spine2', off: [0, -9, 14] }, gap: 2.5, zRange: [0, 160], neck: 16, bent: true,
+};
+def('underhand_row', { dur: 4, cam: LOW_CAM, props: LOW_PROPS, pose(t, rig) { return underBar(this, rig, rowCurve(t), UROW); } });
+// Wide-grip row: hands wide on the bar, elbows out level with the shoulders, the upper chest to the bar.
+const WROW = {
+  arm: (k, u) => ({ gripAt: [k * 41, LOW_H, 0], hand: { dir: [0, 1, 0.08], palm: [0, -0.08, 1] }, pole: [k, -0.3, 0.1] }),
+  clav: u => [0, lerp(6, -12, u)], touch: { bone: 'Spine2', frame: 'Spine2', off: [0, 4, 13] }, gap: 2.5, zRange: [30, 200], neck: 18,
+};
+def('wide_row', { dur: 4, cam: { ...LOW_CAM, dir: [1, 0.45, 0.62] }, props: LOW_PROPS, pose(t, rig) { return underBar(this, rig, rowCurve(t), WROW); } });
+
+// ----- chin-ups: palms facing the coach, hands shoulder-width apart, elbows in front of the body
+const CHIN = { grip: 20, palm: [0, 0, -1], pole: k => [k * 0.3, -1, 0.6], drop: 4 };       // drop: the fist closes round the bar
+// Band-assisted chin-up: the left knee in the band; chin over the bar, all the way down.
+def('band_chinup', {
+  dur: 4.4, cam: { target: [0, 150, -4], dir: [1, 0.14, -0.55], fit: [205, 262], fov: 30 },
+  props(t, rig) { return barProps({ band: kneeBand(rig) }); },
+  pose(t, rig) { return bandPull(this, rig, t, CHIN); },
+});
+// Negative chin-up: from the chair, jump to chin over the bar, lower for 5 seconds, step back onto the chair.
+def('negative_chinup', {
+  dur: 10, cam: { target: [0, 150, -16], dir: [1, 0.12, -0.42], fit: [230, 262], fov: 30 },
+  props: barProps({ chair: { at: [0, 0, NEG_Z], yaw: 0 } }),
+  pose(t, rig) { return negPull(this, rig, t, CHIN); },
+});
+// Band-assisted flexed-arm hang: standing on the chair with the left knee in the band, hands on the bar palms facing
+// in; step up until the chin is over the bar and hold; step back down onto the chair.
+def('band_chin_hold', {
+  dur: 9, cam: { target: [0, 150, -14], dir: [1, 0.12, -0.42], fit: [230, 262], fov: 30 },
+  props(t, rig) { return barProps({ chair: { at: [0, 0, NEG_Z], yaw: 0 }, band: kneeBand(rig) }); },
+  pose(t, rig) {
+    const legs = () => ({ elev: 26, plane: 2, rot: 4, knee: 96, ankle: -34 });
+    const y0 = hangY(this, rig, { elev: 18, z: -6, leg: legs, ...CHIN }, 'y0');
+    const P = pullAt(1, y0, legs, CHIN);
+    P.chest = [P.chest[0] - 1.2 * breath(t, 3), 0, 0];
+    // on the chair (w = 1): standing on the right foot, the left knee resting in the band
+    const w = clamp01(1 - smooth(0.1, 0.22, t) + smooth(0.82, 0.95, t));
+    const CH = { y: SEAT + 88.6 - 0.5, z: NEG_Z + 2 };
+    P.pelvis.at = [0, lerp(P.pelvis.at[1], CH.y, w), lerp(P.pelvis.at[2], CH.z, w)];
+    const lean = lerp(PULL_TOP.lean, -6, w) * D;
+    P.pelvis.up = [0, cos(lean), -sin(lean)]; P.pelvis.front = [0, sin(lean), cos(lean)];
+    for (const s of S) P[s].clav = [lerp(P[s].clav[0], 12, w), lerp(P[s].clav[1], 4, w)];
+    const foot = { out: 6, pitch: 0 };
+    const seat = { ik: rig.ankleFor('R', [-12, SEAT + 0.4, NEG_Z + 14], foot), pole: [-0.1, 0, 1] };
+    const air = { ik: { bone: 'Pelvis', frame: 'Pelvis', off: [-10, -76, 6] }, pole: { frame: 'Pelvis', v: [0, 0, 1] } };
+    const wa = 1 - w;
+    P.R.leg = { ...seat, to: air, w: wa, foot: { out: 6, pitch: -30 * smooth(0, 0.5, wa) }, toesFlat: wa < 0.3 };
+    return P;
+  },
+});
+
+// =============================== series 1, day 6 (lower body, core and finisher) ===============================
+
+// ----- step-ups: s leads onto a surface h cm high whose near edge is at zEdge; the other foot follows so both stand
+// on it; the other foot steps back down slowly, then the leading foot. u: one rep (0..1).
+function stepUp(s, u, o) {
+  const o2 = OTHER[s], k = K[s], k2 = K[o2], h = o.h, zb = o.zEdge + 22;       // balls of the feet up there
+  const yTop = 88.6 + h, zTop = zb - 12.5;
+  const P = stand({
+    x: curve([[0, 0], [0.04, -k * 2], [0.2, -k], [0.3, k * 3], [0.44, 0], [0.54, 0], [0.62, k * 3], [0.74, k], [0.8, -k * 2], [0.94, 0], [1, 0]], u),
+    hip: curve([[0, 88.6], [0.2, 88.4], [0.44, yTop], [0.54, yTop], [0.66, yTop - 0.5 * h - 8], [0.74, 86 + 0.1 * h], [0.94, 88.6], [1, 88.6]], u),
+    hipZ: curve([[0, -0.5], [0.2, 1], [0.36, zTop - 5], [0.44, zTop], [0.54, zTop], [0.74, 3], [0.94, -0.5], [1, -0.5]], u),
+    tilt: curve([[0, 0], [0.2, 2], [0.32, 14], [0.44, 0], [0.54, 0], [0.64, 9], [0.74, 4], [0.94, 0], [1, 0]], u), flex: -2,
+  });
+  const arc = (a, b, w, lift) => { const p = lerp3(a, b, w); p[1] += lift * Math.sin(PI * w); return p; };
+  const floorL = [k * 13, 0, 12], topL = [k * 13, h, zb], floorO = [k2 * 13, 0, 12], topO = [k2 * 13, h, zb];
+  const place = smooth(0.04, 0.2, u), follow = smooth(0.3, 0.44, u), back = smooth(0.54, 0.74, u), lead = smooth(0.76, 0.94, u);
+  const peel = smooth(0.22, 0.3, u) * (1 - follow);
+  // leading foot: up over the edge onto the top, back down at the end
+  const lb = u < 0.5 ? arc(floorL, topL, place, 0.4 * h + 8) : arc(topL, floorL, lead, 0.25 * h + 6);
+  // other foot: the heel peels off as the hips rise, then it comes up beside the leading foot; first to step back down
+  const ob = u < 0.5 ? arc(floorO, topO, follow, 0.35 * h + 10) : arc(topO, floorO, back, 0.25 * h + 6);
+  P[s].leg = { ball: lb, foot: { out: 4, pitch: -14 * Math.sin(PI * place) - 12 * Math.sin(PI * lead) }, pole: [k * 0.08, 0, 1] };
+  P[o2].leg = { ball: ob, foot: { out: 4, pitch: -36 * peel - 16 * Math.sin(PI * follow) - 20 * Math.sin(PI * back) }, pole: [k2 * 0.08, 0, 1] };
+  for (const x of S) { P[x].arm = HIP_HANDS(x); P[x].fingers = 0.1; }
+  P.neck = [8, 0, 0]; P.head = [-4, 0, 0];
+  return P;
+}
+const STEP_EDGE = 26;
+// Low step-up: the whole foot on a step 25 cm high, push through the top foot to stand up, step down slowly; then
+// lead with the other leg.
+def('low_step_up', {
+  dur: 9, cam: { target: [0, 104, 18], dir: [1, 0.2, 0.4], fit: [215, 230], fov: 30 },
+  props: { mat: { at: [0, 0, -40] }, step: { at: [0, 0, STEP_EDGE + 16], h: 25 } },
+  pose(t) { return sides(t, (s, o, u) => stepUp(s, u, { h: 25, zEdge: STEP_EDGE })); },
+});
+// High step-up: one foot on a chair seat about knee height; stand up on that leg without pushing off the bottom foot.
+def('high_step_up', {
+  dur: 10, cam: { target: [0, 114, 22], dir: [1, 0.18, 0.4], fit: [225, 250], fov: 30 },
+  props: { mat: { at: [0, 0, -40] }, chair: { at: [0, 0, STEP_EDGE + 20], yaw: 180 } },
+  pose(t) { return sides(t, (s, o, u) => stepUp(s, u, { h: SEAT, zEdge: STEP_EDGE })); },
+});
+
+// Eccentric step-down: standing on the left foot near the front edge of the chair seat, the right leg long in front;
+// sit back on the left leg for 4 seconds until the right heel just touches the floor, then stand back up.
+const ESD = { ball: [9, SEAT, 12], heel: [-10, 30] };
+function stepDownPose(v, y, o = {}) {
+  const P = stand({ x: 5, hip: lerp(SEAT + 88.1, y, v), hipZ: lerp(-0.5, -12, v), tilt: 24 * v, flex: lerp(-2, 4, v) });
+  P.L.leg = { ball: ESD.ball, foot: { out: 5, pitch: 0 }, pole: [0.12, 0, 1] };
+  const p = lerp(5, 14, v);                                   // toes up a little, heel first
+  const tap = { ik: o.tapAnkle, pole: [-0.1, 0.2, 1], foot: { pitch: p, out: 2 }, toesFlat: false };
+  const hover = { ik: { bone: 'Pelvis', frame: 'Pelvis', off: [-9.5, -70, 26] }, pole: { frame: 'Pelvis', v: [0, 0.1, 1] }, foot: { pitch: 8, out: 2 }, toesFlat: false };
+  P.R.leg = o.tapAnkle ? { ...hover, to: tap, w: v } : hover;
+  for (const s of S) {
+    const k = K[s], a = lerp(10, 82, v) * D, dir = [k * 0.14, -cos(a), sin(a)];
+    P[s].arm = { dir, elbow: lerp(10, 6, v), pole: [k * 0.3, -1, -0.2], hand: { dir, palm: [-k * 0.4, -1, 0] } };
+    P[s].fingers = 0.2;
+  }
+  P.neck = [lerp(6, 2, v), 0, 0]; P.head = [-5, 0, 0];
+  return P;
+}
+def('eccentric_step_down', {
+  dur: 8, cam: { target: [0, 124, 14], dir: [-1, 0.16, 0.38], fit: [225, 266], fov: 30 },
+  props: { mat: { at: [0, 0, 30] }, chair: { at: [0, 0, 0], yaw: 0 } },
+  pose(t, rig) {
+    const v = curve([[0, 0], [0.08, 0], [0.58, 1], [0.64, 1], [0.86, 0], [1, 0]], t);
+    const m = measure(this, 'esd', rig, null, r => {
+      const foot = { pitch: 14, out: 2 }, ball = heelBall(ESD.heel[0], ESD.heel[1], 14);
+      const ank = r.ankleFor('R', ball, foot).toArray();
+      // the hip height at which the right leg just reaches the floor
+      const y = solve(60, SEAT + 88, yy => {
+        r.apply(resolve(stepDownPose(1, yy, { tapAnkle: ank }), r));
+        return r.pos('R_Thigh').distanceTo(r.point(ank)) - (r.lens.R_Thigh + r.lens.R_Calf) * 0.995;
+      }, 14);
+      return { y, ank };
+    });
+    const P = stepDownPose(v, m.y, { tapAnkle: m.ank });
+    P.R.leg.w = smooth(0.25, 0.58, t) * (1 - smooth(0.64, 0.8, t));
+    return P;
+  },
+});
+
+// Bodyweight good morning: hands behind the head, knees soft; push the hips back and tip the trunk forward with a flat
+// back until it is nearly level, stand back up.
+def('good_morning', {
+  dur: 4.5, cam: { target: [0, 96, -8], dir: [1, 0.2, 0.32], fit: [215, 210], fov: 30 }, props: { mat: MAT },
+  pose(t) {
+    const v = curve([[0, 0], [0.06, 0], [0.46, 1], [0.56, 1], [0.94, 0], [1, 0]], t);
+    const P = stand({ hip: lerp(88.6, 83.5, v), hipZ: lerp(-0.5, -22, v), tilt: 70 * v, flex: lerp(-2, 0, v) });
+    P.neck = [lerp(4, -2, v), 0, 0]; P.head = [lerp(-4, -2, v), 0, 0];
+    for (const s of S) {
+      const k = K[s];
+      P[s].leg.pole = [k * 0.15, 0, 1];
+      P[s].arm = { palmAt: { bone: 'Head', frame: 'Head', off: [k * 5.5, 8, -10.5] }, pole: { frame: 'Head', v: [k, 0.15, -0.25] },
+        hand: { dir: { frame: 'Head', v: [-k, 0.45, -0.1] }, palm: { frame: 'Head', v: [0, -0.1, 1] } } };
+      P[s].clav = [4, -6]; P[s].fingers = 0.15; P[s].thumb = 0.2;
+    }
+    return P;
+  },
+});
+
+// Kickstand Romanian deadlift: weight on the front (left) foot, the right toes resting just behind beside the left heel;
+// hinge at the hips with a flat back, hands hanging down along the front leg, stand back up; twice.
+def('kickstand_rdl', {
+  dur: 9, cam: { target: [0, 88, -6], dir: [1, 0.2, 0.34], fit: [215, 210], fov: 30 }, props: { mat: MAT },
+  pose(t) {
+    const v = curve([[0, 0], [0.04, 0], [0.24, 1], [0.3, 1], [0.48, 0], [0.54, 0], [0.74, 1], [0.8, 1], [0.98, 0], [1, 0]], t);
+    const P = stand({ x: 4, hip: lerp(88.2, 82.5, v), hipZ: lerp(-1.5, -23, v), tilt: 66 * v, flex: lerp(-2, 0, v) });
+    P.L.leg = { ball: [9, 0, 12], foot: { out: 5, pitch: 0 }, pole: [0.1, 0, 1] };
+    P.R.leg = { ball: [-9, 0, -10], foot: { out: 8, pitch: -58 }, pole: [-0.12, -0.1, 1] };
+    P.neck = [lerp(5, -3, v), 0, 0]; P.head = [lerp(-4, -2, v), 0, 0];
+    for (const s of S) {
+      const k = K[s], dir = norm([k * 0.05 - 0.04, -1, lerp(0.05, 0.2, v)]);
+      P[s].arm = { dir, elbow: 6, pole: [k * 0.3, -0.1, -1], hand: { dir, palm: [-k * 0.6, 0, -0.6] } };
+      P[s].clav = [2, lerp(0, 6, v)]; P[s].fingers = 0.25;
+    }
+    return P;
+  },
+});
+
+// Side-lunge adductor stretch: feet wide, toes a little out; shift the hips over one foot and bend that knee, the other
+// leg straight, back flat, hands on the thighs; hold; other side.
+const ADD_W = 40;
+def('adductor_stretch', {
+  dur: 16, cam: { target: [0, 90, 0], dir: [0.25, 0.22, 1], fit: [215, 205], fov: 30 }, props: { mat: { at: [0, 0, 0], yaw: 90 } },
+  pose(t, rig) {
+    return sides(t, (s, o, u) => {
+      const k = K[s], ko = K[o];
+      const w = smooth(0.06, 0.24, u) * (1 - smooth(0.8, 0.96, u)) * (0.94 + 0.06 * breath(u, 2));
+      const P = stand({ x: k * 19 * w, hip: lerp(86, 68, w), hipZ: lerp(-0.5, -7, w), tilt: 16 * w, flex: -2 });
+      P[s].leg = { ball: [k * ADD_W, 0, 10], foot: { out: 16, pitch: 0 }, pole: [k * 0.45, 0, 1] };
+      P[o].leg = { ball: [ko * ADD_W, 0, 10], foot: { out: 16, pitch: 0 }, pole: [ko * 0.3, 0, 1] };
+      for (const x of S) {
+        const kx = K[x], along = x === s ? 31 : 24;
+        P[x].arm = { palmAt: { bone: x + '_Thigh', frame: x + '_Thigh', off: [0, along, 7.5] }, pole: [kx, 0.2, -0.3],
+          hand: { dir: { frame: x + '_Thigh', v: [-kx * 0.35, 1, 0] }, palm: { frame: x + '_Thigh', v: [0, 0, -1] } } };
+        P[x].fingers = 0.1;
+      }
+      P.neck = [2, 0, 0]; P.head = [-3, 0, 0];
+      return P;
+    });
+  },
+});
+
+// ----- Pallof press: a band from the door handle on the left, both hands on its end in front of the chest; press the
+// hands straight out and hold 2 seconds without letting the trunk turn towards the door, bring them back.
+const PALLOF_DOOR = 76;
+function pallofProps(rig) {
+  const a = rig.gripPoint('L'), b = rig.gripPoint('R'), m = a.clone().add(b).multiplyScalar(0.5);
+  return { mat: MAT, doorEdge: { at: [PALLOF_DOOR, 0, 0], yaw: 90 }, band: [m.toArray(), [PALLOF_DOOR + 8, 100.6, 7.5], [PALLOF_DOOR + 10.5, 101.4, 6.2]] };
+}
+const pallofCurve = t => curve([[0, 0], [0.1, 0], [0.3, 1], [0.7, 1], [0.9, 0], [1, 0]], t);
+function pallofArms(P, y, z0, z1, u) {
+  for (const s of S) {
+    const k = K[s];
+    P[s].arm = { gripAt: [k * 4.2, y, lerp(z0, z1, u)], pole: lerp3([k * 0.6, -1, -0.3], [k * 0.4, -1, 0], u), hand: { dir: lerp3([0, 0.25, 1], [0, 0.1, 1], u), palm: [-k, 0, 0] } };
+    P[s].fingers = 0.8; P[s].thumb = 0.65; P[s].clav = [2, lerp(-2, 6, u)];
+  }
+  return P;
+}
+// Half-kneeling Pallof press: the knee nearer the door down, the other foot forward.
+def('pallof_kneel', {
+  dur: 6, cam: { target: [18, 62, 10], dir: [-0.55, 0.24, 0.85], fit: [225, 150], fov: 30 },
+  props(t, rig) { return pallofProps(rig); },
+  pose(t, rig) {
+    const u = pallofCurve(t);
+    const P = stand({ hip: 7.2 + 39.9, hipZ: HK_Z, flex: -2 });
+    P.L.leg = KNEEL('L', HK_Z);
+    P.R.leg = { ik: rig.ankleFor('R', [-12, 0, HK_Z + 50], { out: 4, pitch: 0 }).toArray(), pole: [-0.1, 0, 1], foot: { pitch: 0, out: 4 } };
+    P.neck = [4, 0, 0]; P.head = [-4, 0, 0];
+    return pallofArms(P, 90, HK_Z + 30, HK_Z + 66, u);
+  },
+});
+// Standing Pallof press: feet a little wider than the hips, knees soft, side-on to the door.
+def('pallof_stand', {
+  dur: 6, cam: { target: [18, 98, 10], dir: [-0.55, 0.2, 0.85], fit: [225, 215], fov: 30 },
+  props(t, rig) { return pallofProps(rig); },
+  pose(t) {
+    const P = stand({ width: 14, hip: 87.4, flex: -2 });
+    for (const s of S) P[s].leg.pole = [K[s] * 0.15, 0, 1];
+    return pallofArms(P, 127, 16, 52, pallofCurve(t));
+  },
+});
+
+// ----- Suitcase hold: a dumbbell in one hand at the side, standing tall with the shoulders level and the trunk not
+// leaning; halfway the dumbbell goes across to the other hand in front of the hips.
+const SUIT_SIDE = s => ({ gripAt: [K[s] * 25, 80, 1], pole: [K[s] * 0.15, 0.1, -1], hand: { dir: [0, -1, 0], palm: [-K[s], 0, 0] } });
+const SUIT_FRONT = s => ({ gripAt: [K[s] * 4.6, 89, 21], pole: [K[s] * 0.5, -0.2, -1], hand: { dir: [0, -1, 0.05], palm: [0, 0, -1] } });
+const SUIT_FREE = s => ({ ...HANG(s), hand: { dir: norm([K[s] * 0.13, -1, 0.04]), palm: [-K[s], 0, -0.1] } });
+const SUIT_PASS = [[0.36, 0.5, 'R', 'L'], [0.86, 1, 'L', 'R']];     // [start, end, from, to]
+def('suitcase_hold', {
+  dur: 12, cam: { target: [0, 96, 6], dir: [0.4, 0.16, 1], fit: [165, 212], fov: 30 },
+  props(t, rig, pose) {
+    const c = pose && pose.dumbbell; if (!c) return { mat: MAT };
+    const s = c.s, n = rig.restPalm[s].clone().applyQuaternion(rig.delta(s + '_Hand')), u = rig.axes(s + '_Hand').u;
+    const ax = u.clone().cross(n).normalize();                       // the handle runs across the fist
+    const at = rig.gripPoint(s).addScaledVector(ax, c.off * (ax.x * -K[s] >= 0 ? 1 : -1));
+    return { mat: MAT, dumbbell: { at: at.toArray(), rot: [0, Math.atan2(-ax.z, ax.x) / D, Math.asin(Math.max(-1, Math.min(1, ax.y))) / D] } };
+  },
+  pose(t) {
+    const P = stand({ flex: -2 - 0.6 * breath(t, 3) });
+    for (const x of S) { P[x].arm = SUIT_FREE(x); P[x].fingers = 0.25; P[x].thumb = 0.2; }
+    const pass = SUIT_PASS.find(([a, b]) => t >= a && t < b);
+    let s, off = 0;
+    if (!pass) {
+      s = t >= 0.5 && t < 0.86 ? 'L' : 'R';
+      P[s].arm = SUIT_SIDE(s); P[s].fingers = 0.85; P[s].thumb = 0.7;
+    } else {
+      const [a, b, g, r] = pass, p = (t - a) / (b - a);
+      // the giver brings it to the front of the hips, the taker's hand joins on the handle, the giver lets go and
+      // its arm hangs again while the taker carries it out to its side
+      const fg = smooth(0, 0.42, p), fr = 1 - smooth(0.55, 1, p);
+      P[g].arm = p < 0.5 ? { ...SUIT_SIDE(g), to: SUIT_FRONT(g), w: fg } : { ...SUIT_FREE(g), to: SUIT_FRONT(g), w: 1 - smooth(0.55, 0.95, p) };
+      P[r].arm = p < 0.5 ? { ...SUIT_FREE(r), to: SUIT_FRONT(r), w: smooth(0.15, 0.45, p) } : { ...SUIT_SIDE(r), to: SUIT_FRONT(r), w: fr };
+      P[g].fingers = lerp(0.85, 0.25, smooth(0.5, 0.62, p)); P[g].thumb = lerp(0.7, 0.2, smooth(0.5, 0.62, p));
+      P[r].fingers = lerp(0.25, 0.85, smooth(0.36, 0.48, p)); P[r].thumb = lerp(0.2, 0.7, smooth(0.36, 0.48, p));
+      s = p < 0.5 ? g : r;
+      off = 4.6 * (p < 0.5 ? fg : fr);
+    }
+    P.dumbbell = { s, off };
+    return P;
+  },
+});
+
+// ----- planks on the forearms: elbows right under the shoulders, forearms parallel and flat on the surface, palms
+// down; one straight line from head to heels on the balls of the feet. o.base: height of the surface under the
+// forearms; o.zEl: where the elbows rest; o.hip: hips bent (piked); o.knee: knees bent.
+const FA_SH = 5.8 + 28.6;                  // shoulder joint above the surface with the upper arm upright
+function faPlank(rig, theta, o) {
+  const P = plankLine(rig, theta, { zToes: o.zToes ?? -60, neck: o.neck ?? -3, head: o.head ?? -5, knee: o.knee || 0, ankle: o.ankle ?? -50, clav: [0, 3] });
+  for (const s of S) {
+    const k = K[s];
+    if (o.hip) P[s].leg.elev = o.hip;
+    P[s].arm = { ik: [k * 15.5, o.base + 4.1, o.zEl + 27], pole: [k * 0.15, -1, -0.3], hand: { dir: [-k * 0.15, -0.03, 1], palm: [0, -1, 0] } };
+    P[s].fingers = 0.2; P[s].thumb = 0.25;
+  }
+  return P;
+}
+// the body angle that puts the shoulders FA_SH above the surface, and the toes that put them right above the elbows
+function faFit(r, o) {
+  const sh = th => { r.apply(resolve(faPlank(r, th, { ...o, zToes: -60 }), r)); return r.pos('L_UpperArm'); };
+  const th = solve(-20, 60, x => sh(x).y - (o.base + FA_SH), 12);
+  return { th, zToes: o.zEl - (sh(th).z + 60) };
+}
+function kneeLow(r) {
+  const c = r.pos('L_Calf');
+  let lo = Infinity; for (const p of r.skin(/^(L_Calf|L_Thigh)$/, 1)) if (p.distanceTo(c) < 9) lo = Math.min(lo, p.y);
+  return lo;
+}
+// Forearm plank: from the knees, lift into the plank, hold while breathing, lower to the knees. The feet keep their
+// place on the floor: as the knees bend the ankles turn so that the feet do not roll.
+const FA_KNEE = 18;
+def('plank', {
+  dur: 10, cam: { target: [0, 22, 6], dir: [-1, 0.22, 0.22], fit: [254, 100], fov: 30 }, props: { mat: { at: [0, 0, -8] } },
+  pose(t, rig) {
+    const o = { base: 0, zEl: 72 };
+    const at = (th, kn, f) => faPlank(rig, th, { ...o, zToes: f.zToes, knee: kn, ankle: -50 + f.th - th + kn });
+    const m = measure(this, 'fa', rig, null, r => {
+      const f = faFit(r, o);
+      // knees bent FA_KNEE (found once so that the shoulders stay about as high as in the plank); body angle for the
+      // knees to rest on the floor
+      return { ...f, kn: FA_KNEE, thRest: solve(f.th - 10, f.th + 40, x => { r.apply(resolve(at(x, FA_KNEE, f), r)); return kneeLow(r) - 0.3; }, 12) };
+    });
+    const u = holdCurve(t);
+    const P = at(lerp(m.thRest, m.th, u), m.kn * (1 - u), m);
+    P.chest = [-0.8 * breath(t, 3), 0, 0];
+    return P;
+  },
+});
+// Incline plank: forearms on the chair seat; hips up to start, lower them into one straight line, hold, hips up again.
+const FA_PIKE = 45;
+def('incline_plank', {
+  dur: 10, cam: { target: [0, 58, 0], dir: [-1, 0.26, 0.06], fit: [250, 165], fov: 30 }, props: chairProps,
+  pose(t, rig) {
+    const o = { base: SEAT, zEl: CHAIR_Z - 17 };
+    const m = measure(this, 'fa', rig, null, r => {
+      const f = faFit(r, o);
+      const thRest = solve(f.th - 45, f.th + 10, x => { r.apply(resolve(faPlank(r, x, { ...o, zToes: f.zToes, hip: FA_PIKE }), r)); return r.pos('L_UpperArm').y - (o.base + FA_SH); }, 12);
+      return { ...f, thRest };
+    });
+    const u = holdCurve(t);
+    const P = faPlank(rig, lerp(m.thRest, m.th, u), { ...o, zToes: m.zToes, hip: FA_PIKE * (1 - u) });
+    P.chest = [-0.8 * breath(t, 3), 0, 0];
+    return P;
+  },
+});
+// Plank shoulder tap: push-up position on straight arms, feet wide; lift one hand to tap the opposite shoulder and put
+// it back down without the hips turning; then the other hand.
+def('plank_shoulder_tap', {
+  dur: 6, cam: { target: [0, 36, 30], dir: [-0.55, 0.5, 1], fit: [200, 150], fov: 30 }, props: { mat: { at: [0, 0, -8] } },
+  pose(t, rig) {
+    const P = pushVariant(this, rig, 0, { chest: 6, arm: (k, sh) => flatHand(k, sh[0] + 4, sh[2] - 1, [k * 0.12, 0, 1], [k * 0.75, 0.45, -1]), legs: () => ({ plane: 90, elev: 9 }) });
+    for (const [s, a] of [['R', 0.08], ['L', 0.56]]) {
+      const o = OTHER[s], k = K[s];
+      const w = pulse(a, a + 0.12, a + 0.2, a + 0.32, t);
+      if (w > 0) P[s].arm = { ...P[s].arm, w, to: { palmAt: { bone: o + '_UpperArm', frame: 'Spine2', off: [0, 2, 8] }, pole: [k * 0.4, -1, 0],
+        hand: { dir: [-k * 0.85, 0.1, -0.4], palm: [0, 1, -0.2] } } };
+      if (w > 0) { P[s].fingers = lerp(-0.05, 0.15, w); }
+    }
+    return P;
+  },
+});
+
+// ===== series 1: finishers and the light day
+// an arm swinging forward and back: upper arm a degrees forward of vertical, elbow bent e degrees
+function swingArm(s, a, e) {
+  const k = K[s], la = 28.6, lb = 27.1, y = -(la * cos(a * D) + lb * cos((a + e) * D)), z = la * sin(a * D) + lb * sin((a + e) * D);
+  return { dir: norm([k * 0.1 * Math.hypot(y, z) / 55, y, z]), elbow: e, pole: [k * 0.15, -0.3, -1], hand: { palm: [-k, 0, 0] } };
+}
+// High-knee march: march on the spot briskly, each knee up to hip height, arms swinging, without jumping.
+const MARCH_TOP = s => [K[s] * 10.5, 47, 33];          // ankle with the thigh level and the shin hanging
+def('march_high_knees', {
+  dur: 2.6, cam: { target: [0, 98, 8], dir: [1, 0.15, 0.4], fit: [200, 235], fov: 30 }, props: { mat: MAT },
+  pose(t) {
+    const lift = { L: 0, R: 0 };
+    for (let i = 0; i < 4; i++) { const a = i * 0.25; lift[i % 2 ? 'R' : 'L'] += pulse(a, a + 0.1, a + 0.12, a + 0.23, t); }
+    const P = stand({ hip: 88.2, flex: -1 });
+    for (const s of S) {
+      const k = K[s], w = lift[s];
+      P[s].leg = { ball: [k * 13, 0, 12], foot: { out: 6, pitch: -12 * w }, pole: [k * 0.1, 0, 1], toesFlat: w < 0.05,
+        to: { ik: MARCH_TOP(s), pole: [k * 0.1, 0, 1] }, w };
+      // the arms swing like pendulums: this one is forward when the other knee is up
+      const f = 0.5 + 0.5 * K[s] * -cos(4 * PI * (t - 0.115));
+      P[s].arm = swingArm(s, lerp(-30, 50, f), lerp(75, 95, f));
+      P[s].fingers = 0.45; P[s].thumb = 0.3;
+    }
+    P.pelvis.at[0] = 1.2 * (lift.R - lift.L);            // weight over the standing foot
+    return P;
+  },
+});
+// Step jack: step one foot out to the side while both arms swing up over the head; step back in as the arms come
+// down; then the other foot.
+def('step_jack', {
+  dur: 3, cam: { target: [0, 112, 0], dir: [0.3, 0.12, 1], fit: [210, 262], fov: 30 }, props: { mat: { at: [0, 0, 0], yaw: 90 } },
+  pose(t) {
+    return sides(t, (s, o, u) => {
+      const k = K[s], w = pulse(0.04, 0.4, 0.56, 0.94, u);
+      const lift = Math.sin(PI * clamp01((u - 0.04) / 0.36)) * (u < 0.4 ? 1 : 0) + Math.sin(PI * clamp01((u - 0.56) / 0.38)) * (u > 0.56 ? 1 : 0);
+      const P = stand({ hip: 88.6 - 2.5 * w, flex: -2 });
+      P.pelvis.at[0] = k * 15 * w;
+      P[s].leg = { ball: [k * (15 + 30 * w), 4 * lift, 12], foot: { out: 8 + 8 * w, pitch: 0 }, pole: [k * 0.3, 0, 1] };
+      for (const x of S) {
+        P[x].arm = { elev: lerp(8, 168, w), plane: lerp(80, 92, w), rot: lerp(0, 80, w), elbow: lerp(12, 8, w) };
+        P[x].fingers = 0.15; P[x].thumb = 0.2;
+      }
+      return P;
+    });
+  },
+});
+// Single-leg balance: weight over one foot with the knee soft, lift the other foot, hips level; hold still with only
+// tiny corrections at the ankle; put the foot down; other leg.
+def('single_leg_balance', {
+  dur: 14, cam: { target: [0, 95, 0], dir: [0.3, 0.14, 1], fit: [175, 222], fov: 30 }, props: { mat: MAT },
+  pose(t) {
+    return sides(t, (s, o, u) => {
+      const k = K[s], ko = K[o];                     // s: the standing leg
+      const shift = smooth(0.02, 0.12, u) * (1 - smooth(0.88, 0.98, u)), up = smooth(0.1, 0.2, u) * (1 - smooth(0.8, 0.9, u));
+      const sway = up * (0.6 * sin(2 * PI * 3 * u) + 0.35 * sin(2 * PI * 7 * u + 1));
+      const P = stand({ hip: 88.6 - 1.6 * up, flex: -2 });
+      P.pelvis.at[0] = k * 10 * shift + 0.5 * sway;
+      P.pelvis.at[2] += 0.4 * up * sin(2 * PI * 4 * u + 2);
+      P[s].leg.pole = [k * 0.1, 0, 1];
+      P[o].leg = { ...P[o].leg, foot: { out: 8, pitch: -14 * up }, toesFlat: up < 0.05, to: { ik: [ko * 11, 30, 5], pole: [ko * 0.12, 0, 1] }, w: up };
+      for (const x of S) { P[x].arm = HANG(x, { out: lerp(0.13, 0.32, up) + (x === s ? 0.03 : -0.02) * sway, elbow: 16 }); P[x].fingers = 0.25; }
+      P.neck = [5, 0, 0]; P.head = [-4, 0, 0];
+      return P;
+    });
+  },
+});
+
+// Brisk walk: at a pace where talking in full sentences is still easy; the heel lands first and the foot rolls
+// through to the toes, the arms swing naturally against the legs. He walks forward and the camera goes with him.
+const WALK = { step: 60, heel: 21, y: 84.6, bob: 1.2 };
+// the ball of the foot for a heel on the floor at z with the toes up p degrees (heelBall leaves the heel a little low)
+const walkHeel = (x, z, p) => { const b = heelBall(x, z, p); b[1] += p / 18; return b; };
+function walkFoot(s, t, rig, Z) {
+  const k = K[s], ph = (2 * t + (s === 'L' ? 0 : 0.5)) % 1, x = k * 10.5;
+  const ths = t - ph / 2, H = Z(ths) + WALK.heel;            // where this foot's heel came down
+  const out = 6, pole = [k * 0.08, 0, 1];
+  if (ph < 0.12) {                                             // heel strike: toes up, lowering onto the whole foot
+    const p = 18 * (1 - smooth(0, 0.12, ph));
+    return { ik: rig.ankleFor(s, walkHeel(x, H, p), { pitch: p, out }).toArray(), foot: { pitch: p, out }, pole, toesFlat: false };
+  }
+  if (ph < 0.62) {                                             // flat, then the heel rises over the ball of the foot
+    const p = -36 * smooth(0.42, 0.62, ph);
+    return { ball: [x, 0, H + 18.5], foot: { pitch: p, out }, pole };
+  }
+  // swing: from toe-off to the next heel strike one stride further on
+  const u = (ph - 0.62) / 0.38;
+  const a = rig.ankleFor(s, [x, 0, H + 18.5], { pitch: -36, out }), b = rig.ankleFor(s, walkHeel(x, H + 2 * WALK.step, 18), { pitch: 18, out });
+  const p = lerp(-36, 18, smooth(0, 0.85, u));
+  const at = a.lerp(b, smooth(0, 1, u)).toArray();
+  at[1] += 2.5 * Math.sin(PI * Math.min(1, u / 0.7));            // knee bends early in the swing to clear the toes
+  // the toes leave the floor flat and line up with the foot as it swings through
+  const m = smooth(0.05, 0.4, u), toeDir = norm([k * sin(out * D), sin(p * D) * m, cos(p * D) * m + (1 - m)]);
+  return { ik: at, foot: { pitch: p, out }, pole, toesFlat: false, toeDir, toeUp: [0, 1, 0] };
+}
+def('brisk_walk', {
+  dur: 2.08, cam: { target: [0, 92, 10], dir: [1, 0.12, 0.5], fit: [210, 230], fov: 30 }, props: {},
+  pose(t, rig) {
+    const Z = x => (x - 0.5) * 4 * WALK.step;                 // two strides per loop
+    const ph = (2 * t) % 1, c = cos(2 * PI * ph);
+    const P = stand({ hip: WALK.y - WALK.bob * cos(4 * PI * ph), hipZ: Z(t), tilt: 3, yaw: -4 * c, flex: -1 });
+    P.pelvis.at[0] = 1.6 * sin(2 * PI * ph);                  // over the standing foot
+    P.spine = [-1, 0, 5 * c];                                 // shoulders turn against the hips
+    P.neck = [5, 0, -1 * c]; P.head = [-4, 0, 0];
+    for (const s of S) {
+      P[s].leg = walkFoot(s, t, rig, Z);
+      const f = 0.5 - 0.5 * K[s] * c;                         // left arm forward as the right leg comes through
+      P[s].arm = swingArm(s, lerp(-18, 22, f), lerp(14, 32, f));
+      P[s].fingers = 0.35; P[s].thumb = 0.25;
+    }
+    P.cam = { ...this.cam, target: [0, 92, Z(t) + 10] };
     return P;
   },
 });

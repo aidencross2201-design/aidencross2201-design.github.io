@@ -1,5 +1,5 @@
 // Equipment shown with the coach: mat, chair, wall, doorway with a pull-up bar, open door seen edge-on, low bar, step,
-// towels under the heels, resistance band, towel, dumbbell. Each move says which ones it needs and where (see moves.js); bands and towels follow the hands.
+// towels under the heels, parallettes, resistance band, towel, dumbbell. Each move says which ones it needs and where (see moves.js); bands and towels follow the hands.
 import { Group, Mesh, BoxGeometry, CylinderGeometry, MeshStandardMaterial, TubeGeometry, CatmullRomCurve3, Vector3, SphereGeometry, BufferGeometry, Float32BufferAttribute, DoubleSide } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -114,6 +114,17 @@ function makeStep() {
   g.add(box(70, 18, 32, M.wood, 0, 9, 0, 0.8));
   return g;
 }
+function makeParallettes() {
+  // a pair of low push-up handles (grip 13 cm up, 30 cm long, running along z); w: distance between their centres
+  const g = new Group();
+  for (const k of [-1, 1]) {
+    const u = new Group(); u.name = 'unit'; u.userData.k = k;
+    const grip = cyl(1.6, 30, M.woodDark, 'z'); grip.position.y = 13; u.add(grip);
+    for (const z of [-13, 13]) { u.add(box(3, 12, 3, M.wood, 0, 6.5, z, 0.6)); u.add(box(10, 1.6, 6, M.wood, 0, 0.8, z, 0.5)); }
+    g.add(u);
+  }
+  return g;
+}
 function makePad() { const g = new Group(); g.add(box(22, 1.2, 17, M.towel, 0, 0.6, 0, 0.5)); return g; }   // folded towel on the floor
 function makeDumbbell() {
   const g = new Group();
@@ -125,7 +136,7 @@ function makeDumbbell() {
 export function buildProps(scene) {
   const all = {
     mat: makeMat(), chair: makeChair(), wall: makeWall(), door: makeDoor(), doorEdge: makeDoorEdge(), lowbar: makeLowBar(), dumbbell: makeDumbbell(),
-    step: makeStep(), pad1: makePad(), pad2: makePad(),
+    step: makeStep(), pad1: makePad(), pad2: makePad(), parallettes: makeParallettes(),
   };
   for (const o of Object.values(all)) { o.visible = false; scene.add(o); }
   // band and towel: rebuilt along the points given each frame
@@ -142,7 +153,7 @@ export function buildProps(scene) {
     scene.add(f.mesh);
   }
   // spec: { mat: { at, yaw } | true, chair: {..}, wall: {..}, door: { at, yaw, bar: height, leaf: true }, lowbar: { at, yaw, h },
-  //         step: { at, yaw }, pads: [[x, y, z], [x, y, z]] (towels under the heels), dumbbell: { at, rot: [x, y, z] },
+  //         step: { at, yaw, h }, parallettes: { at, w }, pads: [[x, y, z], [x, y, z]] (towels under the heels), dumbbell: { at, rot: [x, y, z] },
   //         band: [[x, y, z], ...], towel: [[x, y, z], ...] or { pts, ref } }
   function set(spec = {}) {
     const pads = spec.pads || [];
@@ -168,6 +179,8 @@ export function buildProps(scene) {
         o.userData.bar.position.y = h;
         for (const c of o.children) if (c.name === 'post') { c.scale.y = (h + 4) / 100; c.position.y = (h + 4) / 2; }
       }
+      if (name === 'step') o.scale.y = (v.h || 18) / 18;
+      if (name === 'parallettes') for (const c of o.children) c.position.x = c.userData.k * (v.w || 46) / 2;
       if (name === 'dumbbell' && v.rot) o.rotation.set(...v.rot.map(a => a * Math.PI / 180));
     }
     setFlex('band', spec.band);
