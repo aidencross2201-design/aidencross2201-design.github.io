@@ -94,12 +94,43 @@ function openOverlay(build) {
   document.body.append(overlay);
   document.body.classList.add('has-overlay');
   build(overlay);
+  showUpdateBar();
   return overlay;
 }
 function closeOverlay() {
   if (overlay) overlay.remove();
   overlay = null;
   document.body.classList.remove('has-overlay');
+  showUpdateBar();
+}
+
+// ---------- new version of the app ----------
+// sw.js keeps the version it came with until every tab of the app is closed, so a new version never replaces the
+// running one in the middle of a workout. Once a new version has been downloaded and is waiting, a bar above the tabs
+// offers to switch now; it stays hidden during a workout and on full-screen screens (tests, results).
+// swapped: another tab of the app already switched, so this one still runs the old version and only needs a reload.
+let waitingSW = null, updating = false, swapped = false;
+const updateBar = h('div', { class: 'update-bar', role: 'status', hidden: true },
+  h('span', null, 'Đã có bản mới.'),
+  btn('primary upd', 'Cập nhật', () => {
+    if (swapped) { location.reload(); return; }
+    if (!waitingSW) return;
+    updating = true;
+    waitingSW.postMessage('skip-waiting');
+  }));
+function showUpdateBar() {
+  updateBar.hidden = !(waitingSW || swapped) || !!overlay || nav.hidden || !!document.querySelector('.player');
+  document.body.classList.toggle('has-update', !updateBar.hidden);
+}
+function watchUpdates(reg) {
+  const ready = w => { if (w && navigator.serviceWorker.controller) { waitingSW = w; showUpdateBar(); } };   // not on the first install
+  if (reg.waiting) ready(reg.waiting);
+  reg.addEventListener('updatefound', () => {
+    const w = reg.installing;
+    if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') ready(w); });
+  });
+  // a phone keeps the app open for days: look for a new version whenever it comes back to the screen
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
 }
 const overlayHead = (title, onBack) => h('header', { class: 'ov-head' }, btn('ghost back', '‹ Quay lại', onBack || (() => { closeOverlay(); render(); })), h('h1', null, title));
 
@@ -120,6 +151,7 @@ function render() {
   else if (t === 'food') view.append(...foodView());
   else view.append(...settingsView());
   window.scrollTo(0, 0);
+  showUpdateBar();
 }
 
 // ---------- onboarding ----------
@@ -269,6 +301,7 @@ function dayTitle(seriesId, n) {
 async function play(session, onFinish) {
   const viewer = await getViewer();
   nav.hidden = true;
+  showUpdateBar();
   mountPlayer(document.body, {
     program, session, viewer, lastResults: prog.lastResults(st),
     onFinish: sum => { nav.hidden = false; onFinish(sum); },
@@ -629,5 +662,14 @@ render();
 
 // Keep every file of the app on the phone (dist/sw.js, made by tools/build.mjs), so it opens and speaks with no
 // network, and ask the browser not to clear the training log and those files when space runs low.
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// A new version is offered by the bar above the tabs (see showUpdateBar); after "Cập nhật" the page reloads into it.
+document.body.append(updateBar);
+showUpdateBar();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (updating) location.reload();
+    else { swapped = true; showUpdateBar(); }       // switched from another tab: reload here once the user is ready
+  });
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(() => {}));
+}
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

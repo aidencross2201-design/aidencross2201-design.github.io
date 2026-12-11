@@ -35,6 +35,8 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
     keys.filter(k => k.startsWith(${JSON.stringify(PREFIX)}) && k !== CACHE).map(k => caches.delete(k)))));
 });
+// a new version waits until every tab of the app is closed, or until the user taps "Cập nhật" (main.js)
+self.addEventListener('message', e => { if (e.data === 'skip-waiting') self.skipWaiting(); });
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;

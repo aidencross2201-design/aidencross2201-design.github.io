@@ -26,7 +26,7 @@ function runWorker(src) {
     keys: async () => [...stores.keys()],
     delete: async k => { log.deleted.push(k); return stores.delete(k); },
   };
-  const self = { addEventListener: (t, f) => { handlers[t] = f; }, location: { origin: 'https://a.io' } };
+  const self = { addEventListener: (t, f) => { handlers[t] = f; }, location: { origin: 'https://a.io' }, skipWaiting: () => { log.skipped = (log.skipped || 0) + 1; } };
   vm.runInNewContext(src, { self, caches, fetch: async req => 'network ' + req.url, URL });
   const fire = async (type, extra = {}) => {
     let waited = null, responded = null;
@@ -60,4 +60,14 @@ test('install keeps every file; activate drops only our old caches; requests are
   assert.equal(await get('https://a.io/tap-luyen/new.js'), 'network https://a.io/tap-luyen/new.js');
   assert.equal(await get('https://cdn.other.io/x.js'), undefined);                 // other sites: left to the browser
   assert.equal(await w.fire('fetch', { request: { method: 'POST', url: 'https://a.io/tap-luyen/app.js' } }), undefined);
+});
+
+test('a waiting worker takes over only when the page asks for it', async () => {
+  const w = runWorker(serviceWorker(['app.js'], 'abc'));
+  await w.fire('install');
+  assert.equal(w.log.skipped, undefined);                     // installing alone never replaces the running version
+  await w.fire('message', { data: 'something else' });
+  assert.equal(w.log.skipped, undefined);
+  await w.fire('message', { data: 'skip-waiting' });
+  assert.equal(w.log.skipped, 1);
 });
