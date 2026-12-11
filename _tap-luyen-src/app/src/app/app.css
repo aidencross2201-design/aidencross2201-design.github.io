@@ -89,6 +89,17 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 .day.test, .day.assessment { border-color: #E9C9A9; }
 .day.done { background: #E6F1EE; border-color: #BCDCD3; }
 .day.now { border: 2px solid var(--accent); }
+.gear-card > p { margin: 0; }
+.gear-grp { margin-top: 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.list.gear li { flex-direction: column; align-items: stretch; gap: 2px; }
+.list.gear li > span { text-align: left; }
+.gear-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gear-price { flex: 0 0 auto; font-size: 14px; color: var(--soft); text-align: right; white-space: nowrap; }
+.gear-price.have, .gear-have { color: var(--ok); font-weight: 600; }
+.gear-have { font-size: 14px; }
+.gear-use { font-size: 14px; }
+.gear-tip { font-size: 13px; color: var(--soft); }
+.gear-new { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--warn); background: #FCEBDD; border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
 
 /* library */
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }

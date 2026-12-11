@@ -10,6 +10,7 @@ import { mountPlayer } from './player.js';
 import { repsLabel } from './run.js';
 import * as prog from './progress.js';
 import { targets, GOALS, trendAdvice, NUTRITION_SOURCES } from './nutrition.js';
+import { gearPlan, gearSummary, homeItems, toBuy, priceText, GEAR_LEVELS } from './gear.js';
 
 // ?today=YYYY-MM-DD lets a tester move the calendar.
 const today = () => new URLSearchParams(location.search).get('today') || todayStr();
@@ -138,10 +139,11 @@ function profileFields(p, onChange) {
   ];
 }
 const EQUIP = [
-  ['bar', 'Xà đơn', 'Gắn cửa hoặc treo tường'],
+  ['bar', 'Xà đơn', 'Xà treo cao, cùng xà thấp hoặc mép bàn chắc để kéo ngang'],
   ['band', 'Dây kháng lực', 'Trợ lực kéo xà, tập vai sau'],
-  ['weight', 'Tạ hoặc balo có tải', 'Dùng ở mức 3 của squat, đẩy hông'],
+  ['weight', 'Tạ hoặc balo có tải', 'Squat, đẩy hông, xách tạ; Series 3 cần từ mức 1'],
   ['rings', 'Vòng treo', 'Dùng từ Series 2'],
+  ['abWheel', 'Con lăn tập bụng', 'Dùng ở mức 3 của Series 3'],
 ];
 function equipmentFields(eq, onChange) {
   return EQUIP.map(([k, name, hint]) => h('label', { class: 'check' },
@@ -198,6 +200,8 @@ function todayView() {
   if (s.pause && d <= s.pause.end) out.push(h('div', { class: 'notice' }, `Đang bảo lưu đến hết ${fmtShort(s.pause.end)}. Tập buổi tiếp theo bất cứ lúc nào để dừng bảo lưu.`));
 
   out.push(todayCard(status, s, d));
+  const gear = nextGearCard(s);
+  if (gear) out.push(gear);
 
   if (!s.finished) {
     const w = series.weeks[weekOf(s.cursor) - 1];
@@ -236,6 +240,21 @@ function todayCard(status, s, d) {
     items.length ? h('ul', { class: 'list ex-list' }, items.map(x => h('li', null, h('span', null, exName(x.ex)), h('span', { class: 'muted' }, `${x.sets} × ${repsLabel({ type: /s(\/bên)?$/.test(x.reps) ? 'hold' : 'reps', reps: x.reps, perSide: /\/bên$/.test(x.reps) })} · M${x.level}`))))
       : h('p', { class: 'muted' }, kind === 'recovery' ? 'Bài nhẹ, đi bộ, rồi ghi cân nặng và vòng eo.' : 'Bài nhẹ: vận động khớp, chăm lưng, đi bộ.'),
     btn('primary big', 'Bắt đầu buổi tập', () => startSession(session)));
+}
+
+// From day 22 of Series 1 and 2 (and once it is finished): what the next series needs that may not be at home yet,
+// so there is time to order it.
+const REMIND_FROM = 22;
+const GEAR_WHEN = { 1: 'cần ngay từ đầu', 2: 'cần khi lên mức 2', 3: 'dùng ở mức 3' };
+function nextGearCard(s) {
+  if (s.id >= 3 || (!s.finished && s.cursor < REMIND_FROM)) return null;
+  const next = s.id + 1;
+  const list = toBuy(program, next, st.equipment);
+  if (!list.length) return null;
+  return card(h('h2', null, `Sắp sang Series ${next}`), h('p', { class: 'muted' }, 'Nên đặt mua trước vì giao hàng mất vài ngày:'),
+    h('ul', { class: 'list stack' }, list.map(e => h('li', null, h('b', null, e.item.name + (e.isNew ? '' : ' (nếu chưa có)')),
+      h('span', { class: 'muted' }, `${priceText(e.item)} · ${GEAR_WHEN[e.level]}`)))),
+    btn('secondary', `Xem dụng cụ Series ${next}`, () => { planSeries = next; location.hash = '#plan'; }));
 }
 
 function dayTitle(seriesId, n) {
@@ -416,6 +435,7 @@ function planView() {
   const out = [h('header', { class: 'page-head' }, h('h1', null, 'Lộ trình'))];
   out.push(h('div', { class: 'seg tabs3' }, program.series.map(s => h('label', null, h('input', { type: 'radio', name: 'ps', checked: s.id === sid, onchange: () => { planSeries = s.id; render(); } }), h('span', null, `Series ${s.id}`)))));
   out.push(card(h('h2', null, series.name), h('p', null, series.goal)));
+  out.push(gearCard(sid));
   const grid = h('div', { class: 'days' });
   for (let n = 1; n <= SERIES_LEN; n++) {
     const k = dayKind(program, sid, n);
@@ -428,12 +448,42 @@ function planView() {
   out.push(card(h('h2', null, '4 tuần'), h('ul', { class: 'list stack' }, series.weeks.map(w => h('li', null, h('b', null, `Tuần ${w.week}: ${w.theme}`), h('span', { class: 'muted' }, w.note))))));
   out.push(card(h('h2', null, 'Mức hiện tại'), h('ul', { class: 'list' }, prog.seriesKeys(program, sid).map(it => {
     const l = (st.levels || {})[it.key] || 1;
-    const p = pickExercise(program, it, l, st.equipment);
+    const p = pickExercise(program, it, l, st.equipment, sid);
     return h('li', null, h('span', null, it.slot, h('small', { class: 'muted block' }, exName(p.ex) + (p.substituted ? ' (thay thế)' : ''))), h('b', null, `Mức ${l}`));
   }))));
-  out.push(card(h('h2', null, 'Dụng cụ'), h('ul', { class: 'list stack' }, series.equipment.map(e => h('li', null, h('b', null, `${e.item} · ${e.need}`), h('span', { class: 'muted' }, e.why))))));
   out.push(card(h('h2', null, 'Cách lên mức'), h('p', null, series.progressionRule)));
   return out;
+}
+
+// What to buy for a series, grouped by the level that first needs it. Items already needed from the start of an
+// earlier series (and, for the ones the app tracks, ticked in Cài đặt) shrink to one line.
+function gearCard(sid) {
+  const eq = st.equipment || {};
+  const plan = gearPlan(program, sid);
+  const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const groups = GEAR_LEVELS.map(([lvl, label]) => {
+    const here = plan.filter(e => e.level === lvl);
+    const kept = here.filter(e => e.since && (!e.item.flag || eq[e.item.flag]));
+    const rows = [...new Set(kept.map(e => e.since))].map(n => h('li', null,
+      h('b', null, kept.filter(e => e.since === n).map((e, i) => (i ? lower(e.item.name) : e.item.name)).join(', ')),
+      h('span', { class: 'gear-have' }, `Đã có từ Series ${n}`)));
+    for (const e of here) if (!kept.includes(e)) rows.push(gearItem(e, sid, eq));
+    return rows.length ? [h('div', { class: 'gear-grp' }, label), h('ul', { class: 'list gear' }, rows)] : [];
+  });
+  return h('section', { class: 'card gear-card' }, h('h2', null, `Dụng cụ cho Series ${sid}`), h('p', { class: 'muted small' }, gearSummary(program, sid, eq)),
+    ...groups.flat(),
+    h('p', { class: 'small' }, h('b', null, 'Có sẵn trong nhà: '), homeItems(program, sid).join(', ') + '.'),
+    h('p', { class: 'muted small' }, 'Mua xong thì đánh dấu trong Cài đặt › Dụng cụ để app dùng đúng bài. Giá tham khảo trên các sàn, tháng 12/2026.'));
+}
+function gearItem(e, sid, eq) {
+  const it = e.item;
+  const use = (it.use || `Bài: ${e.first.map(exName).join(' · ')}${e.more ? `, thêm ${e.more} bài ở mức trên` : ''}.`) + (it.notes && it.notes[sid] ? ' ' + it.notes[sid] : '');
+  return h('li', null,
+    h('div', { class: 'gear-row' }, h('b', null, it.name, e.isNew ? h('i', { class: 'gear-new' }, 'MỚI') : null),
+      it.flag && eq[it.flag] ? h('span', { class: 'gear-price have' }, 'đã có')
+        : h('span', { class: 'gear-price' }, priceText(it), it.optional ? h('small', { class: 'block' }, 'không bắt buộc') : null)),
+    h('span', { class: 'gear-use' }, use),
+    it.tip ? h('span', { class: 'gear-tip' }, it.tip) : null);
 }
 
 function dayScreen(sid, n) {
@@ -458,7 +508,7 @@ function dayScreen(sid, n) {
 // ---------- Library ----------
 let libQuery = '', libGroup = 'all';
 const LIB_GROUPS = [...PATTERN_GROUPS, { name: 'Khởi động, giãn cơ', patterns: ['mobility', 'stretch'] }, { name: 'Khác', patterns: ['cardio', 'skill'] }];
-const EQ_NAMES = { pullup_bar: 'xà đơn', band: 'dây kháng lực', rings: 'vòng treo', weight: 'tạ', backpack: 'balo có tải', parallettes: 'parallettes', chair: 'ghế', table: 'bàn', wall: 'tường', towel: 'khăn', mat: 'thảm' };
+const EQ_NAMES = { pullup_bar: 'xà đơn', band: 'dây kháng lực', rings: 'vòng treo', weight: 'tạ', backpack: 'balo có tải', parallettes: 'parallettes', chair: 'ghế', table: 'bàn', wall: 'tường', towel: 'khăn', mat: 'thảm', ab_wheel: 'con lăn' };
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 
 function libraryView() {
@@ -472,7 +522,7 @@ function libraryView() {
     for (const [id, e] of items) {
       list.append(h('li', { onclick: () => exerciseScreen(id) },
         h('span', null, e.name, h('small', { class: 'muted block' }, e.primary.join(', '))),
-        h('span', { class: 'tags' }, e.equipment.filter(q2 => ['pullup_bar', 'band', 'rings', 'weight'].includes(q2)).map(q2 => h('i', { class: 'tag' }, EQ_NAMES[q2])), e.lowBack === 'caution' ? h('i', { class: 'tag warn' }, 'lưng') : null)));
+        h('span', { class: 'tags' }, e.equipment.filter(q2 => ['pullup_bar', 'band', 'rings', 'weight', 'ab_wheel'].includes(q2)).map(q2 => h('i', { class: 'tag' }, EQ_NAMES[q2])), e.lowBack === 'caution' ? h('i', { class: 'tag warn' }, 'lưng') : null)));
     }
     if (!items.length) list.append(h('li', { class: 'muted' }, 'Không tìm thấy bài nào.'));
   };

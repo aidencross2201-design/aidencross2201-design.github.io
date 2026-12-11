@@ -7,7 +7,7 @@ const errors = [];
 const err = m => errors.push(m);
 const MUSCLES = ['Ngực', 'Vai', 'Tay sau', 'Lưng', 'Tay trước', 'Cẳng tay', 'Đùi trước', 'Mông', 'Đùi sau', 'Bắp chân', 'Bụng', 'Liên sườn', 'Lưng dưới'];
 const PATTERNS = ['horizontal_push', 'vertical_push', 'horizontal_pull', 'vertical_pull', 'squat', 'lunge', 'hinge', 'calf', 'core_anti_extension', 'core_anti_rotation', 'core_lateral', 'core_flexion', 'grip', 'mobility', 'stretch', 'cardio', 'skill'];
-const EQUIP = ['none', 'mat', 'pullup_bar', 'band', 'rings', 'parallettes', 'chair', 'table', 'backpack', 'wall', 'towel', 'weight'];
+const EQUIP = ['none', 'mat', 'pullup_bar', 'band', 'rings', 'parallettes', 'chair', 'table', 'backpack', 'wall', 'towel', 'weight', 'ab_wheel'];
 const KINDS = ['hard', 'hard', 'hard', 'light', 'hard', 'hard', 'free'];
 
 // --- library

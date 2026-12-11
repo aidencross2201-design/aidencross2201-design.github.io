@@ -4,7 +4,7 @@ const KEY = 'tapluyen.v1';
 export const defaultState = () => ({
   version: 1,
   profile: null,                 // { name, sex, age, height, weight, backSafe }
-  equipment: { bar: true, band: true, weight: false, rings: false },
+  equipment: { bar: true, band: true, weight: false, rings: false, abWheel: false },
   levels: {},
   series: null,
   seriesDone: [],

@@ -38,20 +38,46 @@ export const PATTERN_GROUPS = [
 const ALWAYS = ['none', 'mat', 'chair', 'wall', 'towel', 'table', 'parallettes'];
 export function hasEquipment(ex, eq) {
   return ex.equipment.every(q => ALWAYS.includes(q) || (q === 'pullup_bar' && eq.bar) || (q === 'band' && eq.band) ||
-    (q === 'rings' && eq.rings) || ((q === 'weight' || q === 'backpack') && eq.weight));
+    (q === 'rings' && eq.rings) || ((q === 'weight' || q === 'backpack') && eq.weight) || (q === 'ab_wheel' && eq.abWheel));
 }
 
-// The exercise to do for a slot at a level, stepping down or substituting when equipment is missing.
-export function pickExercise(program, item, level, eq) {
-  for (let l = level; l >= 1; l--) {
-    const lv = item.levels.find(x => x.level === l);
-    if (hasEquipment(program.exercises[lv.ex], eq)) return { ex: lv.ex, level: l, reps: lv.reps, substituted: l !== level };
+// The series a programme slot belongs to (slots are found by identity).
+function seriesOfItem(program, item) {
+  for (const s of program.series) for (const d of s.days) if (d.main.includes(item)) return s.id;
+  return 1;
+}
+
+// The same slot in every series. Each series starts one step further up the same ladder, so level l of series s
+// has rank s + l - 1 (level 2 of Series 1 is usually the move at level 1 of Series 2).
+function ladderOf(program, key) {
+  const out = [];
+  for (const s of program.series) {
+    const it = s.days.flatMap(d => d.main).find(m => m.key === key);
+    if (it) for (const lv of it.levels) out.push({ sid: s.id, level: lv.level, ex: lv.ex, reps: lv.reps, rank: s.id + lv.level - 1 });
   }
-  const reps = item.levels.find(x => x.level === level).reps;
+  return out;
+}
+
+// The exercise to do for a slot at a level. When equipment is missing: the hardest move of the same slot that can be
+// done at or below the planned difficulty (this series first, then the same slot in the other series), else the
+// easiest one above it. Only pulls and hangs with nothing left fall back to band, towel or carry moves.
+export function pickExercise(program, item, level, eq, seriesId) {
+  const lv = item.levels.find(x => x.level === level);
+  if (hasEquipment(program.exercises[lv.ex], eq)) return { ex: lv.ex, level, reps: lv.reps, substituted: false };
+  const sid = seriesId || seriesOfItem(program, item);
+  const rank = sid + level - 1;
+  const ok = ladderOf(program, item.key).filter(x => hasEquipment(program.exercises[x.ex], eq));
+  const own = x => (x.sid === sid ? 1 : 0);
+  const below = ok.filter(x => x.rank <= rank).sort((a, b) => b.rank - a.rank || own(b) - own(a))[0];
+  const above = ok.filter(x => x.rank > rank).sort((a, b) => a.rank - b.rank || own(b) - own(a))[0];
+  const pick = below || above;
+  // a lower level of this series is shown as that level; anything else keeps the trainee's own level
+  if (pick) return { ex: pick.ex, level: pick.sid === sid && pick.rank <= rank ? pick.level : level, reps: pick.reps, substituted: true };
   let ex = 'towel_door_row';
   if (item.pattern === 'vertical_pull' && eq.band) ex = 'band_pulldown';
   else if (item.pattern === 'horizontal_pull' && eq.band) ex = /Tay trước/.test(item.slot) ? 'band_curl' : /Vai sau/.test(item.slot) ? 'band_pull_apart' : 'band_row';
-  return { ex, level, reps, substituted: true };
+  else if (item.pattern === 'grip' && eq.weight) ex = 'suitcase_hold';
+  return { ex, level, reps: lv.reps, substituted: true };
 }
 
 // "8-12" -> 12, "20-30s" -> 30 (seconds), "8-10/bên" -> 10

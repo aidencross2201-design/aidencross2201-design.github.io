@@ -54,7 +54,7 @@ export function buildSession(program, st, seriesId, dayNum) {
     }
     const sets = Math.max(2, it.sets + (it.wave ? delta : 0));
     const rest = Math.max(...unit.map(u => u.restSec));
-    const picks = unit.map(u => ({ item: u, ...pickExercise(program, u, (st.levels || {})[u.key] || 1, eq) }));
+    const picks = unit.map(u => ({ item: u, ...pickExercise(program, u, (st.levels || {})[u.key] || 1, eq, seriesId) }));
     for (let i = 1; i <= sets; i++) {
       for (const p of picks) {
         steps.push({ type: isHold(p.reps) ? 'hold' : 'reps', ex: p.ex, reps: p.reps, perSide: isPerSide(p.reps), set: i, sets,

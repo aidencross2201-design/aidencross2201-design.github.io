@@ -2364,7 +2364,8 @@
     "Lưng"
    ],
    "equipment": [
-    "mat"
+    "mat",
+    "ab_wheel"
    ],
    "lowBack": "caution",
    "lowBackNote": "Đòn bẩy dài, lưng dễ sụp. Thay bằng plank trượt cưa.",
