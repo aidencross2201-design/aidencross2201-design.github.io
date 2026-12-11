@@ -62,4 +62,5 @@ function wrap(g, text, x, y, maxW, lh) {
   if (n < 2 && line) g.fillText(line, x, yy);
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); }
+window.MOVES = MOVES;      // eval scripts may read the moves (and their cached measurements)
 window.ready = true;

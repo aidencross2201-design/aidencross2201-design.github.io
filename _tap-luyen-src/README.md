@@ -13,9 +13,9 @@ Thư mục này chứa mã nguồn của app tập calisthenics tại nhà (web 
   - Nhân vật: người mẫu `sports-male-04` của [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (giấy phép MIT, © 2020 Microsoft; văn bản giấy phép ở `app/src/three/LICENSE-rocketbox.txt`, được chép vào bản dựng thành `licenses/rocketbox.txt` và ghi trong Cài đặt). Tệp dùng trong app: `app/src/three/coach.glb` (khoảng 340 KB), làm bằng `app/tools/coach/make-coach.mjs` từ bản GLB trên Hugging Face (bỏ 175 hình dạng khuôn mặt, thu nhỏ ảnh bề mặt, nén hình học).
   - Nạp nhân vật và tô cơ: `app/src/three/coach.js`.
   - Tạo dáng: `app/src/three/rig.js` (góc khớp, với tới điểm bằng tay và chân, ghim một khớp vào điểm, hạ người cho chạm sàn). Đơn vị cm, người đứng ở gốc, mặt hướng +z.
-  - Chuyển động từng bài, góc máy và dụng cụ cần dùng: `app/src/three/moves.js`; dụng cụ (thảm, ghế, tường, khung cửa có xà, cánh cửa, dây kháng lực, khăn): `props.js`.
+  - Chuyển động từng bài, góc máy và dụng cụ cần dùng: `app/src/three/moves.js`; dụng cụ (thảm, ghế, tường, khung cửa có xà, cánh cửa, xà thấp, bậc gỗ, tạ đơn, dây kháng lực, khăn, khăn trượt dưới gót): `props.js`.
   - Khung xem 3D dùng chung cho màn tập và thư viện bài: `viewer.js`. Bài chưa có chuyển động thì nhân vật đứng và tô cơ.
-  - Đã có chuyển động 32 bài: toàn bộ khởi động buổi đẩy, kéo, chân, buổi học kỹ thuật, giãn cơ sau buổi đẩy, cùng chống đẩy, squat chậm, dead bug, kéo xà.
+  - Đã có chuyển động 66 bài: toàn bộ khởi động buổi đẩy, kéo, chân, buổi học kỹ thuật, giãn cơ sau buổi đẩy, cùng chống đẩy, squat chậm, dead bug, kéo xà (phần 1); toàn bộ buổi Kéo (ngày 2) và buổi Chân (ngày 3) của Series 1 kèm giãn cơ sau buổi chân (phần 2).
   - Xem thử và làm video duyệt: `app/tools/anim/render.mjs` (cần Playwright, Chrome và ffmpeg).
 - Quy tắc lịch: `app/src/app/schedule.js`.
   - 30 ngày làm theo thứ tự, mỗi ngày tối đa 1 buổi.
@@ -38,7 +38,7 @@ Các bước của Đợt 1:
 
 Sau đó:
 
-- Đợt 2: hoạt hình 3D cho toàn bộ Series 1 (đang làm theo từng phần; phần 1 gồm nhân vật mới và 32 bài nói ở trên).
+- Đợt 2: hoạt hình 3D cho toàn bộ Series 1 (đang làm theo từng phần; phần 1 gồm nhân vật mới và 32 bài, phần 2 thêm 34 bài của buổi Kéo và buổi Chân; còn lại các bài chính của ngày 1, 5, 6 và các buổi nhẹ).
 - Đợt 3: dinh dưỡng (cơm bình dân, công cụ chọn món).
 - Đợt 4: hoạt hình Series 2 và 3.
 

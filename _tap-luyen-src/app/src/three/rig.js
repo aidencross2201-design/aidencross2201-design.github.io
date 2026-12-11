@@ -267,15 +267,16 @@ export class Rig {
       const g = P.ground === true ? {} : P.ground;
       this.move(new Vector3(0, (g.y || 0) - this.lowest(g.bones || null, g.step || 2), 0));
     }
-    // limbs reaching for a target; an arm that reaches for the other arm (a hand on the other elbow) goes second
+    // limbs reaching for a target: legs first (hands may hold a leg), and a leg that rests on the other leg (an
+    // ankle on the other knee) or an arm that reaches for the other arm (a hand on the other elbow) goes second
+    for (const s of P.L && P.L.leg && refers(P.L.leg, 'R_') ? ['R', 'L'] : ['L', 'R']) {
+      const S = P[s] || {};
+      if (S.leg && S.leg.ik) this.legIK(s, S.leg);
+    }
     const order = P.L && P.L.arm && refers(P.L.arm, 'R_') ? ['R', 'L'] : ['L', 'R'];
     for (const s of order) {
       const S = P[s] || {};
       if (S.arm && isIK(S.arm)) this.armIK(s, S.arm, S);
-    }
-    for (const s of ['L', 'R']) {
-      const S = P[s] || {};
-      if (S.leg && S.leg.ik) this.legIK(s, S.leg);
     }
     if (P.after) P.after(this);
     return this;

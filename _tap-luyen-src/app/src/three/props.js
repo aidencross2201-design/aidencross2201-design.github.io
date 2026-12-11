@@ -1,5 +1,5 @@
-// Equipment shown with the coach: mat, chair, wall, doorway with a pull-up bar, open door seen edge-on, low bar,
-// resistance band, towel, dumbbell. Each move says which ones it needs and where (see moves.js); bands and towels follow the hands.
+// Equipment shown with the coach: mat, chair, wall, doorway with a pull-up bar, open door seen edge-on, low bar, step,
+// towels under the heels, resistance band, towel, dumbbell. Each move says which ones it needs and where (see moves.js); bands and towels follow the hands.
 import { Group, Mesh, BoxGeometry, CylinderGeometry, MeshStandardMaterial, TubeGeometry, CatmullRomCurve3, Vector3, SphereGeometry, BufferGeometry, Float32BufferAttribute, DoubleSide } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -11,14 +11,14 @@ const M = {
 };
 M.towel.side = DoubleSide;
 // a flat strip along a curve (a towel held at both ends): width w, the flat side kept as upright as possible
-function ribbon(curve, w, n = 48) {
+function ribbon(curve, w, n = 48, ref = [0, 1, 0]) {
   const pos = [], idx = [];
-  const up = new Vector3(0, 1, 0);
+  const up = new Vector3(ref[0], ref[1], ref[2]).normalize();
   for (let i = 0; i <= n; i++) {
     const t = i / n, p = curve.getPointAt(t), d = curve.getTangentAt(t);
     const side = new Vector3().crossVectors(d, up);
     if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
-    const across = new Vector3().crossVectors(side.normalize(), d).normalize();     // upright, across the strip
+    const across = new Vector3().crossVectors(side.normalize(), d).normalize();     // across the strip, towards ref
     // bunched up in the fists at both ends
     const half = w / 2 * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, Math.max(0, t * 1.15 - 0.075))));
     const a = p.clone().addScaledVector(across, half), b = p.clone().addScaledVector(across, -half);
@@ -108,6 +108,13 @@ function makeLowBar() {
   g.userData.bar = bar;
   return g;
 }
+function makeStep() {
+  // the bottom stair or a sturdy low box, 70 x 18 x 32 cm, centred on `at`
+  const g = new Group();
+  g.add(box(70, 18, 32, M.wood, 0, 9, 0, 0.8));
+  return g;
+}
+function makePad() { const g = new Group(); g.add(box(22, 1.2, 17, M.towel, 0, 0.6, 0, 0.5)); return g; }   // folded towel on the floor
 function makeDumbbell() {
   const g = new Group();
   const h = cyl(1.6, 14, M.iron, 'x'); g.add(h);
@@ -118,22 +125,28 @@ function makeDumbbell() {
 export function buildProps(scene) {
   const all = {
     mat: makeMat(), chair: makeChair(), wall: makeWall(), door: makeDoor(), doorEdge: makeDoorEdge(), lowbar: makeLowBar(), dumbbell: makeDumbbell(),
+    step: makeStep(), pad1: makePad(), pad2: makePad(),
   };
   for (const o of Object.values(all)) { o.visible = false; scene.add(o); }
   // band and towel: rebuilt along the points given each frame
   const flex = { band: { mesh: null, r: 0.55, m: M.band }, towel: { mesh: null, r: 1.6, m: M.towel } };
-  function setFlex(name, pts) {
+  function setFlex(name, spec) {
     const f = flex[name];
+    // a list of points, or { pts, ref } where ref is the direction the towel's width leans towards (default up)
+    const pts = spec && !Array.isArray(spec) ? spec.pts : spec, ref = (spec && spec.ref) || [0, 1, 0];
     if (f.mesh) { scene.remove(f.mesh); f.mesh.geometry.dispose(); f.mesh = null; }
     if (!pts || pts.length < 2) return;
     const curve = new CatmullRomCurve3(pts.map(p => new Vector3(p[0], p[1], p[2])), false, 'centripetal');
-    const geo = name === 'towel' ? ribbon(curve, 11) : new TubeGeometry(curve, Math.min(64, 12 * (pts.length - 1)), f.r, 8, false);
+    const geo = name === 'towel' ? ribbon(curve, 11, 48, ref) : new TubeGeometry(curve, Math.min(64, 12 * (pts.length - 1)), f.r, 8, false);
     f.mesh = new Mesh(geo, f.m); f.mesh.castShadow = true; f.mesh.scale.set(1, 1, 1);
     scene.add(f.mesh);
   }
   // spec: { mat: { at, yaw } | true, chair: {..}, wall: {..}, door: { at, yaw, bar: height, leaf: true }, lowbar: { at, yaw, h },
-  //         dumbbell: { at, rot: [x, y, z] }, band: [[x, y, z], ...], towel: [[x, y, z], ...] }
+  //         step: { at, yaw }, pads: [[x, y, z], [x, y, z]] (towels under the heels), dumbbell: { at, rot: [x, y, z] },
+  //         band: [[x, y, z], ...], towel: [[x, y, z], ...] or { pts, ref } }
   function set(spec = {}) {
+    const pads = spec.pads || [];
+    spec = { ...spec, pad1: pads[0] && { at: pads[0] }, pad2: pads[1] && { at: pads[1] } };
     for (const [name, o] of Object.entries(all)) {
       const s = spec[name];
       o.visible = !!s;
