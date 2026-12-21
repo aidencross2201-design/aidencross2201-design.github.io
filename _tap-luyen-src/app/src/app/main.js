@@ -3,7 +3,7 @@ import program from '../program.json';
 import * as store from './store.js';
 import * as audio from './audio.js';
 import { todayStr, fmtDay, fmtShort, addDays } from './dates.js';
-import { todayStatus, dayKind, weekOf, canPause, SERIES_LEN, PAUSE_DAYS } from './schedule.js';
+import { todayStatus, dayKind, weekOf, canPause, restTodayInstead, SERIES_LEN, PAUSE_DAYS } from './schedule.js';
 import { TESTS, PATTERN_GROUPS, levelFromTest, pickExercise } from './levels.js';
 import { buildSession, warmupSession, lessonSession, mainPreview } from './session.js';
 import { mountPlayer } from './player.js';
@@ -259,16 +259,19 @@ function todayCard(status, s, d) {
       h('p', { class: 'muted' }, `Ngày mai: Ngày ${status.next}, ${dayTitle(s.id, status.next)}.`));
   }
   const n = status.day, kind = status.kind;
+  const early = status.earlyFree ? h('div', { class: 'notice col' },
+    h('span', null, `Bạn đã nghỉ ${fmtDay(status.earlyFree.rested).toLowerCase()} nên ngày tự do (Ngày ${status.earlyFree.day}) được tính rồi. Hôm nay tập luôn Ngày ${n}.`),
+    btn('ghost small', 'Hôm nay vẫn muốn nghỉ', () => { restTodayInstead(s, d); save(); render(); })) : null;
   if (kind === 'assessment') {
     const hasEntry = st.tests.some(t => t.kind === 'entry' && t.date >= s.start);
     return card(h('div', { class: 'eyebrow' }, `Ngày ${n}`), h('h2', null, 'Kiểm tra đầu vào và học kỹ thuật'),
       h('p', null, hasEntry ? 'Đã có kết quả kiểm tra. Còn buổi học kỹ thuật khoảng 15 phút.' : '4 bài kiểm tra để xếp mức, sau đó học siết bụng, gập hông, tư thế chống đẩy và treo xà.'),
       hasEntry ? btn('primary big', 'Vào buổi học kỹ thuật', startLesson) : btn('primary big', 'Bắt đầu kiểm tra', () => testScreen('entry')));
   }
-  if (kind === 'test') return card(h('div', { class: 'eyebrow' }, `Ngày ${n}`), h('h2', null, 'Kiểm tra cuối series'), h('p', null, 'Làm lại 4 bài kiểm tra để xem bạn đã tiến bộ thế nào.'), btn('primary big', 'Bắt đầu kiểm tra', () => testScreen('final')));
+  if (kind === 'test') return card(early, h('div', { class: 'eyebrow' }, `Ngày ${n}`), h('h2', null, 'Kiểm tra cuối series'), h('p', null, 'Làm lại 4 bài kiểm tra để xem bạn đã tiến bộ thế nào.'), btn('primary big', 'Bắt đầu kiểm tra', () => testScreen('final')));
   const session = buildSession(program, st, s.id, n);
   const items = kind === 'hard' ? mainPreview(program, st, s.id, n) : [];
-  return card(h('div', { class: 'eyebrow' }, `Ngày ${n} · khoảng ${session.estMin} phút`), h('h2', null, session.title),
+  return card(early, h('div', { class: 'eyebrow' }, `Ngày ${n} · khoảng ${session.estMin} phút`), h('h2', null, session.title),
     items.length ? h('ul', { class: 'list ex-list' }, items.map(x => h('li', null, h('span', null, exName(x.ex)), h('span', { class: 'muted' }, `${x.sets} × ${repsLabel({ type: /s(\/bên)?$/.test(x.reps) ? 'hold' : 'reps', reps: x.reps, perSide: /\/bên$/.test(x.reps) })} · M${x.level}`))))
       : h('p', { class: 'muted' }, kind === 'recovery' ? 'Bài nhẹ, đi bộ, rồi ghi cân nặng và vòng eo.' : 'Bài nhẹ: vận động khớp, chăm lưng, đi bộ.'),
     btn('primary big', 'Bắt đầu buổi tập', () => startSession(session)));

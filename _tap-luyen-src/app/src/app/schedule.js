@@ -3,9 +3,11 @@
 // - Days 7, 14, 21 and 28 are free days; they complete themselves.
 // - Missing more than 3 training days in a row (free days and paused days not counted) sends the series back to day 1.
 // - Once per series the trainee may pause for up to 5 days.
+// - A free day that comes up when the trainee already had a day without training in the last 3 days counts as
+//   taken on that day, so the next session can be done today (they can still choose to rest today instead).
 import { addDays, diffDays } from './dates.js';
 
-export const SERIES_LEN = 30, MAX_MISSED = 3, PAUSE_DAYS = 5;
+export const SERIES_LEN = 30, MAX_MISSED = 3, PAUSE_DAYS = 5, REST_CREDIT_DAYS = 3;
 
 export const templateDay = n => ((n - 1) % 7) + 1;
 export const weekOf = n => Math.min(4, Math.ceil(n / 7));
@@ -46,19 +48,49 @@ export function reconcile(program, s, today) {
   return out;
 }
 
-// What can be done today. Completes today's free day by itself.
+// The latest of the last REST_CREDIT_DAYS days (within the series) on which no session was done, or null.
+export function recentRestDay(s, today) {
+  for (let k = 1; k <= REST_CREDIT_DAYS; k++) {
+    const d = addDays(today, -k);
+    if (d < s.start) break;
+    if (!Object.values(s.done).some(x => x.date === d && !x.auto)) return d;
+  }
+  return null;
+}
+
+// What can be done today. A free day completes itself: today, or on a recent day already rested.
 export function todayStatus(program, s, today) {
   if (!s) return { state: 'none' };
   if (s.finished) return { state: 'finished' };
-  if (s.lastDone === today) return { state: 'done-today', next: s.cursor, nextKind: dayKind(program, s.id, s.cursor) };
-  const kind = dayKind(program, s.id, s.cursor);
-  if (kind === 'free') {
-    s.done[s.cursor] = { date: today, auto: true };
-    s.cursor++;
-    s.lastDone = today;
-    return { state: 'free-today', next: s.cursor, nextKind: dayKind(program, s.id, s.cursor) };
+  if (s.lastDone === today) {
+    const free = Object.values(s.done).some(x => x.date === today && x.auto);
+    return { state: free ? 'free-today' : 'done-today', next: s.cursor, nextKind: dayKind(program, s.id, s.cursor) };
   }
-  return { state: 'ready', day: s.cursor, kind };
+  if (dayKind(program, s.id, s.cursor) === 'free') {
+    const rested = recentRestDay(s, today);
+    if (!rested) {
+      s.done[s.cursor] = { date: today, auto: true };
+      s.cursor++;
+      s.lastDone = today;
+      return { state: 'free-today', next: s.cursor, nextKind: dayKind(program, s.id, s.cursor) };
+    }
+    s.done[s.cursor] = { date: rested, auto: true, early: true };
+    s.earlyFree = { day: s.cursor, rested, on: today };
+    s.cursor++;
+  }
+  const out = { state: 'ready', day: s.cursor, kind: dayKind(program, s.id, s.cursor) };
+  if (s.earlyFree && s.earlyFree.on === today) out.earlyFree = s.earlyFree;
+  return out;
+}
+
+// After a free day was counted early, the trainee may still rest today: today becomes that free day.
+export function restTodayInstead(s, today) {
+  const e = s.earlyFree;
+  if (!e || e.on !== today || s.lastDone === today) return false;
+  s.done[e.day] = { date: today, auto: true };
+  s.lastDone = today;
+  s.earlyFree = null;
+  return true;
 }
 
 export function completeDay(s, today, info = {}) {
