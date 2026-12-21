@@ -22,12 +22,13 @@ Thư mục này chứa mã nguồn của app tập calisthenics tại nhà (web 
   - Ngày tự do tự hoàn thành.
   - Lỡ quá 3 ngày tập liên tiếp thì quay về Ngày 1.
   - Bảo lưu 5 ngày, 1 lần mỗi series.
+  - Đến ngày tự do mà trong 3 ngày trước đó có ít nhất một ngày không tập thì ngày tự do được tính là đã nghỉ vào ngày đó, app cho tập luôn buổi kế tiếp; nút "Hôm nay vẫn muốn nghỉ" đổi hôm nay thành ngày tự do.
 - Xếp mức theo bài kiểm tra, đổi bài khi thiếu dụng cụ, tăng mức kép: `app/src/app/levels.js`. Thiếu dụng cụ thì lấy bài khó nhất làm được của cùng vị trí bài mà không khó hơn mức đã định (series đang tập trước, rồi cùng vị trí ở series khác; mức `l` của Series `s` có bậc `s + l − 1`), không có thì lấy bài dễ nhất ở trên; chỉ các bài kéo và treo không còn bài nào mới đổi sang dây kháng lực, kéo khăn qua cửa hoặc xách tạ.
 - Dụng cụ từng series: `app/src/app/gear.js` (giá tham khảo tháng 12/2026). Danh sách suy ra từ mọi bài series có thể giao, chia theo mức đầu tiên cần đến. Tab Lộ trình có thẻ dụng cụ ở đầu; tab Hôm nay nhắc mua đồ của series sau từ Ngày 22; Cài đặt › Dụng cụ có thêm công tắc Con lăn tập bụng (thẻ `ab_wheel` trong `program.json`).
 - Dựng buổi tập (khởi động, bài chính ghép cặp có nghỉ, bài kết, giãn cơ, sóng tuần 3 và 4): `app/src/app/session.js`.
 - Lưu dữ liệu trên máy, sao lưu và khôi phục: `app/src/app/store.js`.
 - Âm thanh: `app/src/app/audio.js` (tiếng bíp tổng hợp và giọng đọc thu sẵn).
-- Kiểm thử: `node --test app/test/*.test.js` (35/35 đạt).
+- Kiểm thử: `node --test app/test/*.test.js` (41/41 đạt).
 
 Các bước của Đợt 1:
 
