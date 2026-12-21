@@ -58,3 +58,20 @@ test('missing days still counts towards the reset after a counted free day', () 
   const r = reconcile(P, s, day(13));          // Tuesday to Saturday missed: 5 days
   assert.equal(r.reset, true);
 });
+
+test('right after training day 6 on Monday, the Today card already shows day 8 for tomorrow', () => {
+  const s = trainDays1to5();
+  open(s, day(7)); completeDay(s, day(7));
+  const st = todayStatus(P, s, day(7));
+  assert.equal(st.state, 'done-today');
+  assert.equal(st.next, 8);
+  assert.deepEqual(st.creditFree, { day: 7, rested: day(6) });
+});
+
+test('when no rest is recent, tomorrow stays the free day', () => {
+  const s = trainDays1to5();
+  open(s, day(5)); completeDay(s, day(5));     // Saturday: day 6
+  const st = todayStatus(P, s, day(5));
+  assert.equal(st.next, 7);
+  assert.equal(st.creditFree, undefined);
+});

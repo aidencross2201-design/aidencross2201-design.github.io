@@ -28,7 +28,7 @@ Thư mục này chứa mã nguồn của app tập calisthenics tại nhà (web 
 - Dựng buổi tập (khởi động, bài chính ghép cặp có nghỉ, bài kết, giãn cơ, sóng tuần 3 và 4): `app/src/app/session.js`.
 - Lưu dữ liệu trên máy, sao lưu và khôi phục: `app/src/app/store.js`.
 - Âm thanh: `app/src/app/audio.js` (tiếng bíp tổng hợp và giọng đọc thu sẵn).
-- Kiểm thử: `node --test app/test/*.test.js` (41/41 đạt).
+- Kiểm thử: `node --test app/test/*.test.js` (43/43 đạt).
 
 Các bước của Đợt 1:
 

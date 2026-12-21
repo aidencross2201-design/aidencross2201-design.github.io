@@ -256,7 +256,8 @@ function todayCard(status, s, d) {
   if (status.state === 'done-today' || status.state === 'free-today') {
     return card(h('h2', null, status.state === 'free-today' ? 'Hôm nay là ngày tự do' : 'Hôm nay đã tập xong'),
       h('p', null, status.state === 'free-today' ? 'Đi bộ nhẹ, ngủ đủ. Ngày tự do tự được tính.' : 'Nghỉ ngơi và ăn đủ đạm.'),
-      h('p', { class: 'muted' }, `Ngày mai: Ngày ${status.next}, ${dayTitle(s.id, status.next)}.`));
+      h('p', { class: 'muted' }, `Ngày mai: Ngày ${status.next}, ${dayTitle(s.id, status.next)}.`),
+      status.creditFree ? h('p', { class: 'muted' }, `Ngày ${status.creditFree.day} (tự do) được tính vào ${fmtDay(status.creditFree.rested).toLowerCase()} bạn đã nghỉ, nên ngày mai tập luôn, không cần nghỉ nữa.`) : null);
   }
   const n = status.day, kind = status.kind;
   const early = status.earlyFree ? h('div', { class: 'notice col' },

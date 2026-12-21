@@ -64,7 +64,12 @@ export function todayStatus(program, s, today) {
   if (s.finished) return { state: 'finished' };
   if (s.lastDone === today) {
     const free = Object.values(s.done).some(x => x.date === today && x.auto);
-    return { state: free ? 'free-today' : 'done-today', next: s.cursor, nextKind: dayKind(program, s.id, s.cursor) };
+    const out = { state: free ? 'free-today' : 'done-today', next: s.cursor, nextKind: dayKind(program, s.id, s.cursor) };
+    if (out.nextKind === 'free' && s.cursor < SERIES_LEN) {          // tomorrow's free day will already count as rested
+      const rested = recentRestDay(s, addDays(today, 1));
+      if (rested) Object.assign(out, { next: s.cursor + 1, nextKind: dayKind(program, s.id, s.cursor + 1), creditFree: { day: s.cursor, rested } });
+    }
+    return out;
   }
   if (dayKind(program, s.id, s.cursor) === 'free') {
     const rested = recentRestDay(s, today);
