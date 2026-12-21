@@ -56,7 +56,8 @@ export function mountPlayer(root, opts) {
   const kicker = el('div', 'pl-kicker');
   const name = el('h2', 'pl-name');
   const cue = el('p', 'pl-cue');
-  info.append(kicker, name, cue);
+  const tip = el('p', 'pl-tip');
+  info.append(kicker, name, cue, tip);
   const big = el('div', 'pl-big');
   const sub = el('div', 'pl-sub');
   const log = el('div', 'pl-log');
@@ -65,7 +66,7 @@ export function mountPlayer(root, opts) {
   log.append(logLbl, button('pl-step', '−', () => { run.adjust(-1); draw(); }), logVal, button('pl-step', '+', () => { run.adjust(1); draw(); }));
   const actions = el('div', 'pl-actions');
   const paused = el('div', 'pl-paused');
-  paused.append(el('div', 'pl-paused-title', 'Đang tạm dừng'), button('primary big', 'Tập tiếp', togglePause));
+  paused.append(el('div', 'pl-paused-title', 'Đang tạm dừng. Xem lại động tác, kéo hình để xoay.'), button('primary big', 'Tập tiếp', togglePause));
   box.append(top, bar, stage, info, big, sub, log, actions, paused);
   root.append(box);
   if (viewer) { viewer.mount(stage); } else stage.append(muscles);
@@ -108,8 +109,8 @@ export function mountPlayer(root, opts) {
   function act(fn) { return () => { play(fn(now())); draw(); }; }
 
   function togglePause() {
-    if (run.paused) { run.resume(now()); if (viewer) viewer.start(); }
-    else { run.pause(now()); if (viewer) viewer.stop(); }
+    if (run.paused) run.resume(now());
+    else run.pause(now());       // the 3D coach keeps moving so the movement can be watched while paused
     draw();
   }
 
@@ -186,6 +187,8 @@ export function mountPlayer(root, opts) {
     kicker.textContent = bits.join(' · ');
     name.textContent = ex.name || step.ex;
     cue.textContent = [step.note, ex.oneLine, step.tempo && step.type === 'reps' ? `Nhịp ${step.tempo.replace(/-/g, '\u2011')}` : ''].filter(Boolean).join(' ');
+    tip.textContent = v.paused && ex.lowBackNote ? 'Lưu ý: ' + ex.lowBackNote : '';
+    tip.hidden = !tip.textContent;
 
     if (v.kind === 'work' && step.type === 'reps') {
       big.textContent = repsLabel(step);
